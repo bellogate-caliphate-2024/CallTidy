@@ -36,7 +36,7 @@ fun HistoryScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF7F9FB))
+            .background(Color.White)
     ) {
         Column(
             modifier = Modifier

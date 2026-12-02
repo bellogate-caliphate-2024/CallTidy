@@ -64,7 +64,7 @@ fun ManageRulesScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF7F9FB))
+            .background(Color.White)
     ) {
         Scaffold(
             containerColor = Color.Transparent,
@@ -84,9 +84,8 @@ fun ManageRulesScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding)
-                    .padding(horizontal = 20.dp, vertical = 24.dp)
+                    .padding(horizontal = 20.dp, vertical = 12.dp)
             ) {
-                Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
                     text = stringResource(R.string.add_number_rule_title),

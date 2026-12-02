@@ -43,13 +43,13 @@ fun AddNumberScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF7F9FB))
+            .background(Color.White)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 24.dp)
+                .padding(horizontal = 20.dp, vertical = 16.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -58,16 +58,14 @@ fun AddNumberScreen(
                 IconButton(onClick = onNavigateBack, modifier = Modifier.offset(x = (-12).dp)) {
                     Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back), tint = Color.Black)
                 }
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = stringResource(R.string.add_number_title),
+                    fontSize = 32.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black
+                )
             }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = stringResource(R.string.add_number_title),
-                fontSize = 36.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.Black
-            )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.add_number_subtitle),
