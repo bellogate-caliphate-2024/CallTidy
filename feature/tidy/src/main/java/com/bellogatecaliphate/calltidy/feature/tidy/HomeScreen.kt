@@ -118,7 +118,7 @@ fun HomeScreen(
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, Color(0xFFEFF2F6), RoundedCornerShape(28.dp))
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(28.dp))
                 ) {
                     Column(
                         modifier = Modifier
@@ -244,7 +244,7 @@ fun HomeScreen(
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, Color(0xFFEFF2F6), RoundedCornerShape(28.dp))
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(28.dp))
                 ) {
                     Column(modifier = Modifier.padding(24.dp)) {
                         Row(
@@ -354,7 +354,7 @@ fun HomeScreen(
                         }
 
                         Spacer(modifier = Modifier.height(20.dp))
-                        HorizontalDivider(color = Color(0xFFEFF2F6))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         Spacer(modifier = Modifier.height(20.dp))
 
                         Row(
@@ -413,7 +413,7 @@ fun HomeScreen(
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, Color(0xFFEFF2F6), RoundedCornerShape(20.dp))
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp))
                 ) {
                     Row(
                         modifier = Modifier
@@ -460,7 +460,7 @@ fun HomeScreen(
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, Color(0xFFEFF2F6), RoundedCornerShape(20.dp))
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp))
                 ) {
                     Row(
                         modifier = Modifier
@@ -516,7 +516,7 @@ fun HomeScreen(
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, Color(0xFFEFF2F6), RoundedCornerShape(20.dp))
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp))
                 ) {
                     Row(
                         modifier = Modifier

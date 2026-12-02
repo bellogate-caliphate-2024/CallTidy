@@ -111,7 +111,7 @@ fun ManageRulesScreen(
                         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, Color(0xFFEFF2F6), RoundedCornerShape(28.dp))
+                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(28.dp))
                     ) {
                         Column(
                             modifier = Modifier
@@ -211,7 +211,7 @@ fun ManageRulesScreen(
                         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, Color(0xFFEFF2F6), RoundedCornerShape(20.dp))
+                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp))
                     ) {
                         Row(
                             modifier = Modifier.padding(18.dp),
@@ -273,7 +273,7 @@ fun ManageRulesScreen(
                                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .border(1.dp, Color(0xFFEFF2F6), RoundedCornerShape(20.dp))
+                                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp))
                             ) {
                                 Row(
                                     modifier = Modifier

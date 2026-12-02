@@ -71,7 +71,7 @@ class MainActivity : ComponentActivity() {
                                         .padding(horizontal = 20.dp, vertical = 16.dp)
                                         .height(72.dp),
                                     shape = RoundedCornerShape(36.dp),
-                                    color = Color.White,
+                                    color = MaterialTheme.colorScheme.surfaceContainer,
                                     shadowElevation = 4.dp
                                 ) {
                                     Row(
