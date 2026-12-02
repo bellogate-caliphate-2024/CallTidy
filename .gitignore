@@ -1,0 +1,28 @@
+# Built application files
+*.apk
+*.aar
+*.aab
+*.dex
+*.class
+
+# Generated files / build folders
+build/
+**/build/
+.gradle/
+.kotlin/
+captures/
+.externalNativeBuild
+.cxx/
+
+# Local / Environment files
+local.properties
+.artifacts/
+*.log
+
+# IDE files
+*.iml
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
