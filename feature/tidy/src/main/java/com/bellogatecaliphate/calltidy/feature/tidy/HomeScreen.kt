@@ -1,26 +1,24 @@
 package com.bellogatecaliphate.calltidy.feature.tidy
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Shield
@@ -30,8 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -46,16 +44,48 @@ fun HomeScreen(
     val context = LocalContext.current
     val state by viewModel.uiState.collectAsState()
 
+    var showPermissionDialog by remember { mutableStateOf(false) }
+    val toastAutoCleanupEnabled = stringResource(R.string.toast_automatic_cleanup_enabled)
+    val toastAutoCleanupDisabled = stringResource(R.string.toast_automatic_cleanup_disabled)
+    val cleanedRecordsFormat = stringResource(R.string.toast_cleaned_records)
+
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
         val allGranted = permissions.values.all { it }
         if (allGranted) {
             viewModel.setAutomaticCleanupEnabled(true)
-            Toast.makeText(context, "Automatic cleanup enabled", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, toastAutoCleanupEnabled, Toast.LENGTH_SHORT).show()
         } else {
-            Toast.makeText(context, "Permissions required for automatic cleanup", Toast.LENGTH_LONG).show()
+            showPermissionDialog = true
         }
+    }
+
+    if (showPermissionDialog) {
+        AlertDialog(
+            onDismissRequest = { showPermissionDialog = false },
+            title = { Text(text = stringResource(R.string.permission_dialog_title)) },
+            text = { Text(text = stringResource(R.string.permission_dialog_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showPermissionDialog = false
+                        val intent = Intent(
+                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", context.packageName, null)
+                        )
+                        context.startActivity(intent)
+                    }
+                ) {
+                    Text(text = stringResource(R.string.permission_dialog_go_to_settings))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showPermissionDialog = false }) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            }
+        )
     }
 
     Box(
@@ -72,7 +102,7 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "CallLogFence",
+                text = stringResource(R.string.app_title),
                 fontSize = 36.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black
@@ -81,7 +111,7 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(28.dp))
 
             if (state.rulesCount == 0) {
-                // Empty State (Screen 1)
+                // Empty State
                 Card(
                     shape = RoundedCornerShape(28.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -98,7 +128,6 @@ fun HomeScreen(
                     ) {
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        // Shield with Phone badge
                         Box(contentAlignment = Alignment.Center) {
                             Surface(
                                 shape = CircleShape,
@@ -134,7 +163,7 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.height(28.dp))
 
                         Text(
-                            text = "No Numbers Added\nYet",
+                            text = stringResource(R.string.home_empty_title),
                             fontSize = 28.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.Black,
@@ -146,7 +175,7 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.height(16.dp))
 
                         Text(
-                            text = "Add a number or pattern to identify the call records you want CallLogFence to remove from your phone's call history.",
+                            text = stringResource(R.string.home_empty_subtitle),
                             fontSize = 14.sp,
                             color = Color(0xFF6C757D),
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -156,7 +185,6 @@ fun HomeScreen(
 
                         Spacer(modifier = Modifier.height(28.dp))
 
-                        // Outer pill container around dark blue button
                         Surface(
                             shape = RoundedCornerShape(32.dp),
                             color = Color(0xFFE2EEFC),
@@ -174,7 +202,7 @@ fun HomeScreen(
                                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF003366))
                             ) {
                                 Text(
-                                    text = "+ Add Your First Number",
+                                    text = stringResource(R.string.add_first_number),
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.White
@@ -203,13 +231,13 @@ fun HomeScreen(
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "On-device processing only. No data leaves your phone.",
+                        text = stringResource(R.string.on_device_processing_note),
                         fontSize = 13.sp,
                         color = Color(0xFF6C757D)
                     )
                 }
             } else {
-                // Populated State (Screens 4, 5, 9, 10)
+                // Populated State
                 Card(
                     shape = RoundedCornerShape(28.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -248,7 +276,7 @@ fun HomeScreen(
 
                                         if (readCallLog && writeCallLog) {
                                             viewModel.setAutomaticCleanupEnabled(true)
-                                            Toast.makeText(context, "Automatic cleanup enabled", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, toastAutoCleanupEnabled, Toast.LENGTH_SHORT).show()
                                         } else {
                                             permissionLauncher.launch(
                                                 arrayOf(
@@ -259,7 +287,7 @@ fun HomeScreen(
                                         }
                                     } else {
                                         viewModel.setAutomaticCleanupEnabled(false)
-                                        Toast.makeText(context, "Automatic cleanup disabled", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, toastAutoCleanupDisabled, Toast.LENGTH_SHORT).show()
                                     }
                                 },
                                 colors = SwitchDefaults.colors(
@@ -274,7 +302,7 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.height(20.dp))
 
                         Text(
-                            text = "Automatic\nCleanup",
+                            text = stringResource(R.string.automatic_cleanup_title),
                             fontSize = 32.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.Black,
@@ -289,7 +317,7 @@ fun HomeScreen(
                                 color = Color(0xFFE2F6EA)
                             ) {
                                 Text(
-                                    text = "Active & running",
+                                    text = stringResource(R.string.active_and_running),
                                     fontSize = 12.sp,
                                     color = Color(0xFF137333),
                                     fontWeight = FontWeight.Bold,
@@ -298,7 +326,7 @@ fun HomeScreen(
                             }
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = "Matching call records are monitored and removed automatically in the background.",
+                                text = stringResource(R.string.active_description),
                                 fontSize = 14.sp,
                                 color = Color(0xFF6C757D),
                                 lineHeight = 18.sp
@@ -309,7 +337,7 @@ fun HomeScreen(
                                 color = Color(0xFFE9ECEF)
                             ) {
                                 Text(
-                                    text = "Currently turned off",
+                                    text = stringResource(R.string.currently_turned_off),
                                     fontSize = 12.sp,
                                     color = Color.DarkGray,
                                     fontWeight = FontWeight.Bold,
@@ -318,7 +346,7 @@ fun HomeScreen(
                             }
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = "Enable automatic cleanup to remove matching call records automatically in the background.",
+                                text = stringResource(R.string.inactive_description),
                                 fontSize = 14.sp,
                                 color = Color(0xFF6C757D),
                                 lineHeight = 18.sp
@@ -326,7 +354,7 @@ fun HomeScreen(
                         }
 
                         Spacer(modifier = Modifier.height(20.dp))
-                        Divider(color = Color(0xFFEFF2F6))
+                        HorizontalDivider(color = Color(0xFFEFF2F6))
                         Spacer(modifier = Modifier.height(20.dp))
 
                         Row(
@@ -351,13 +379,13 @@ fun HomeScreen(
                                 }
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
-                                    Text(text = "CLEANUP INTERVAL", fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
-                                    Text(text = "Every ${state.cleanupIntervalMinutes} minutes", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                                    Text(text = stringResource(R.string.cleanup_interval_header), fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
+                                    Text(text = stringResource(R.string.cleanup_interval_format, state.cleanupIntervalMinutes), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.Black)
                                 }
                             }
                             TextButton(onClick = onNavigateToInterval) {
                                 Text(
-                                    text = if (state.isAutomaticCleanupEnabled) "Change >" else "Requires Automatic Cleanup",
+                                    text = if (state.isAutomaticCleanupEnabled) stringResource(R.string.change_link) else stringResource(R.string.requires_automatic_cleanup),
                                     color = if (state.isAutomaticCleanupEnabled) Color(0xFF003366) else Color(0xFF6C757D),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp
@@ -370,7 +398,7 @@ fun HomeScreen(
                 Spacer(modifier = Modifier.height(28.dp))
 
                 Text(
-                    text = "SYSTEM SUMMARY & STATUS",
+                    text = stringResource(R.string.system_summary_header),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF6C757D)
@@ -406,12 +434,19 @@ fun HomeScreen(
                             }
                             Spacer(modifier = Modifier.width(14.dp))
                             Column {
-                                Text(text = "NUMBER RULES", fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
-                                Text(text = "${state.rulesCount} ${if (state.isAutomaticCleanupEnabled) "active " else ""}rule${if (state.rulesCount == 1) "" else "s"} added", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                                Text(text = stringResource(R.string.number_rules_header), fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
+                                val rulesText = if (state.isAutomaticCleanupEnabled) {
+                                    if (state.rulesCount == 1) stringResource(R.string.number_rules_subtitle_active_one)
+                                    else stringResource(R.string.number_rules_subtitle_active, state.rulesCount)
+                                } else {
+                                    if (state.rulesCount == 1) stringResource(R.string.number_rules_subtitle_inactive_one)
+                                    else stringResource(R.string.number_rules_subtitle_inactive, state.rulesCount)
+                                }
+                                Text(text = rulesText, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.Black)
                             }
                         }
                         TextButton(onClick = onNavigateToManageRules) {
-                            Text(text = "Manage >", color = Color(0xFF003366), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text(text = stringResource(R.string.manage_link), color = Color(0xFF003366), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                         }
                     }
                 }
@@ -448,7 +483,7 @@ fun HomeScreen(
                         }
                         Spacer(modifier = Modifier.width(14.dp))
                         Column {
-                            Text(text = "BACKGROUND SERVICE", fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
+                            Text(text = stringResource(R.string.background_service_header), fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Box(
                                     modifier = Modifier
@@ -457,14 +492,14 @@ fun HomeScreen(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = if (state.isServiceRunning) "Running" else "Not running",
+                                    text = if (state.isServiceRunning) stringResource(R.string.status_running) else stringResource(R.string.status_not_running),
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.Black
                                 )
                             }
                             Text(
-                                text = if (state.isServiceRunning) "Active background monitor operational" else "Turn on Automatic Cleanup to monitor",
+                                text = if (state.isServiceRunning) stringResource(R.string.service_active_desc) else stringResource(R.string.service_inactive_desc),
                                 fontSize = 12.sp,
                                 color = Color(0xFF6C757D)
                             )
@@ -500,9 +535,10 @@ fun HomeScreen(
                         }
                         Spacer(modifier = Modifier.width(14.dp))
                         Column {
-                            Text(text = "LAST CLEANUP", fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
-                            Text(text = state.lastCleanupText, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.Black)
-                            Text(text = "Ready to execute on-demand or automatically", fontSize = 12.sp, color = Color(0xFF6C757D))
+                            Text(text = stringResource(R.string.last_cleanup_header), fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
+                            val lastText = if (state.lastCleanupText == "No cleanup yet") stringResource(R.string.no_cleanup_yet) else state.lastCleanupText
+                            Text(text = lastText, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                            Text(text = stringResource(R.string.last_cleanup_subtitle), fontSize = 12.sp, color = Color(0xFF6C757D))
                         }
                     }
                 }
@@ -517,7 +553,7 @@ fun HomeScreen(
                     Button(
                         onClick = {
                             viewModel.runManualCleanup { count ->
-                                Toast.makeText(context, "Cleaned $count call records", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, String.format(cleanedRecordsFormat, count), Toast.LENGTH_SHORT).show()
                             }
                         },
                         modifier = Modifier
@@ -527,13 +563,13 @@ fun HomeScreen(
                         shape = RoundedCornerShape(28.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF003366))
                     ) {
-                        Text(text = "Run Cleanup Now", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        Text(text = stringResource(R.string.run_cleanup_now), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.White)
                     }
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Manual cleanup runs immediately for saved rules",
+                    text = stringResource(R.string.manual_cleanup_note),
                     fontSize = 12.sp,
                     color = Color(0xFF6C757D),
                     modifier = Modifier.align(Alignment.CenterHorizontally)

@@ -1,0 +1,45 @@
+<resources>
+    <string name="cd_add_number">Add Number</string>
+    <string name="add_number_rule_title">Add a number rule</string>
+    <string name="manage_rules_subtitle">Manage the numbers you want CallTidy to remove from your call history.</string>
+    <string name="no_numbers_added_title">No Numbers Added\nYet</string>
+    <string name="no_numbers_added_subtitle">Add a number or pattern to identify which call records to remove.</string>
+    <string name="add_first_number">+ Add Your First Number</string>
+    <string name="matching_explanation_note">You can match exact numbers or use numbers that start or end with specific digits.</string>
+    <string name="your_number_rules_title">Your Number Rules</string>
+    <string name="number_rules_configured_plural">%1$d rules configured to identify matching call records.</string>
+    <string name="number_rules_configured_singular">1 rule configured to identify matching call records.</string>
+    <string name="saved_number_rules_header">SAVED NUMBER RULES</string>
+    <string name="match_exact_number">Exact Number</string>
+    <string name="match_starts_with">Starts With</string>
+    <string name="match_ends_with">Ends With</string>
+    <string name="cd_delete_rule">Delete Rule</string>
+    <string name="delete_rule_dialog_title">Delete Rule</string>
+    <string name="delete_rule_dialog_message">Are you sure you want to delete this rule for \"%1$s\"?</string>
+    <string name="delete_button">Delete</string>
+
+    <string name="add_number_title">Add Number</string>
+    <string name="add_number_subtitle">Choose which call records CallTidy should remove.</string>
+    <string name="phone_number_or_digits_label">Phone Number or Digits</string>
+    <string name="digits_count_plural">%1$d digits</string>
+    <string name="digits_count_singular">%1$d digit</string>
+    <string name="enter_phone_number_placeholder">Enter phone number or digits</string>
+    <string name="enter_phone_number_note">Enter the full number or the digits you want to match.</string>
+    <string name="match_type_label">Match Type</string>
+    <string name="badge_default">Default</string>
+    <string name="match_exact_desc">Match the complete phone number.</string>
+    <string name="match_exact_example">Example: 08012345678</string>
+    <string name="match_starts_with_desc">Match numbers beginning with these digits.</string>
+    <string name="match_starts_with_example">Example: 080 ...</string>
+    <string name="match_ends_with_desc">Match numbers ending with these digits.</string>
+    <string name="match_ends_with_example">Example: ... 5678</string>
+    <string name="how_matching_works_header">HOW MATCHING WORKS</string>
+    <string name="explanation_exact">Only call records matching the complete number will be selected.</string>
+    <string name="explanation_starts_with">Call records starting with these digits will be selected.</string>
+    <string name="explanation_ends_with">Call records ending with these digits will be selected.</string>
+    <string name="save_number_button">+ Save Number</string>
+    <string name="cancel">Cancel</string>
+    <string name="toast_number_saved">Number saved successfully</string>
+    <string name="toast_invalid_number">Please enter a valid number or digits</string>
+    <string name="back">Back</string>
+</resources>

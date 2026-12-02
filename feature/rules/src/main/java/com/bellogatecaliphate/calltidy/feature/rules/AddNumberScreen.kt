@@ -11,8 +11,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lightbulb
@@ -22,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,6 +37,8 @@ fun AddNumberScreen(
     var selectedMatchType by remember { mutableStateOf(MatchType.EXACT) }
 
     val digitCount = numberText.count { it.isDigit() }
+    val toastSaved = stringResource(R.string.toast_number_saved)
+    val toastInvalid = stringResource(R.string.toast_invalid_number)
 
     Box(
         modifier = Modifier
@@ -55,21 +56,21 @@ fun AddNumberScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onNavigateBack, modifier = Modifier.offset(x = (-12).dp)) {
-                    Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color.Black)
+                    Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back), tint = Color.Black)
                 }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "Add Number",
+                text = stringResource(R.string.add_number_title),
                 fontSize = 36.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Choose which call records CallLogFence should remove.",
+                text = stringResource(R.string.add_number_subtitle),
                 fontSize = 14.sp,
                 color = Color(0xFF6C757D),
                 lineHeight = 20.sp
@@ -83,13 +84,15 @@ fun AddNumberScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Phone Number or Digits",
+                    text = stringResource(R.string.phone_number_or_digits_label),
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
                     color = Color.Black
                 )
+                val countText = if (digitCount == 1) stringResource(R.string.digits_count_singular, digitCount)
+                else stringResource(R.string.digits_count_plural, digitCount)
                 Text(
-                    text = "$digitCount digits",
+                    text = countText,
                     fontSize = 14.sp,
                     color = Color(0xFF6C757D)
                 )
@@ -100,7 +103,7 @@ fun AddNumberScreen(
             OutlinedTextField(
                 value = numberText,
                 onValueChange = { numberText = it },
-                placeholder = { Text("Enter phone number or digits", color = Color(0xFF9CA3AF)) },
+                placeholder = { Text(stringResource(R.string.enter_phone_number_placeholder), color = Color(0xFF9CA3AF)) },
                 leadingIcon = {
                     Icon(
                         Icons.Outlined.GridView,
@@ -133,7 +136,7 @@ fun AddNumberScreen(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Enter the full number or the digits you want to match.",
+                    text = stringResource(R.string.enter_phone_number_note),
                     fontSize = 12.sp,
                     color = Color(0xFF6C757D)
                 )
@@ -142,7 +145,7 @@ fun AddNumberScreen(
             Spacer(modifier = Modifier.height(28.dp))
 
             Text(
-                text = "Match Type",
+                text = stringResource(R.string.match_type_label),
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 color = Color.Black
@@ -151,10 +154,10 @@ fun AddNumberScreen(
             Spacer(modifier = Modifier.height(14.dp))
 
             MatchTypeCard(
-                title = "Exact Number",
-                badge = "Default",
-                description = "Match the complete phone number.",
-                example = "Example: 08012345678",
+                title = stringResource(R.string.match_exact_number),
+                badge = stringResource(R.string.badge_default),
+                description = stringResource(R.string.match_exact_desc),
+                example = stringResource(R.string.match_exact_example),
                 isSelected = selectedMatchType == MatchType.EXACT,
                 onClick = { selectedMatchType = MatchType.EXACT }
             )
@@ -162,10 +165,10 @@ fun AddNumberScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             MatchTypeCard(
-                title = "Starts With",
+                title = stringResource(R.string.match_starts_with),
                 badge = null,
-                description = "Match numbers beginning with these digits.",
-                example = "Example: 080 ...",
+                description = stringResource(R.string.match_starts_with_desc),
+                example = stringResource(R.string.match_starts_with_example),
                 isSelected = selectedMatchType == MatchType.STARTS_WITH,
                 onClick = { selectedMatchType = MatchType.STARTS_WITH }
             )
@@ -173,10 +176,10 @@ fun AddNumberScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             MatchTypeCard(
-                title = "Ends With",
+                title = stringResource(R.string.match_ends_with),
                 badge = null,
-                description = "Match numbers ending with these digits.",
-                example = "Example: ... 5678",
+                description = stringResource(R.string.match_ends_with_desc),
+                example = stringResource(R.string.match_ends_with_example),
                 isSelected = selectedMatchType == MatchType.ENDS_WITH,
                 onClick = { selectedMatchType = MatchType.ENDS_WITH }
             )
@@ -210,16 +213,16 @@ fun AddNumberScreen(
                     Spacer(modifier = Modifier.width(14.dp))
                     Column {
                         Text(
-                            text = "HOW MATCHING WORKS",
+                            text = stringResource(R.string.how_matching_works_header),
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
                             color = Color(0xFF003366)
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         val explanation = when (selectedMatchType) {
-                            MatchType.EXACT -> "Only call records matching the complete number will be selected."
-                            MatchType.STARTS_WITH -> "Call records starting with these digits will be selected."
-                            MatchType.ENDS_WITH -> "Call records ending with these digits will be selected."
+                            MatchType.EXACT -> stringResource(R.string.explanation_exact)
+                            MatchType.STARTS_WITH -> stringResource(R.string.explanation_starts_with)
+                            MatchType.ENDS_WITH -> stringResource(R.string.explanation_ends_with)
                         }
                         Text(
                             text = explanation,
@@ -242,11 +245,11 @@ fun AddNumberScreen(
                     onClick = {
                         if (numberText.isNotBlank()) {
                             viewModel.addRule(numberText, selectedMatchType) {
-                                Toast.makeText(context, "Number saved successfully", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, toastSaved, Toast.LENGTH_SHORT).show()
                                 onNavigateBack()
                             }
                         } else {
-                            Toast.makeText(context, "Please enter a valid number or digits", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, toastInvalid, Toast.LENGTH_SHORT).show()
                         }
                     },
                     modifier = Modifier
@@ -256,7 +259,7 @@ fun AddNumberScreen(
                     shape = RoundedCornerShape(28.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF003366))
                 ) {
-                    Text(text = "+ Save Number", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(text = stringResource(R.string.save_number_button), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
                 }
             }
 
@@ -266,7 +269,7 @@ fun AddNumberScreen(
                 onClick = onNavigateBack,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
-                Text(text = "Cancel", fontSize = 16.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Medium)
+                Text(text = stringResource(R.string.cancel), fontSize = 16.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Medium)
             }
 
             Spacer(modifier = Modifier.height(24.dp))

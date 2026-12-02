@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,6 +31,7 @@ fun CleanupIntervalScreen(
 ) {
     val context = LocalContext.current
     var selectedMinutes by remember { mutableStateOf(currentIntervalMinutes) }
+    val toastIntervalSaved = stringResource(R.string.toast_interval_saved)
 
     Box(
         modifier = Modifier
@@ -47,14 +49,14 @@ fun CleanupIntervalScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onNavigateBack, modifier = Modifier.offset(x = (-12).dp)) {
-                    Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color.Black)
+                    Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back), tint = Color.Black)
                 }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "Cleanup Interval",
+                text = stringResource(R.string.cleanup_interval_title),
                 fontSize = 36.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black
@@ -63,7 +65,7 @@ fun CleanupIntervalScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Choose how often CallLogFence checks for matching call records.",
+                text = stringResource(R.string.cleanup_interval_subtitle),
                 fontSize = 14.sp,
                 color = Color(0xFF6C757D),
                 lineHeight = 20.sp
@@ -77,13 +79,13 @@ fun CleanupIntervalScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "CHECK FREQUENCY",
+                    text = stringResource(R.string.check_frequency_header),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF6C757D)
                 )
                 Text(
-                    text = "Single selection",
+                    text = stringResource(R.string.single_selection),
                     fontSize = 13.sp,
                     color = Color(0xFF003366),
                     fontWeight = FontWeight.Bold
@@ -93,8 +95,18 @@ fun CleanupIntervalScreen(
             Spacer(modifier = Modifier.height(14.dp))
 
             IntervalOptionCard(
-                title = "Every 10 minutes",
-                description = "Check for matching call records frequently.",
+                title = stringResource(R.string.interval_5_min_title),
+                description = stringResource(R.string.interval_5_min_desc),
+                isCurrent = currentIntervalMinutes == 5,
+                isSelected = selectedMinutes == 5,
+                onClick = { selectedMinutes = 5 }
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            IntervalOptionCard(
+                title = stringResource(R.string.interval_10_min_title),
+                description = stringResource(R.string.interval_10_min_desc),
                 isCurrent = currentIntervalMinutes == 10,
                 isSelected = selectedMinutes == 10,
                 onClick = { selectedMinutes = 10 }
@@ -103,18 +115,8 @@ fun CleanupIntervalScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             IntervalOptionCard(
-                title = "Every 15 minutes",
-                description = "A balanced checking frequency.",
-                isCurrent = currentIntervalMinutes == 15,
-                isSelected = selectedMinutes == 15,
-                onClick = { selectedMinutes = 15 }
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            IntervalOptionCard(
-                title = "Every 30 minutes",
-                description = "Check less frequently.",
+                title = stringResource(R.string.interval_30_min_title),
+                description = stringResource(R.string.interval_30_min_desc),
                 isCurrent = currentIntervalMinutes == 30,
                 isSelected = selectedMinutes == 30,
                 onClick = { selectedMinutes = 30 }
@@ -123,8 +125,8 @@ fun CleanupIntervalScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             IntervalOptionCard(
-                title = "Every 1 hour",
-                description = "Use a longer interval between checks.",
+                title = stringResource(R.string.interval_60_min_title),
+                description = stringResource(R.string.interval_60_min_desc),
                 isCurrent = currentIntervalMinutes == 60,
                 isSelected = selectedMinutes == 60,
                 onClick = { selectedMinutes = 60 }
@@ -159,21 +161,21 @@ fun CleanupIntervalScreen(
                     Spacer(modifier = Modifier.width(14.dp))
                     Column {
                         Text(
-                            text = "How it works",
+                            text = stringResource(R.string.how_it_works_header),
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
                             color = Color(0xFF003366)
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "CallLogFence checks your call history at the selected interval and removes records that match your saved number rules.",
+                            text = stringResource(R.string.how_it_works_body1),
                             fontSize = 13.sp,
                             color = Color(0xFF495057),
                             lineHeight = 18.sp
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Actual check times may vary depending on Android background-execution limits and device conditions.",
+                            text = stringResource(R.string.how_it_works_body2),
                             fontSize = 12.sp,
                             color = Color(0xFF6C757D),
                             lineHeight = 16.sp
@@ -192,7 +194,7 @@ fun CleanupIntervalScreen(
                 Button(
                     onClick = {
                         onSaveInterval(selectedMinutes)
-                        Toast.makeText(context, "Interval saved successfully", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, toastIntervalSaved, Toast.LENGTH_SHORT).show()
                         onNavigateBack()
                     },
                     modifier = Modifier
@@ -202,7 +204,7 @@ fun CleanupIntervalScreen(
                     shape = RoundedCornerShape(28.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF003366))
                 ) {
-                    Text(text = "Save Interval", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(text = stringResource(R.string.save_interval), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
                 }
             }
 
@@ -212,7 +214,7 @@ fun CleanupIntervalScreen(
                 onClick = onNavigateBack,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
-                Text(text = "Cancel", fontSize = 16.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Medium)
+                Text(text = stringResource(R.string.cancel), fontSize = 16.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Medium)
             }
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -257,7 +259,7 @@ fun IntervalOptionCard(
                             color = Color(0xFFE0EEFC)
                         ) {
                             Text(
-                                text = "CURRENT",
+                                text = stringResource(R.string.badge_current),
                                 fontSize = 11.sp,
                                 color = Color(0xFF003366),
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),

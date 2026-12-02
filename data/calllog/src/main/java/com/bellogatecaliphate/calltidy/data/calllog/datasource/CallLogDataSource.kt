@@ -9,11 +9,12 @@ import com.bellogatecaliphate.calltidy.core.model.SpamRule
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-class CallLogDataSource @Inject constructor(
-    @ApplicationContext private val context: Context
+open class CallLogDataSource @Inject constructor(
+    @ApplicationContext private val context: Context?
 ) {
-    fun cleanCallLogs(rules: List<SpamRule>): List<DeletedCallRecord> {
-        val contentResolver: ContentResolver = context.contentResolver
+    open fun cleanCallLogs(rules: List<SpamRule>): List<DeletedCallRecord> {
+        val ctx = context ?: return emptyList()
+        val contentResolver: ContentResolver = ctx.contentResolver
         val deletedRecords = mutableListOf<DeletedCallRecord>()
 
         val projection = arrayOf(

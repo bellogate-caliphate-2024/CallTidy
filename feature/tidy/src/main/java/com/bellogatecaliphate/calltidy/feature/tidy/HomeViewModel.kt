@@ -13,7 +13,7 @@ data class HomeUiState(
     val rulesCount: Int = 0,
     val deletedCallsCount: Int = 0,
     val isAutomaticCleanupEnabled: Boolean = false,
-    val cleanupIntervalMinutes: Int = 30,
+    val cleanupIntervalMinutes: Int = 5,
     val lastCleanupText: String = "No cleanup yet",
     val isServiceRunning: Boolean = false
 )
@@ -25,7 +25,7 @@ class HomeViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _isAutomaticCleanupEnabled = MutableStateFlow(false)
-    private val _cleanupIntervalMinutes = MutableStateFlow(30)
+    private val _cleanupIntervalMinutes = MutableStateFlow(5)
     private val _lastCleanupText = MutableStateFlow("No cleanup yet")
 
     private val _uiState = MutableStateFlow(HomeUiState())

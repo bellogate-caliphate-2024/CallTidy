@@ -18,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -80,11 +81,11 @@ class MainActivity : ComponentActivity() {
                                     ) {
                                         // Home Tab
                                         NavItem(
-                                            label = "Home",
+                                            label = stringResource(R.string.nav_home),
                                             icon = {
                                                 Icon(
                                                     Icons.Outlined.Shield,
-                                                    contentDescription = "Home",
+                                                    contentDescription = stringResource(R.string.nav_home),
                                                     tint = if (currentRoute == "home") Color(0xFF003366) else Color(0xFF6C757D),
                                                     modifier = Modifier.size(22.dp)
                                                 )
@@ -99,11 +100,11 @@ class MainActivity : ComponentActivity() {
 
                                         // Numbers Tab
                                         NavItem(
-                                            label = "Numbers",
+                                            label = stringResource(R.string.nav_numbers),
                                             icon = {
                                                 Icon(
                                                     Icons.Outlined.Block,
-                                                    contentDescription = "Numbers",
+                                                    contentDescription = stringResource(R.string.nav_numbers),
                                                     tint = if (currentRoute == "numbers") Color(0xFF003366) else Color(0xFF6C757D),
                                                     modifier = Modifier.size(22.dp)
                                                 )
@@ -118,11 +119,11 @@ class MainActivity : ComponentActivity() {
 
                                         // History Tab
                                         NavItem(
-                                            label = "History",
+                                            label = stringResource(R.string.nav_history),
                                             icon = {
                                                 Icon(
                                                     Icons.Outlined.Schedule,
-                                                    contentDescription = "History",
+                                                    contentDescription = stringResource(R.string.nav_history),
                                                     tint = if (currentRoute == "history") Color(0xFF003366) else Color(0xFF6C757D),
                                                     modifier = Modifier.size(22.dp)
                                                 )
@@ -199,35 +200,28 @@ fun NavItem(
     Column(
         modifier = Modifier
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        if (isSelected) {
-            Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = Color(0xFFDCEBFA),
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = if (isSelected) Color(0xFFDCEBFA) else Color.Transparent,
+            modifier = Modifier.height(32.dp)
+        ) {
+            Box(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp),
+                contentAlignment = Alignment.Center
             ) {
-                Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                    icon()
-                }
+                icon()
             }
-            Text(
-                text = label,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFF003366)
-            )
-        } else {
-            icon()
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = label,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                color = Color(0xFF6C757D)
-            )
         }
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = label,
+            fontSize = 12.sp,
+            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+            color = if (isSelected) Color(0xFF003366) else Color(0xFF6C757D)
+        )
     }
 }

@@ -5,8 +5,10 @@ import com.bellogatecaliphate.calltidy.core.model.SpamRule
 import com.bellogatecaliphate.calltidy.data.calllog.dao.DeletedCallDao
 import com.bellogatecaliphate.calltidy.data.calllog.datasource.CallLogDataSource
 import com.bellogatecaliphate.calltidy.data.calllog.entity.DeletedCallEntity
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class CallLogRepositoryImpl @Inject constructor(
@@ -27,7 +29,7 @@ class CallLogRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun performCleanup(rules: List<SpamRule>): Int {
+    override suspend fun performCleanup(rules: List<SpamRule>): Int = withContext(Dispatchers.IO) {
         val deletedRecords = callLogDataSource.cleanCallLogs(rules)
         for (record in deletedRecords) {
             deletedCallDao.insertDeletedCall(
@@ -38,10 +40,12 @@ class CallLogRepositoryImpl @Inject constructor(
                 )
             )
         }
-        return deletedRecords.size
+        deletedRecords.size
     }
 
     override suspend fun clearHistory() {
-        deletedCallDao.clearHistory()
+        withContext(Dispatchers.IO) {
+            deletedCallDao.clearHistory()
+        }
     }
 }

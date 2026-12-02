@@ -10,22 +10,20 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.outlined.Call
 import androidx.compose.material.icons.outlined.CallReceived
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import java.text.SimpleDateFormat
 import java.util.*
 
 @Composable
@@ -34,7 +32,6 @@ fun HistoryScreen(
 ) {
     val context = LocalContext.current
     val deletedCalls by viewModel.deletedCalls.collectAsState()
-    val dateFormat = remember { SimpleDateFormat("a", Locale.getDefault()) }
 
     Box(
         modifier = Modifier
@@ -54,7 +51,7 @@ fun HistoryScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Deleted Calls",
+                    text = stringResource(R.string.deleted_calls_title),
                     fontSize = 36.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black
@@ -69,12 +66,12 @@ fun HistoryScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 Icons.Outlined.Delete,
-                                contentDescription = "Clear",
+                                contentDescription = stringResource(R.string.cd_clear),
                                 tint = Color.DarkGray,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(text = "Clear", color = Color.DarkGray, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text(text = stringResource(R.string.clear_button), color = Color.DarkGray, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                         }
                     }
                 }
@@ -82,7 +79,7 @@ fun HistoryScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Call records removed by CallLogFence.",
+                text = stringResource(R.string.history_subtitle),
                 fontSize = 14.sp,
                 color = Color(0xFF6C757D)
             )
@@ -90,7 +87,7 @@ fun HistoryScreen(
             Spacer(modifier = Modifier.height(28.dp))
 
             if (deletedCalls.isEmpty()) {
-                // Empty State (Screen 8)
+                // Empty State
                 Card(
                     shape = RoundedCornerShape(28.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -125,7 +122,7 @@ fun HistoryScreen(
                         Spacer(modifier = Modifier.height(28.dp))
 
                         Text(
-                            text = "No Deleted Calls\nYet",
+                            text = stringResource(R.string.no_deleted_calls_title),
                             fontSize = 28.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.Black,
@@ -136,7 +133,7 @@ fun HistoryScreen(
                         Spacer(modifier = Modifier.height(16.dp))
 
                         Text(
-                            text = "When CallLogFence removes matching call records, they'll appear here.",
+                            text = stringResource(R.string.no_deleted_calls_subtitle),
                             fontSize = 14.sp,
                             color = Color(0xFF6C757D),
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -147,7 +144,7 @@ fun HistoryScreen(
                     }
                 }
             } else {
-                // Populated State (Screen 11)
+                // Populated State
                 LazyColumn(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -194,9 +191,9 @@ fun HistoryScreen(
                                         Spacer(modifier = Modifier.height(2.dp))
                                         val cal = Calendar.getInstance().apply { timeInMillis = if (record.callTime > 0) record.callTime else record.deletedAt }
                                         val hour = cal.get(Calendar.HOUR).let { if (it == 0) 12 else it }
-                                        val minute = String.format("%02d", cal.get(Calendar.MINUTE))
+                                        val minute = String.format(Locale.getDefault(), "%02d", cal.get(Calendar.MINUTE))
                                         val amPm = if (cal.get(Calendar.AM_PM) == Calendar.AM) "am" else "pm"
-                                        val timeStr = "Today · $hour:$minute $amPm"
+                                        val timeStr = stringResource(R.string.history_time_format, hour, minute, amPm)
 
                                         Text(
                                             text = timeStr,
@@ -219,7 +216,7 @@ fun HistoryScreen(
                                         Box(contentAlignment = Alignment.Center) {
                                             Icon(
                                                 Icons.Outlined.Call,
-                                                contentDescription = "Call Number",
+                                                contentDescription = stringResource(R.string.cd_call_number),
                                                 tint = Color(0xFF003366),
                                                 modifier = Modifier.size(22.dp)
                                             )

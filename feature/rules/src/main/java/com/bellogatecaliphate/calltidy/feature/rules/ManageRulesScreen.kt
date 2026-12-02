@@ -18,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,6 +31,35 @@ fun ManageRulesScreen(
     viewModel: RulesViewModel
 ) {
     val rules by viewModel.rules.collectAsState()
+    var ruleToDelete by remember { mutableStateOf<SpamRule?>(null) }
+
+    if (ruleToDelete != null) {
+        val rule = ruleToDelete!!
+        AlertDialog(
+            onDismissRequest = { ruleToDelete = null },
+            title = { Text(text = stringResource(R.string.delete_rule_dialog_title)) },
+            text = { Text(text = stringResource(R.string.delete_rule_dialog_message, rule.number)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.deleteRule(rule.id)
+                        ruleToDelete = null
+                    }
+                ) {
+                    Text(
+                        text = stringResource(R.string.delete_button),
+                        color = Color.Red,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { ruleToDelete = null }) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
 
     Box(
         modifier = Modifier
@@ -46,7 +76,7 @@ fun ManageRulesScreen(
                     shape = CircleShape,
                     modifier = Modifier.padding(bottom = 16.dp, end = 8.dp)
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = "Add Number", modifier = Modifier.size(28.dp))
+                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.cd_add_number), modifier = Modifier.size(28.dp))
                 }
             }
         ) { padding ->
@@ -59,14 +89,14 @@ fun ManageRulesScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "Add a number rule",
+                    text = stringResource(R.string.add_number_rule_title),
                     fontSize = 36.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Manage the numbers you want CallLogFence to remove from your call history.",
+                    text = stringResource(R.string.manage_rules_subtitle),
                     fontSize = 14.sp,
                     color = Color(0xFF6C757D),
                     lineHeight = 20.sp
@@ -75,7 +105,7 @@ fun ManageRulesScreen(
                 Spacer(modifier = Modifier.height(28.dp))
 
                 if (rules.isEmpty()) {
-                    // Empty State (Screen 7)
+                    // Empty State
                     Card(
                         shape = RoundedCornerShape(28.dp),
                         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -110,7 +140,7 @@ fun ManageRulesScreen(
                             Spacer(modifier = Modifier.height(28.dp))
 
                             Text(
-                                text = "No Numbers Added\nYet",
+                                text = stringResource(R.string.no_numbers_added_title),
                                 fontSize = 28.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.Black,
@@ -121,7 +151,7 @@ fun ManageRulesScreen(
                             Spacer(modifier = Modifier.height(16.dp))
 
                             Text(
-                                text = "Add a number or pattern to identify which call records to remove.",
+                                text = stringResource(R.string.no_numbers_added_subtitle),
                                 fontSize = 14.sp,
                                 color = Color(0xFF6C757D),
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -145,7 +175,7 @@ fun ManageRulesScreen(
                                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF003366))
                                 ) {
                                     Text(
-                                        text = "+ Add Your First Number",
+                                        text = stringResource(R.string.add_first_number),
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = Color.White
@@ -168,14 +198,14 @@ fun ManageRulesScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "You can match exact numbers or use numbers that start or end with specific digits.",
+                            text = stringResource(R.string.matching_explanation_note),
                             fontSize = 13.sp,
                             color = Color(0xFF6C757D),
                             lineHeight = 18.sp
                         )
                     }
                 } else {
-                    // Populated State (Screen 6)
+                    // Populated State
                     Card(
                         shape = RoundedCornerShape(20.dp),
                         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -205,14 +235,16 @@ fun ManageRulesScreen(
                             Spacer(modifier = Modifier.width(16.dp))
                             Column {
                                 Text(
-                                    text = "Your Number Rules",
+                                    text = stringResource(R.string.your_number_rules_title),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 18.sp,
                                     color = Color.Black
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
+                                val subtitle = if (rules.size == 1) stringResource(R.string.number_rules_configured_singular)
+                                else stringResource(R.string.number_rules_configured_plural, rules.size)
                                 Text(
-                                    text = "${rules.size} rule${if (rules.size == 1) "" else "s"} configured to identify matching call records.",
+                                    text = subtitle,
                                     fontSize = 13.sp,
                                     color = Color(0xFF6C757D)
                                 )
@@ -223,7 +255,7 @@ fun ManageRulesScreen(
                     Spacer(modifier = Modifier.height(24.dp))
 
                     Text(
-                        text = "SAVED NUMBER RULES",
+                        text = stringResource(R.string.saved_number_rules_header),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF6C757D)
@@ -277,19 +309,19 @@ fun ManageRulesScreen(
                                             Spacer(modifier = Modifier.height(2.dp))
                                             Text(
                                                 text = when (rule.matchType) {
-                                                    MatchType.EXACT -> "Exact Number"
-                                                    MatchType.STARTS_WITH -> "Starts With"
-                                                    MatchType.ENDS_WITH -> "Ends With"
+                                                    MatchType.EXACT -> stringResource(R.string.match_exact_number)
+                                                    MatchType.STARTS_WITH -> stringResource(R.string.match_starts_with)
+                                                    MatchType.ENDS_WITH -> stringResource(R.string.match_ends_with)
                                                 },
                                                 fontSize = 13.sp,
                                                 color = Color(0xFF6C757D)
                                             )
                                         }
                                     }
-                                    IconButton(onClick = { viewModel.deleteRule(rule.id) }) {
+                                    IconButton(onClick = { ruleToDelete = rule }) {
                                         Icon(
                                             Icons.Outlined.Delete,
-                                            contentDescription = "Delete Rule",
+                                            contentDescription = stringResource(R.string.cd_delete_rule),
                                             tint = Color(0xFF6C757D)
                                         )
                                     }
