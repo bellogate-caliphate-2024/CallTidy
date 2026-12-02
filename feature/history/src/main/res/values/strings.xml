@@ -3,7 +3,7 @@
     <string name="clear_button">Clear</string>
     <string name="cd_clear">Clear</string>
     <string name="history_subtitle">Call records removed by CallTidy.</string>
-    <string name="no_deleted_calls_title">No Deleted Calls\nYet</string>
+    <string name="no_deleted_calls_title">No Deleted Calls Yet</string>
     <string name="no_deleted_calls_subtitle">When CallTidy removes matching call records, they\'ll appear here.</string>
     <string name="history_time_format">Today · %1$d:%2$s %3$s</string>
     <string name="cd_call_number">Call Number</string>
