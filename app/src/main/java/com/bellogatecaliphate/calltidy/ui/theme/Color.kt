@@ -23,10 +23,10 @@ val OnError = Color(0xFFFFFFFF)
 val ErrorContainer = Color(0xFFFFDAD6)
 val OnErrorContainer = Color(0xFF93000A)
 
-val Background = Color(0xFFF8F9FC)
+val Background = Color(0xFFFFFFFF)
 val OnBackground = Color(0xFF191C1E)
 
-val Surface = Color(0xFFF8F9FC)
+val Surface = Color(0xFFFFFFFF)
 val OnSurface = Color(0xFF191C1E)
 val SurfaceVariant = Color(0xFFE1E2E5)
 val OnSurfaceVariant = Color(0xFF414750)
