@@ -2,10 +2,57 @@ package com.bellogatecaliphate.calltidy.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val Primary = Color(0xFF00497D)
+val OnPrimary = Color(0xFFFFFFFF)
+val PrimaryContainer = Color(0xFF0061A4)
+val OnPrimaryContainer = Color(0xFFC0DBFF)
+val InversePrimary = Color(0xFF9FCAFF)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val Secondary = Color(0xFF535F70)
+val OnSecondary = Color(0xFFFFFFFF)
+val SecondaryContainer = Color(0xFFD7E3F8)
+val OnSecondaryContainer = Color(0xFF596576)
+
+val Tertiary = Color(0xFF52405F)
+val OnTertiary = Color(0xFFFFFFFF)
+val TertiaryContainer = Color(0xFF6B5778)
+val OnTertiaryContainer = Color(0xFFE9D0F7)
+
+val Error = Color(0xFFBA1A1A)
+val OnError = Color(0xFFFFFFFF)
+val ErrorContainer = Color(0xFFFFDAD6)
+val OnErrorContainer = Color(0xFF93000A)
+
+val Background = Color(0xFFF8F9FC)
+val OnBackground = Color(0xFF191C1E)
+
+val Surface = Color(0xFFF8F9FC)
+val OnSurface = Color(0xFF191C1E)
+val SurfaceVariant = Color(0xFFE1E2E5)
+val OnSurfaceVariant = Color(0xFF414750)
+val SurfaceTint = Color(0xFF0061A4)
+
+val SurfaceContainer = Color(0xFFEDEEF1)
+val SurfaceContainerLow = Color(0xFFF2F3F6)
+val SurfaceContainerLowest = Color(0xFFFFFFFF)
+val SurfaceContainerHigh = Color(0xFFE7E8EB)
+val SurfaceContainerHighest = Color(0xFFE1E2E5)
+
+val Outline = Color(0xFF717782)
+val OutlineVariant = Color(0xFFC1C7D2)
+
+val InverseSurface = Color(0xFF2E3133)
+val InverseOnSurface = Color(0xFFEFF1F4)
+
+val PrimaryFixed = Color(0xFFD1E4FF)
+val PrimaryFixedDim = Color(0xFF9FCAFF)
+val OnPrimaryFixed = Color(0xFF001D36)
+val OnPrimaryFixedVariant = Color(0xFF00497D)
+val SecondaryFixed = Color(0xFFD7E3F8)
+val SecondaryFixedDim = Color(0xFFBBC7DB)
+val OnSecondaryFixed = Color(0xFF101C2B)
+val OnSecondaryFixedVariant = Color(0xFF3C4858)
+val TertiaryFixed = Color(0xFFF3DAFF)
+val TertiaryFixedDim = Color(0xFFD6BEE4)
+val OnTertiaryFixed = Color(0xFF251431)
+val OnTertiaryFixedVariant = Color(0xFF523F5F)

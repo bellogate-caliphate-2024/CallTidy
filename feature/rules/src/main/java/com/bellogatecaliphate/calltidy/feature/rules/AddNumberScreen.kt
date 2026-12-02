@@ -43,7 +43,7 @@ fun AddNumberScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -56,21 +56,23 @@ fun AddNumberScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onNavigateBack, modifier = Modifier.offset(x = (-12).dp)) {
-                    Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back), tint = Color.Black)
+                    Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onBackground)
                 }
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
                     text = stringResource(R.string.add_number_title),
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             }
+
             Spacer(modifier = Modifier.height(8.dp))
+
             Text(
                 text = stringResource(R.string.add_number_subtitle),
                 fontSize = 14.sp,
-                color = Color(0xFF6C757D),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 lineHeight = 20.sp
             )
 
@@ -85,14 +87,14 @@ fun AddNumberScreen(
                     text = stringResource(R.string.phone_number_or_digits_label),
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 val countText = if (digitCount == 1) stringResource(R.string.digits_count_singular, digitCount)
                 else stringResource(R.string.digits_count_plural, digitCount)
                 Text(
                     text = countText,
                     fontSize = 14.sp,
-                    color = Color(0xFF6C757D)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -106,7 +108,7 @@ fun AddNumberScreen(
                     Icon(
                         Icons.Outlined.GridView,
                         contentDescription = null,
-                        tint = Color(0xFF6C757D),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp)
                     )
                 },
@@ -116,9 +118,9 @@ fun AddNumberScreen(
                 shape = RoundedCornerShape(20.dp),
                 singleLine = true,
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
-                    focusedBorderColor = Color(0xFF003366),
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
                     unfocusedBorderColor = Color(0xFFE5E7EB)
                 )
             )
@@ -129,14 +131,14 @@ fun AddNumberScreen(
                 Icon(
                     Icons.Outlined.Info,
                     contentDescription = null,
-                    tint = Color(0xFF6C757D),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = stringResource(R.string.enter_phone_number_note),
                     fontSize = 12.sp,
-                    color = Color(0xFF6C757D)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -146,7 +148,7 @@ fun AddNumberScreen(
                 text = stringResource(R.string.match_type_label),
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onBackground
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -186,7 +188,7 @@ fun AddNumberScreen(
 
             Card(
                 shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFF0F4F8)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -196,14 +198,14 @@ fun AddNumberScreen(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = Color(0xFFDCEBFA),
+                        color = MaterialTheme.colorScheme.secondaryContainer,
                         modifier = Modifier.size(36.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 Icons.Outlined.Lightbulb,
                                 contentDescription = null,
-                                tint = Color(0xFF003366),
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -214,7 +216,7 @@ fun AddNumberScreen(
                             text = stringResource(R.string.how_matching_works_header),
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
-                            color = Color(0xFF003366)
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         val explanation = when (selectedMatchType) {
@@ -225,7 +227,7 @@ fun AddNumberScreen(
                         Text(
                             text = explanation,
                             fontSize = 13.sp,
-                            color = Color(0xFF495057),
+                            color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 18.sp
                         )
                     }
@@ -236,7 +238,7 @@ fun AddNumberScreen(
 
             Surface(
                 shape = RoundedCornerShape(32.dp),
-                color = Color(0xFFE2EEFC),
+                color = MaterialTheme.colorScheme.secondaryContainer,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Button(
@@ -255,9 +257,9 @@ fun AddNumberScreen(
                         .padding(6.dp)
                         .height(56.dp),
                     shape = RoundedCornerShape(28.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF003366))
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                 ) {
-                    Text(text = stringResource(R.string.save_number_button), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(text = stringResource(R.string.save_number_button), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary)
                 }
             }
 
@@ -267,7 +269,7 @@ fun AddNumberScreen(
                 onClick = onNavigateBack,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
-                Text(text = stringResource(R.string.cancel), fontSize = 16.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Medium)
+                Text(text = stringResource(R.string.cancel), fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Medium)
             }
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -284,12 +286,12 @@ fun MatchTypeCard(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    val borderColor = if (isSelected) Color(0xFF003366) else Color(0xFFE5E7EB)
+    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else Color(0xFFE5E7EB)
     val borderWidth = if (isSelected) 2.dp else 1.dp
 
     Card(
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
@@ -305,17 +307,17 @@ fun MatchTypeCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = title, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.Black)
+                    Text(text = title, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
                     if (badge != null) {
                         Spacer(modifier = Modifier.width(8.dp))
                         Surface(
                             shape = RoundedCornerShape(8.dp),
-                            color = Color(0xFFE0EEFC)
+                            color = MaterialTheme.colorScheme.secondaryContainer
                         ) {
                             Text(
                                 text = badge,
                                 fontSize = 11.sp,
-                                color = Color(0xFF003366),
+                                color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                                 fontWeight = FontWeight.Bold
                             )
@@ -323,7 +325,7 @@ fun MatchTypeCard(
                     }
                 }
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(text = description, fontSize = 13.sp, color = Color(0xFF6C757D))
+                Text(text = description, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.height(10.dp))
                 Surface(
                     shape = RoundedCornerShape(8.dp),
@@ -332,7 +334,7 @@ fun MatchTypeCard(
                     Text(
                         text = example,
                         fontSize = 12.sp,
-                        color = Color(0xFF495057),
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                     )
                 }
@@ -341,7 +343,7 @@ fun MatchTypeCard(
                 selected = isSelected,
                 onClick = onClick,
                 colors = RadioButtonDefaults.colors(
-                    selectedColor = Color(0xFF003366),
+                    selectedColor = MaterialTheme.colorScheme.primary,
                     unselectedColor = Color(0xFFD1D5DB)
                 )
             )

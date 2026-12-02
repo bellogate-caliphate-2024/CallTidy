@@ -36,7 +36,7 @@ fun CleanupIntervalScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -49,14 +49,14 @@ fun CleanupIntervalScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onNavigateBack, modifier = Modifier.offset(x = (-12).dp)) {
-                    Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back), tint = Color.Black)
+                    Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onBackground)
                 }
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
                     text = stringResource(R.string.cleanup_interval_title),
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             }
 
@@ -65,7 +65,7 @@ fun CleanupIntervalScreen(
             Text(
                 text = stringResource(R.string.cleanup_interval_subtitle),
                 fontSize = 14.sp,
-                color = Color(0xFF6C757D),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 lineHeight = 20.sp
             )
 
@@ -80,12 +80,12 @@ fun CleanupIntervalScreen(
                     text = stringResource(R.string.check_frequency_header),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF6C757D)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = stringResource(R.string.single_selection),
                     fontSize = 13.sp,
-                    color = Color(0xFF003366),
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -134,7 +134,7 @@ fun CleanupIntervalScreen(
 
             Card(
                 shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFF0F4F8)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -144,14 +144,14 @@ fun CleanupIntervalScreen(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = Color(0xFFDCEBFA),
+                        color = MaterialTheme.colorScheme.secondaryContainer,
                         modifier = Modifier.size(36.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 Icons.Outlined.Schedule,
                                 contentDescription = null,
-                                tint = Color(0xFF003366),
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -162,20 +162,20 @@ fun CleanupIntervalScreen(
                             text = stringResource(R.string.how_it_works_header),
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
-                            color = Color(0xFF003366)
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = stringResource(R.string.how_it_works_body1),
                             fontSize = 13.sp,
-                            color = Color(0xFF495057),
+                            color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 18.sp
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = stringResource(R.string.how_it_works_body2),
                             fontSize = 12.sp,
-                            color = Color(0xFF6C757D),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             lineHeight = 16.sp
                         )
                     }
@@ -186,7 +186,7 @@ fun CleanupIntervalScreen(
 
             Surface(
                 shape = RoundedCornerShape(32.dp),
-                color = Color(0xFFE2EEFC),
+                color = MaterialTheme.colorScheme.secondaryContainer,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Button(
@@ -200,9 +200,9 @@ fun CleanupIntervalScreen(
                         .padding(6.dp)
                         .height(56.dp),
                     shape = RoundedCornerShape(28.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF003366))
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                 ) {
-                    Text(text = stringResource(R.string.save_interval), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(text = stringResource(R.string.save_interval), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary)
                 }
             }
 
@@ -212,7 +212,7 @@ fun CleanupIntervalScreen(
                 onClick = onNavigateBack,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
-                Text(text = stringResource(R.string.cancel), fontSize = 16.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Medium)
+                Text(text = stringResource(R.string.cancel), fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Medium)
             }
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -228,12 +228,12 @@ fun IntervalOptionCard(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    val borderColor = if (isSelected) Color(0xFF003366) else Color(0xFFE5E7EB)
+    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else Color(0xFFE5E7EB)
     val borderWidth = if (isSelected) 2.dp else 1.dp
 
     Card(
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
@@ -249,17 +249,17 @@ fun IntervalOptionCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = title, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.Black)
+                    Text(text = title, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
                     if (isCurrent) {
                         Spacer(modifier = Modifier.width(8.dp))
                         Surface(
                             shape = RoundedCornerShape(8.dp),
-                            color = Color(0xFFE0EEFC)
+                            color = MaterialTheme.colorScheme.secondaryContainer
                         ) {
                             Text(
                                 text = stringResource(R.string.badge_current),
                                 fontSize = 11.sp,
-                                color = Color(0xFF003366),
+                                color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                                 fontWeight = FontWeight.Bold
                             )
@@ -267,13 +267,13 @@ fun IntervalOptionCard(
                     }
                 }
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(text = description, fontSize = 13.sp, color = Color(0xFF6C757D))
+                Text(text = description, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             RadioButton(
                 selected = isSelected,
                 onClick = onClick,
                 colors = RadioButtonDefaults.colors(
-                    selectedColor = Color(0xFF003366),
+                    selectedColor = MaterialTheme.colorScheme.primary,
                     unselectedColor = Color(0xFFD1D5DB)
                 )
             )

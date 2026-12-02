@@ -36,7 +36,7 @@ fun HistoryScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -54,7 +54,7 @@ fun HistoryScreen(
                     text = stringResource(R.string.deleted_calls_title),
                     fontSize = 36.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 if (deletedCalls.isNotEmpty()) {
                     Button(
@@ -67,11 +67,11 @@ fun HistoryScreen(
                             Icon(
                                 Icons.Outlined.Delete,
                                 contentDescription = stringResource(R.string.cd_clear),
-                                tint = Color.DarkGray,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(text = stringResource(R.string.clear_button), color = Color.DarkGray, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text(text = stringResource(R.string.clear_button), color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                         }
                     }
                 }
@@ -81,7 +81,7 @@ fun HistoryScreen(
             Text(
                 text = stringResource(R.string.history_subtitle),
                 fontSize = 14.sp,
-                color = Color(0xFF6C757D)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(modifier = Modifier.height(28.dp))
@@ -90,7 +90,7 @@ fun HistoryScreen(
                 // Empty State
                 Card(
                     shape = RoundedCornerShape(28.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -106,14 +106,14 @@ fun HistoryScreen(
 
                         Surface(
                             shape = CircleShape,
-                            color = Color(0xFFDCEBFA),
+                            color = MaterialTheme.colorScheme.secondaryContainer,
                             modifier = Modifier.size(110.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     Icons.Outlined.History,
                                     contentDescription = null,
-                                    tint = Color(0xFF003366),
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(54.dp)
                                 )
                             }
@@ -125,7 +125,7 @@ fun HistoryScreen(
                             text = stringResource(R.string.no_deleted_calls_title),
                             fontSize = 28.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.Black,
+                            color = MaterialTheme.colorScheme.onSurface,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             lineHeight = 34.sp
                         )
@@ -135,7 +135,7 @@ fun HistoryScreen(
                         Text(
                             text = stringResource(R.string.no_deleted_calls_subtitle),
                             fontSize = 14.sp,
-                            color = Color(0xFF6C757D),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             lineHeight = 20.sp
                         )
@@ -152,7 +152,7 @@ fun HistoryScreen(
                     items(deletedCalls) { record ->
                         Card(
                             shape = RoundedCornerShape(20.dp),
-                            colors = CardDefaults.cardColors(containerColor = Color.White),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -168,14 +168,14 @@ fun HistoryScreen(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Surface(
                                         shape = CircleShape,
-                                        color = Color(0xFFDCEBFA),
+                                        color = MaterialTheme.colorScheme.secondaryContainer,
                                         modifier = Modifier.size(48.dp)
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
                                             Icon(
                                                 Icons.Outlined.CallReceived,
                                                 contentDescription = null,
-                                                tint = Color(0xFF003366),
+                                                tint = MaterialTheme.colorScheme.primary,
                                                 modifier = Modifier.size(24.dp)
                                             )
                                         }
@@ -186,7 +186,7 @@ fun HistoryScreen(
                                             text = record.number,
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 18.sp,
-                                            color = Color.Black
+                                            color = MaterialTheme.colorScheme.onSurface
                                         )
                                         Spacer(modifier = Modifier.height(2.dp))
                                         val cal = Calendar.getInstance().apply { timeInMillis = if (record.callTime > 0) record.callTime else record.deletedAt }
@@ -198,7 +198,7 @@ fun HistoryScreen(
                                         Text(
                                             text = timeStr,
                                             fontSize = 13.sp,
-                                            color = Color(0xFF6C757D)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -210,14 +210,14 @@ fun HistoryScreen(
                                 ) {
                                     Surface(
                                         shape = CircleShape,
-                                        color = Color(0xFFDCEBFA),
+                                        color = MaterialTheme.colorScheme.secondaryContainer,
                                         modifier = Modifier.size(44.dp)
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
                                             Icon(
                                                 Icons.Outlined.Call,
                                                 contentDescription = stringResource(R.string.cd_call_number),
-                                                tint = Color(0xFF003366),
+                                                tint = MaterialTheme.colorScheme.primary,
                                                 modifier = Modifier.size(22.dp)
                                             )
                                         }

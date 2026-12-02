@@ -86,7 +86,7 @@ class MainActivity : ComponentActivity() {
                                                 Icon(
                                                     Icons.Outlined.Shield,
                                                     contentDescription = stringResource(R.string.nav_home),
-                                                    tint = if (currentRoute == "home") Color(0xFF003366) else Color(0xFF6C757D),
+                                                    tint = if (currentRoute == "home") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(22.dp)
                                                 )
                                             },
@@ -105,7 +105,7 @@ class MainActivity : ComponentActivity() {
                                                 Icon(
                                                     Icons.Outlined.Block,
                                                     contentDescription = stringResource(R.string.nav_numbers),
-                                                    tint = if (currentRoute == "numbers") Color(0xFF003366) else Color(0xFF6C757D),
+                                                    tint = if (currentRoute == "numbers") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(22.dp)
                                                 )
                                             },
@@ -124,7 +124,7 @@ class MainActivity : ComponentActivity() {
                                                 Icon(
                                                     Icons.Outlined.Schedule,
                                                     contentDescription = stringResource(R.string.nav_history),
-                                                    tint = if (currentRoute == "history") Color(0xFF003366) else Color(0xFF6C757D),
+                                                    tint = if (currentRoute == "history") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(22.dp)
                                                 )
                                             },
@@ -206,7 +206,7 @@ fun NavItem(
     ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = if (isSelected) Color(0xFFDCEBFA) else Color.Transparent,
+            color = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
             modifier = Modifier.height(32.dp)
         ) {
             Box(
@@ -221,7 +221,7 @@ fun NavItem(
             text = label,
             fontSize = 12.sp,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-            color = if (isSelected) Color(0xFF003366) else Color(0xFF6C757D)
+            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

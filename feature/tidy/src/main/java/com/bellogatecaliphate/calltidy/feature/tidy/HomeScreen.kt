@@ -91,7 +91,7 @@ fun HomeScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -105,7 +105,7 @@ fun HomeScreen(
                 text = stringResource(R.string.app_title),
                 fontSize = 36.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onBackground
             )
 
             Spacer(modifier = Modifier.height(28.dp))
@@ -114,7 +114,7 @@ fun HomeScreen(
                 // Empty State
                 Card(
                     shape = RoundedCornerShape(28.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -131,19 +131,19 @@ fun HomeScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Surface(
                                 shape = CircleShape,
-                                color = Color(0xFFDCEBFA),
+                                color = MaterialTheme.colorScheme.secondaryContainer,
                                 modifier = Modifier.size(110.dp)
                             ) {}
                             Box(modifier = Modifier.size(60.dp), contentAlignment = Alignment.Center) {
                                 Icon(
                                     Icons.Outlined.Shield,
                                     contentDescription = null,
-                                    tint = Color(0xFF003366),
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(54.dp)
                                 )
                                 Surface(
                                     shape = CircleShape,
-                                    color = Color(0xFF003366),
+                                    color = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier
                                         .size(24.dp)
                                         .align(Alignment.BottomEnd)
@@ -152,7 +152,7 @@ fun HomeScreen(
                                         Icon(
                                             Icons.Default.Phone,
                                             contentDescription = null,
-                                            tint = Color.White,
+                                            tint = MaterialTheme.colorScheme.onPrimary,
                                             modifier = Modifier.size(13.dp)
                                         )
                                     }
@@ -166,7 +166,7 @@ fun HomeScreen(
                             text = stringResource(R.string.home_empty_title),
                             fontSize = 28.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.Black,
+                            color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 34.sp,
                             modifier = Modifier.align(Alignment.CenterHorizontally),
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -177,7 +177,7 @@ fun HomeScreen(
                         Text(
                             text = stringResource(R.string.home_empty_subtitle),
                             fontSize = 14.sp,
-                            color = Color(0xFF6C757D),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             lineHeight = 20.sp,
                             modifier = Modifier.padding(horizontal = 4.dp)
@@ -187,7 +187,7 @@ fun HomeScreen(
 
                         Surface(
                             shape = RoundedCornerShape(32.dp),
-                            color = Color(0xFFE2EEFC),
+                            color = MaterialTheme.colorScheme.secondaryContainer,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 4.dp)
@@ -199,13 +199,13 @@ fun HomeScreen(
                                     .padding(6.dp)
                                     .height(56.dp),
                                 shape = RoundedCornerShape(28.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF003366))
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                             ) {
                                 Text(
                                     text = stringResource(R.string.add_first_number),
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.White
+                                    color = MaterialTheme.colorScheme.onPrimary
                                 )
                             }
                         }
@@ -226,21 +226,21 @@ fun HomeScreen(
                     Icon(
                         Icons.Outlined.Lock,
                         contentDescription = null,
-                        tint = Color(0xFF6C757D),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
                         text = stringResource(R.string.on_device_processing_note),
                         fontSize = 13.sp,
-                        color = Color(0xFF6C757D)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             } else {
                 // Populated State
                 Card(
                     shape = RoundedCornerShape(28.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -254,14 +254,14 @@ fun HomeScreen(
                         ) {
                             Surface(
                                 shape = CircleShape,
-                                color = Color(0xFFDCEBFA),
+                                color = MaterialTheme.colorScheme.secondaryContainer,
                                 modifier = Modifier.size(52.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         Icons.Default.Refresh,
                                         contentDescription = null,
-                                        tint = Color(0xFF003366),
+                                        tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(24.dp)
                                     )
                                 }
@@ -292,7 +292,7 @@ fun HomeScreen(
                                 },
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = Color.White,
-                                    checkedTrackColor = Color(0xFF003366),
+                                    checkedTrackColor = MaterialTheme.colorScheme.primary,
                                     uncheckedThumbColor = Color.White,
                                     uncheckedTrackColor = Color(0xFFD1D5DB)
                                 )
@@ -305,7 +305,7 @@ fun HomeScreen(
                             text = stringResource(R.string.automatic_cleanup_title),
                             fontSize = 32.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.Black,
+                            color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 36.sp
                         )
 
@@ -328,7 +328,7 @@ fun HomeScreen(
                             Text(
                                 text = stringResource(R.string.active_description),
                                 fontSize = 14.sp,
-                                color = Color(0xFF6C757D),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 lineHeight = 18.sp
                             )
                         } else {
@@ -348,7 +348,7 @@ fun HomeScreen(
                             Text(
                                 text = stringResource(R.string.inactive_description),
                                 fontSize = 14.sp,
-                                color = Color(0xFF6C757D),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 lineHeight = 18.sp
                             )
                         }
@@ -379,14 +379,14 @@ fun HomeScreen(
                                 }
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
-                                    Text(text = stringResource(R.string.cleanup_interval_header), fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
-                                    Text(text = stringResource(R.string.cleanup_interval_format, state.cleanupIntervalMinutes), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                                    Text(text = stringResource(R.string.cleanup_interval_header), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
+                                    Text(text = stringResource(R.string.cleanup_interval_format, state.cleanupIntervalMinutes), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                                 }
                             }
                             TextButton(onClick = onNavigateToInterval) {
                                 Text(
                                     text = if (state.isAutomaticCleanupEnabled) stringResource(R.string.change_link) else stringResource(R.string.requires_automatic_cleanup),
-                                    color = if (state.isAutomaticCleanupEnabled) Color(0xFF003366) else Color(0xFF6C757D),
+                                    color = if (state.isAutomaticCleanupEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp
                                 )
@@ -401,7 +401,7 @@ fun HomeScreen(
                     text = stringResource(R.string.system_summary_header),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF6C757D)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -409,7 +409,7 @@ fun HomeScreen(
                 // Number Rules Card
                 Card(
                     shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -425,16 +425,16 @@ fun HomeScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Surface(
                                 shape = CircleShape,
-                                color = Color(0xFFDCEBFA),
+                                color = MaterialTheme.colorScheme.secondaryContainer,
                                 modifier = Modifier.size(44.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    Icon(Icons.Default.List, contentDescription = null, tint = Color(0xFF003366), modifier = Modifier.size(22.dp))
+                                    Icon(Icons.Default.List, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
                                 }
                             }
                             Spacer(modifier = Modifier.width(14.dp))
                             Column {
-                                Text(text = stringResource(R.string.number_rules_header), fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
+                                Text(text = stringResource(R.string.number_rules_header), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
                                 val rulesText = if (state.isAutomaticCleanupEnabled) {
                                     if (state.rulesCount == 1) stringResource(R.string.number_rules_subtitle_active_one)
                                     else stringResource(R.string.number_rules_subtitle_active, state.rulesCount)
@@ -442,11 +442,11 @@ fun HomeScreen(
                                     if (state.rulesCount == 1) stringResource(R.string.number_rules_subtitle_inactive_one)
                                     else stringResource(R.string.number_rules_subtitle_inactive, state.rulesCount)
                                 }
-                                Text(text = rulesText, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                                Text(text = rulesText, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                             }
                         }
                         TextButton(onClick = onNavigateToManageRules) {
-                            Text(text = stringResource(R.string.manage_link), color = Color(0xFF003366), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text(text = stringResource(R.string.manage_link), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                         }
                     }
                 }
@@ -456,7 +456,7 @@ fun HomeScreen(
                 // Background Service Card
                 Card(
                     shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -483,7 +483,7 @@ fun HomeScreen(
                         }
                         Spacer(modifier = Modifier.width(14.dp))
                         Column {
-                            Text(text = stringResource(R.string.background_service_header), fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
+                            Text(text = stringResource(R.string.background_service_header), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Box(
                                     modifier = Modifier
@@ -495,13 +495,13 @@ fun HomeScreen(
                                     text = if (state.isServiceRunning) stringResource(R.string.status_running) else stringResource(R.string.status_not_running),
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.Black
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                             Text(
                                 text = if (state.isServiceRunning) stringResource(R.string.service_active_desc) else stringResource(R.string.service_inactive_desc),
                                 fontSize = 12.sp,
-                                color = Color(0xFF6C757D)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -512,7 +512,7 @@ fun HomeScreen(
                 // Last Cleanup Card
                 Card(
                     shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -535,10 +535,10 @@ fun HomeScreen(
                         }
                         Spacer(modifier = Modifier.width(14.dp))
                         Column {
-                            Text(text = stringResource(R.string.last_cleanup_header), fontSize = 11.sp, color = Color(0xFF6C757D), fontWeight = FontWeight.Bold)
+                            Text(text = stringResource(R.string.last_cleanup_header), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
                             val lastText = if (state.lastCleanupText == "No cleanup yet") stringResource(R.string.no_cleanup_yet) else state.lastCleanupText
-                            Text(text = lastText, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.Black)
-                            Text(text = stringResource(R.string.last_cleanup_subtitle), fontSize = 12.sp, color = Color(0xFF6C757D))
+                            Text(text = lastText, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                            Text(text = stringResource(R.string.last_cleanup_subtitle), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -547,7 +547,7 @@ fun HomeScreen(
 
                 Surface(
                     shape = RoundedCornerShape(32.dp),
-                    color = Color(0xFFE2EEFC),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Button(
@@ -561,9 +561,9 @@ fun HomeScreen(
                             .padding(6.dp)
                             .height(56.dp),
                         shape = RoundedCornerShape(28.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF003366))
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                     ) {
-                        Text(text = stringResource(R.string.run_cleanup_now), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        Text(text = stringResource(R.string.run_cleanup_now), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary)
                     }
                 }
 
@@ -571,7 +571,7 @@ fun HomeScreen(
                 Text(
                     text = stringResource(R.string.manual_cleanup_note),
                     fontSize = 12.sp,
-                    color = Color(0xFF6C757D),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
 

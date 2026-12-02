@@ -48,7 +48,7 @@ fun ManageRulesScreen(
                 ) {
                     Text(
                         text = stringResource(R.string.delete_button),
-                        color = Color.Red,
+                        color = MaterialTheme.colorScheme.error,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -64,15 +64,15 @@ fun ManageRulesScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Scaffold(
             containerColor = Color.Transparent,
             floatingActionButton = {
                 FloatingActionButton(
                     onClick = onNavigateToAddNumber,
-                    containerColor = Color(0xFF003366),
-                    contentColor = Color.White,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                     shape = CircleShape,
                     modifier = Modifier.padding(bottom = 16.dp, end = 8.dp)
                 ) {
@@ -91,13 +91,13 @@ fun ManageRulesScreen(
                     text = stringResource(R.string.add_number_rule_title),
                     fontSize = 36.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.manage_rules_subtitle),
                     fontSize = 14.sp,
-                    color = Color(0xFF6C757D),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 20.sp
                 )
 
@@ -107,7 +107,7 @@ fun ManageRulesScreen(
                     // Empty State
                     Card(
                         shape = RoundedCornerShape(28.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -123,14 +123,14 @@ fun ManageRulesScreen(
 
                             Surface(
                                 shape = CircleShape,
-                                color = Color(0xFFDCEBFA),
+                                color = MaterialTheme.colorScheme.secondaryContainer,
                                 modifier = Modifier.size(110.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         Icons.Outlined.FilterAlt,
                                         contentDescription = null,
-                                        tint = Color(0xFF003366),
+                                        tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(54.dp)
                                     )
                                 }
@@ -142,7 +142,7 @@ fun ManageRulesScreen(
                                 text = stringResource(R.string.no_numbers_added_title),
                                 fontSize = 28.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.Black,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                 lineHeight = 34.sp
                             )
@@ -152,7 +152,7 @@ fun ManageRulesScreen(
                             Text(
                                 text = stringResource(R.string.no_numbers_added_subtitle),
                                 fontSize = 14.sp,
-                                color = Color(0xFF6C757D),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                 lineHeight = 20.sp
                             )
@@ -161,7 +161,7 @@ fun ManageRulesScreen(
 
                             Surface(
                                 shape = RoundedCornerShape(32.dp),
-                                color = Color(0xFFE2EEFC),
+                                color = MaterialTheme.colorScheme.secondaryContainer,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Button(
@@ -171,13 +171,13 @@ fun ManageRulesScreen(
                                         .padding(6.dp)
                                         .height(56.dp),
                                     shape = RoundedCornerShape(28.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF003366))
+                                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                                 ) {
                                     Text(
                                         text = stringResource(R.string.add_first_number),
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color.White
+                                        color = MaterialTheme.colorScheme.onPrimary
                                     )
                                 }
                             }
@@ -192,14 +192,14 @@ fun ManageRulesScreen(
                         Icon(
                             Icons.Outlined.FilterAlt,
                             contentDescription = null,
-                            tint = Color(0xFF6C757D),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = stringResource(R.string.matching_explanation_note),
                             fontSize = 13.sp,
-                            color = Color(0xFF6C757D),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             lineHeight = 18.sp
                         )
                     }
@@ -207,7 +207,7 @@ fun ManageRulesScreen(
                     // Populated State
                     Card(
                         shape = RoundedCornerShape(20.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -219,14 +219,14 @@ fun ManageRulesScreen(
                         ) {
                             Surface(
                                 shape = CircleShape,
-                                color = Color(0xFFDCEBFA),
+                                color = MaterialTheme.colorScheme.secondaryContainer,
                                 modifier = Modifier.size(48.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         Icons.Outlined.PhonelinkSetup,
                                         contentDescription = null,
-                                        tint = Color(0xFF003366),
+                                        tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(24.dp)
                                     )
                                 }
@@ -237,7 +237,7 @@ fun ManageRulesScreen(
                                     text = stringResource(R.string.your_number_rules_title),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 18.sp,
-                                    color = Color.Black
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 val subtitle = if (rules.size == 1) stringResource(R.string.number_rules_configured_singular)
@@ -245,7 +245,7 @@ fun ManageRulesScreen(
                                 Text(
                                     text = subtitle,
                                     fontSize = 13.sp,
-                                    color = Color(0xFF6C757D)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -257,7 +257,7 @@ fun ManageRulesScreen(
                         text = stringResource(R.string.saved_number_rules_header),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF6C757D)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
                     Spacer(modifier = Modifier.height(12.dp))
@@ -269,7 +269,7 @@ fun ManageRulesScreen(
                         items(rules) { rule ->
                             Card(
                                 shape = RoundedCornerShape(20.dp),
-                                colors = CardDefaults.cardColors(containerColor = Color.White),
+                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -285,14 +285,14 @@ fun ManageRulesScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Surface(
                                             shape = CircleShape,
-                                            color = Color(0xFF003366),
+                                            color = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(44.dp)
                                         ) {
                                             Box(contentAlignment = Alignment.Center) {
                                                 Icon(
                                                     Icons.Outlined.Smartphone,
                                                     contentDescription = null,
-                                                    tint = Color.White,
+                                                    tint = MaterialTheme.colorScheme.onPrimary,
                                                     modifier = Modifier.size(22.dp)
                                                 )
                                             }
@@ -303,7 +303,7 @@ fun ManageRulesScreen(
                                                 text = rule.number,
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 18.sp,
-                                                color = Color.Black
+                                                color = MaterialTheme.colorScheme.onSurface
                                             )
                                             Spacer(modifier = Modifier.height(2.dp))
                                             Text(
@@ -313,7 +313,7 @@ fun ManageRulesScreen(
                                                     MatchType.ENDS_WITH -> stringResource(R.string.match_ends_with)
                                                 },
                                                 fontSize = 13.sp,
-                                                color = Color(0xFF6C757D)
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
                                         }
                                     }
@@ -321,7 +321,7 @@ fun ManageRulesScreen(
                                         Icon(
                                             Icons.Outlined.Delete,
                                             contentDescription = stringResource(R.string.cd_delete_rule),
-                                            tint = Color(0xFF6C757D)
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
