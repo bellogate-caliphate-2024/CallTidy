@@ -3,7 +3,8 @@ package com.bellogatecaliphate.calltidy.feature.history
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bellogatecaliphate.calltidy.core.model.DeletedCallRecord
-import com.bellogatecaliphate.calltidy.data.calllog.repository.CallLogRepository
+import com.bellogatecaliphate.calltidy.domain.usecase.ClearHistoryUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.GetDeletedCallsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,7 +14,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
-    private val callLogRepository: CallLogRepository
+    private val getDeletedCallsUseCase: GetDeletedCallsUseCase,
+    private val clearHistoryUseCase: ClearHistoryUseCase
 ) : ViewModel() {
 
     private val _deletedCalls = MutableStateFlow<List<DeletedCallRecord>>(emptyList())
@@ -21,7 +23,7 @@ class HistoryViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            callLogRepository.getDeletedCalls().collect {
+            getDeletedCallsUseCase().collect {
                 _deletedCalls.value = it
             }
         }
@@ -29,7 +31,7 @@ class HistoryViewModel @Inject constructor(
 
     fun clearHistory() {
         viewModelScope.launch {
-            callLogRepository.clearHistory()
+            clearHistoryUseCase()
         }
     }
 }

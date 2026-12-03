@@ -17,25 +17,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.bellogatecaliphate.calltidy.feature.history.HistoryScreen
-import com.bellogatecaliphate.calltidy.feature.history.HistoryViewModel
 import com.bellogatecaliphate.calltidy.feature.home.CleanupIntervalScreen
 import com.bellogatecaliphate.calltidy.feature.home.HomeScreen
 import com.bellogatecaliphate.calltidy.feature.home.HomeViewModel
 import com.bellogatecaliphate.calltidy.feature.rules.AddNumberScreen
 import com.bellogatecaliphate.calltidy.feature.rules.ManageRulesScreen
-import com.bellogatecaliphate.calltidy.feature.rules.RulesViewModel
 
 @Composable
 fun MainScreen(
-    mainViewModel: MainViewModel,
-    homeViewModel: HomeViewModel,
-    rulesViewModel: RulesViewModel,
-    historyViewModel: HistoryViewModel
+    mainViewModel: MainViewModel = hiltViewModel(),
+    homeViewModel: HomeViewModel = hiltViewModel()
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -144,19 +141,15 @@ fun MainScreen(
                 }
                 composable("numbers") {
                     ManageRulesScreen(
-                        onNavigateToAddNumber = { navController.navigate("add_number") },
-                        viewModel = rulesViewModel
+                        onNavigateToAddNumber = { navController.navigate("add_number") }
                     )
                 }
                 composable("history") {
-                    HistoryScreen(
-                        viewModel = historyViewModel
-                    )
+                    HistoryScreen()
                 }
                 composable("add_number") {
                     AddNumberScreen(
-                        onNavigateBack = { navController.popBackStack() },
-                        viewModel = rulesViewModel
+                        onNavigateBack = { navController.popBackStack() }
                     )
                 }
                 composable("interval") {

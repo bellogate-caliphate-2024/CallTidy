@@ -1,0 +1,15 @@
+package com.bellogatecaliphate.calltidy.domain.usecase
+
+import com.bellogatecaliphate.calltidy.core.model.SpamRule
+import com.bellogatecaliphate.calltidy.data.rules.repository.RulesRepository
+import javax.inject.Inject
+
+class AddRuleUseCase @Inject constructor(
+    private val rulesRepository: RulesRepository
+) {
+    suspend operator fun invoke(rule: SpamRule) {
+        if (rule.number.isNotBlank()) {
+            rulesRepository.addRule(rule.copy(number = rule.number.trim()))
+        }
+    }
+}

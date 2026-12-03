@@ -2,8 +2,9 @@ package com.bellogatecaliphate.calltidy.feature.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bellogatecaliphate.calltidy.data.calllog.repository.CallLogRepository
-import com.bellogatecaliphate.calltidy.data.rules.repository.RulesRepository
+import com.bellogatecaliphate.calltidy.domain.usecase.GetDeletedCallsUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.GetRulesUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.PerformCleanupUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -20,8 +21,9 @@ data class HomeUiState(
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val rulesRepository: RulesRepository,
-    private val callLogRepository: CallLogRepository
+    private val getRulesUseCase: GetRulesUseCase,
+    private val getDeletedCallsUseCase: GetDeletedCallsUseCase,
+    private val performCleanupUseCase: PerformCleanupUseCase
 ) : ViewModel() {
 
     private val _isAutomaticCleanupEnabled = MutableStateFlow(false)
@@ -34,8 +36,8 @@ class HomeViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             combine(
-                rulesRepository.getRules(),
-                callLogRepository.getDeletedCalls(),
+                getRulesUseCase(),
+                getDeletedCallsUseCase(),
                 _isAutomaticCleanupEnabled,
                 _cleanupIntervalMinutes,
                 _lastCleanupText
@@ -64,8 +66,8 @@ class HomeViewModel @Inject constructor(
 
     fun runManualCleanup(onResult: (Int) -> Unit) {
         viewModelScope.launch {
-            val rules = rulesRepository.getRules().first()
-            val deletedCount = callLogRepository.performCleanup(rules)
+            val rules = getRulesUseCase().first()
+            val deletedCount = performCleanupUseCase(rules)
             _lastCleanupText.value = "Just now — Completed — $deletedCount matching records removed"
             onResult(deletedCount)
         }

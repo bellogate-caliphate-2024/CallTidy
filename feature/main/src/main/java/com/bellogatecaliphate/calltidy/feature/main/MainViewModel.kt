@@ -2,21 +2,19 @@ package com.bellogatecaliphate.calltidy.feature.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bellogatecaliphate.calltidy.data.rules.repository.RulesRepository
+import com.bellogatecaliphate.calltidy.domain.usecase.HasRulesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    rulesRepository: RulesRepository
+    hasRulesUseCase: HasRulesUseCase
 ) : ViewModel() {
 
-    val hasRules: StateFlow<Boolean> = rulesRepository.getRules()
-        .map { rules -> rules.isNotEmpty() }
+    val hasRules: StateFlow<Boolean> = hasRulesUseCase()
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),

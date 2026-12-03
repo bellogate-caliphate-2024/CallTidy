@@ -25,8 +25,7 @@ android {
 dependencies {
     api(project(":core:model"))
     api(project(":core:ui"))
-    api(project(":data:rules"))
-    api(project(":data:calllog"))
+    api(project(":domain"))
     api(project(":feature:home"))
     api(project(":feature:rules"))
     api(project(":feature:history"))
@@ -41,5 +40,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.hilt.android)
+    implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)
 }

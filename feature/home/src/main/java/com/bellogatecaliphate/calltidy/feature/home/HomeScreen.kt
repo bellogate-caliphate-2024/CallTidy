@@ -363,10 +363,7 @@ fun HomeScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                modifier = Modifier.weight(1f),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
                                 Surface(
                                     shape = CircleShape,
                                     color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -383,22 +380,28 @@ fun HomeScreen(
                                 }
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
-                                    Text(text = stringResource(R.string.cleanup_interval_header), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
-                                    Text(text = stringResource(R.string.cleanup_interval_format, state.cleanupIntervalMinutes), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                                    Text(
+                                        text = stringResource(R.string.cleanup_interval_header),
+                                        fontSize = 11.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.cleanup_interval_format, state.cleanupIntervalMinutes),
+                                        fontSize = 15.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1
+                                    )
                                 }
                             }
-                            Spacer(modifier = Modifier.width(8.dp))
-                            TextButton(
-                                onClick = onNavigateToInterval,
-                                contentPadding = PaddingValues(0.dp)
-                            ) {
+                            TextButton(onClick = onNavigateToInterval) {
                                 Text(
                                     text = if (state.isAutomaticCleanupEnabled) stringResource(R.string.change_link) else stringResource(R.string.requires_automatic_cleanup),
                                     color = if (state.isAutomaticCleanupEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
-                                    textAlign = TextAlign.End,
-                                    modifier = Modifier.fillMaxWidth()
                                 )
                             }
                         }
@@ -432,10 +435,7 @@ fun HomeScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Surface(
                                 shape = CircleShape,
                                 color = MaterialTheme.colorScheme.secondaryContainer,
@@ -458,10 +458,9 @@ fun HomeScreen(
                                 Text(text = rulesText, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                             }
                         }
-                        Spacer(modifier = Modifier.width(8.dp))
                         TextButton(
                             onClick = onNavigateToManageRules,
-                            contentPadding = PaddingValues(0.dp)
+                            contentPadding = PaddingValues(start = 8.dp, top = 4.dp, end = 0.dp, bottom = 4.dp)
                         ) {
                             Text(text = stringResource(R.string.manage_link), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, fontSize = 14.sp, textAlign = TextAlign.End)
                         }

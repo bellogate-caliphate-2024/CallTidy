@@ -4,7 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bellogatecaliphate.calltidy.core.model.MatchType
 import com.bellogatecaliphate.calltidy.core.model.SpamRule
-import com.bellogatecaliphate.calltidy.data.rules.repository.RulesRepository
+import com.bellogatecaliphate.calltidy.domain.usecase.AddRuleUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.DeleteAllRulesUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.DeleteRuleUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.GetRulesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,7 +17,10 @@ import javax.inject.Inject
 
 @HiltViewModel
 class RulesViewModel @Inject constructor(
-    private val rulesRepository: RulesRepository
+    private val getRulesUseCase: GetRulesUseCase,
+    private val addRuleUseCase: AddRuleUseCase,
+    private val deleteRuleUseCase: DeleteRuleUseCase,
+    private val deleteAllRulesUseCase: DeleteAllRulesUseCase
 ) : ViewModel() {
 
     private val _rules = MutableStateFlow<List<SpamRule>>(emptyList())
@@ -22,7 +28,7 @@ class RulesViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            rulesRepository.getRules().collect {
+            getRulesUseCase().collect {
                 _rules.value = it
             }
         }
@@ -31,20 +37,20 @@ class RulesViewModel @Inject constructor(
     fun addRule(number: String, matchType: MatchType, onComplete: () -> Unit) {
         if (number.isBlank()) return
         viewModelScope.launch {
-            rulesRepository.addRule(SpamRule(number = number.trim(), matchType = matchType))
+            addRuleUseCase(SpamRule(number = number, matchType = matchType))
             onComplete()
         }
     }
 
     fun deleteRule(ruleId: Long) {
         viewModelScope.launch {
-            rulesRepository.deleteRule(ruleId)
+            deleteRuleUseCase(ruleId)
         }
     }
 
     fun deleteAllRules() {
         viewModelScope.launch {
-            rulesRepository.deleteAllRules()
+            deleteAllRulesUseCase()
         }
     }
 }

@@ -24,11 +24,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bellogatecaliphate.calltidy.core.model.MatchType
 import com.bellogatecaliphate.calltidy.core.model.SpamRule
+import androidx.hilt.navigation.compose.hiltViewModel
 
 @Composable
 fun ManageRulesScreen(
     onNavigateToAddNumber: () -> Unit,
-    viewModel: RulesViewModel
+    viewModel: RulesViewModel = hiltViewModel()
 ) {
     val rules by viewModel.rules.collectAsState()
     var ruleToDelete by remember { mutableStateOf<SpamRule?>(null) }

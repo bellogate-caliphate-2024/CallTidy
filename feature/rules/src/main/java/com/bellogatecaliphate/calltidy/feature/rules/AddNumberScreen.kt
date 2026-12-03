@@ -25,12 +25,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bellogatecaliphate.calltidy.core.model.MatchType
+import androidx.hilt.navigation.compose.hiltViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddNumberScreen(
     onNavigateBack: () -> Unit,
-    viewModel: RulesViewModel
+    viewModel: RulesViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
     var numberText by remember { mutableStateOf("") }
