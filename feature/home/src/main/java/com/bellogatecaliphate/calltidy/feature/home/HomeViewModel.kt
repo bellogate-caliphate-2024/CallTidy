@@ -1,4 +1,4 @@
-package com.bellogatecaliphate.calltidy.feature.tidy
+package com.bellogatecaliphate.calltidy.feature.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

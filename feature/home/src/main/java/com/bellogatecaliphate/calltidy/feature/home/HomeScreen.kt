@@ -1,4 +1,4 @@
-package com.bellogatecaliphate.calltidy.feature.tidy
+package com.bellogatecaliphate.calltidy.feature.home
 
 import android.Manifest
 import android.content.Intent
@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -169,7 +170,7 @@ fun HomeScreen(
                             color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 34.sp,
                             modifier = Modifier.align(Alignment.CenterHorizontally),
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                            textAlign = TextAlign.Center
                         )
 
                         Spacer(modifier = Modifier.height(16.dp))
@@ -178,7 +179,7 @@ fun HomeScreen(
                             text = stringResource(R.string.home_empty_subtitle),
                             fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            textAlign = TextAlign.Center,
                             lineHeight = 20.sp,
                             modifier = Modifier.padding(horizontal = 4.dp)
                         )
@@ -362,17 +363,20 @@ fun HomeScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            Row(
+                                modifier = Modifier.weight(1f),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
                                 Surface(
                                     shape = CircleShape,
-                                    color = Color(0xFFE9ECEF),
+                                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                                     modifier = Modifier.size(40.dp)
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
                                             Icons.Outlined.Schedule,
                                             contentDescription = null,
-                                            tint = Color.DarkGray,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(20.dp)
                                         )
                                     }
@@ -383,12 +387,18 @@ fun HomeScreen(
                                     Text(text = stringResource(R.string.cleanup_interval_format, state.cleanupIntervalMinutes), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                                 }
                             }
-                            TextButton(onClick = onNavigateToInterval) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            TextButton(
+                                onClick = onNavigateToInterval,
+                                contentPadding = PaddingValues(0.dp)
+                            ) {
                                 Text(
                                     text = if (state.isAutomaticCleanupEnabled) stringResource(R.string.change_link) else stringResource(R.string.requires_automatic_cleanup),
                                     color = if (state.isAutomaticCleanupEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 13.sp
+                                    fontSize = 13.sp,
+                                    textAlign = TextAlign.End,
+                                    modifier = Modifier.fillMaxWidth()
                                 )
                             }
                         }
@@ -422,7 +432,10 @@ fun HomeScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            modifier = Modifier.weight(1f),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Surface(
                                 shape = CircleShape,
                                 color = MaterialTheme.colorScheme.secondaryContainer,
@@ -445,8 +458,12 @@ fun HomeScreen(
                                 Text(text = rulesText, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                             }
                         }
-                        TextButton(onClick = onNavigateToManageRules) {
-                            Text(text = stringResource(R.string.manage_link), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        TextButton(
+                            onClick = onNavigateToManageRules,
+                            contentPadding = PaddingValues(0.dp)
+                        ) {
+                            Text(text = stringResource(R.string.manage_link), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, fontSize = 14.sp, textAlign = TextAlign.End)
                         }
                     }
                 }

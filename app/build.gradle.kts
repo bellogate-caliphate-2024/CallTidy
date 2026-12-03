@@ -42,13 +42,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:model"))
-    implementation(project(":core:ui"))
-    implementation(project(":data:rules"))
-    implementation(project(":data:calllog"))
-    implementation(project(":feature:tidy"))
-    implementation(project(":feature:rules"))
-    implementation(project(":feature:history"))
+    implementation(project(":feature:main"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

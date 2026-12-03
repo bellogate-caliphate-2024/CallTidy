@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.bellogatecaliphate.calltidy.feature.tidy"
+    namespace = "com.bellogatecaliphate.calltidy.feature.main"
     compileSdk = 37
 
     defaultConfig {
@@ -23,10 +23,14 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:model"))
-    implementation(project(":core:ui"))
-    implementation(project(":data:rules"))
-    implementation(project(":data:calllog"))
+    api(project(":core:model"))
+    api(project(":core:ui"))
+    api(project(":data:rules"))
+    api(project(":data:calllog"))
+    api(project(":feature:home"))
+    api(project(":feature:rules"))
+    api(project(":feature:history"))
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -35,6 +39,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.navigation.compose)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 }
