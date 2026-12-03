@@ -24,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import com.bellogatecaliphate.calltidy.core.model.MatchType
 import androidx.hilt.navigation.compose.hiltViewModel
 
@@ -103,7 +105,9 @@ fun AddNumberScreen(
 
             OutlinedTextField(
                 value = numberText,
-                onValueChange = { numberText = it },
+                onValueChange = { input ->
+                    numberText = input.filter { it.isDigit() }
+                },
                 placeholder = { Text(stringResource(R.string.enter_phone_number_placeholder), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                 leadingIcon = {
                     Icon(
@@ -113,6 +117,7 @@ fun AddNumberScreen(
                         modifier = Modifier.size(20.dp)
                     )
                 },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(60.dp),

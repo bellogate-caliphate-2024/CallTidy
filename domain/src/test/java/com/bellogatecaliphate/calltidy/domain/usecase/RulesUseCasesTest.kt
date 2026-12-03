@@ -74,8 +74,17 @@ class RulesUseCasesTest {
     }
 
     @Test
+    fun addRuleUseCase_filtersOutNonDigitCharacters() = runBlocking {
+        addRuleUseCase(SpamRule(id = 1L, number = "+1 (800) 555-abc!", matchType = MatchType.EXACT))
+
+        val rules = getRulesUseCase().first()
+        assertEquals(1, rules.size)
+        assertEquals("1800555", rules[0].number)
+    }
+
+    @Test
     fun addRuleUseCase_ignoresBlankNumber() = runBlocking {
-        addRuleUseCase(SpamRule(id = 1L, number = "   ", matchType = MatchType.EXACT))
+        addRuleUseCase(SpamRule(id = 1L, number = "  abc! ", matchType = MatchType.EXACT))
 
         val rules = getRulesUseCase().first()
         assertEquals(0, rules.size)

@@ -8,8 +8,9 @@ class AddRuleUseCase @Inject constructor(
     private val rulesRepository: RulesRepository
 ) {
     suspend operator fun invoke(rule: SpamRule) {
-        if (rule.number.isNotBlank()) {
-            rulesRepository.addRule(rule.copy(number = rule.number.trim()))
+        val digitsOnly = rule.number.filter { it.isDigit() }
+        if (digitsOnly.isNotBlank()) {
+            rulesRepository.addRule(rule.copy(number = digitsOnly))
         }
     }
 }
