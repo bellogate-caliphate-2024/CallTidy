@@ -58,4 +58,22 @@
     <string name="save_interval">Save Interval</string>
     <string name="toast_interval_saved">Interval saved successfully</string>
     <string name="back">Back</string>
+
+    <string name="paywall_title">Subscription</string>
+    <string name="paywall_hero_title">Keep CallTidy Running</string>
+    <string name="paywall_hero_subtitle_active">You have %1$d days remaining in your free trial. Subscribe now to ensure uninterrupted background cleanup.</string>
+    <string name="paywall_hero_subtitle_expired">Your 20-day free trial has ended. Subscribe to reactivate automatic background call log cleanup.</string>
+    <string name="paywall_plan_title">Monthly Subscription</string>
+    <string name="paywall_badge_cancel_anytime">CANCEL ANYTIME</string>
+    <string name="paywall_price_format">₦300</string>
+    <string name="paywall_per_month">/ month</string>
+    <string name="paywall_plan_subtitle">Billed monthly through Google Play. Auto-renews unless turned off in Play Store settings.</string>
+    <string name="paywall_cta_active">Activate Subscription — ₦300/Month</string>
+    <string name="paywall_cta_expired">Subscribe for ₦300/Month</string>
+    <string name="paywall_security_note">Secured &amp; managed by Google Play Billing</string>
+
+    <string name="trial_banner_title_format">%1$d Days Left in Free Trial</string>
+    <string name="trial_banner_one_day_title">1 Day Left in Free Trial</string>
+    <string name="trial_banner_subtitle">Subscribe now to retain full background protection.</string>
+    <string name="trial_banner_subscribe_button">Subscribe</string>
 </resources>

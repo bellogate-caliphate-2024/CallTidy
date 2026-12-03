@@ -40,6 +40,7 @@ fun HomeScreen(
     onNavigateToAddNumber: () -> Unit,
     onNavigateToManageRules: () -> Unit,
     onNavigateToInterval: () -> Unit,
+    onNavigateToPaywall: () -> Unit = {},
     viewModel: HomeViewModel
 ) {
     val context = LocalContext.current
@@ -109,7 +110,15 @@ fun HomeScreen(
                 color = MaterialTheme.colorScheme.onBackground
             )
 
-            Spacer(modifier = Modifier.height(28.dp))
+            if (state.subscriptionState.isTrialActive && !state.subscriptionState.isSubscribed && state.subscriptionState.trialDaysRemaining > 0) {
+                Spacer(modifier = Modifier.height(18.dp))
+                TrialStatusBanner(
+                    trialDaysRemaining = state.subscriptionState.trialDaysRemaining,
+                    onSubscribeClick = onNavigateToPaywall
+                )
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
 
             if (state.rulesCount == 0) {
                 // Empty State

@@ -26,6 +26,7 @@ import com.bellogatecaliphate.calltidy.feature.history.HistoryScreen
 import com.bellogatecaliphate.calltidy.feature.home.CleanupIntervalScreen
 import com.bellogatecaliphate.calltidy.feature.home.HomeScreen
 import com.bellogatecaliphate.calltidy.feature.home.HomeViewModel
+import com.bellogatecaliphate.calltidy.feature.home.paywall.PaywallScreen
 import com.bellogatecaliphate.calltidy.feature.rules.AddNumberScreen
 import com.bellogatecaliphate.calltidy.feature.rules.ManageRulesScreen
 
@@ -39,128 +40,152 @@ fun MainScreen(
     val currentRoute = navBackStackEntry?.destination?.route
 
     val hasRules by mainViewModel.hasRules.collectAsState()
-    val showBottomBar = hasRules && currentRoute in listOf("home", "numbers", "history")
+    val subscriptionState by mainViewModel.subscriptionState.collectAsState()
+
+    val showBottomBar = subscriptionState.hasAccess && hasRules && currentRoute in listOf("home", "numbers", "history")
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            containerColor = Color.Transparent,
-            bottomBar = {
-                if (showBottomBar) {
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 16.dp)
-                            .height(72.dp),
-                        shape = RoundedCornerShape(36.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainer,
-                        shadowElevation = 4.dp
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxSize(),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = Alignment.CenterVertically
+        if (!subscriptionState.hasAccess) {
+            // App Access Gatekeeper: Trial Expired & Not Subscribed
+            PaywallScreen(
+                trialDaysRemaining = 0,
+                onNavigateBack = null,
+                onSubscribeClick = {
+                    // Trigger Google Play Billing flow
+                }
+            )
+        } else {
+            // Normal Access: Active Trial or Active Subscription
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                containerColor = Color.Transparent,
+                bottomBar = {
+                    if (showBottomBar) {
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 20.dp, vertical = 16.dp)
+                                .height(72.dp),
+                            shape = RoundedCornerShape(36.dp),
+                            color = MaterialTheme.colorScheme.surfaceContainer,
+                            shadowElevation = 4.dp
                         ) {
-                            // Home Tab
-                            NavItem(
-                                label = stringResource(R.string.nav_home),
-                                icon = {
-                                    Icon(
-                                        Icons.Outlined.Shield,
-                                        contentDescription = stringResource(R.string.nav_home),
-                                        tint = if (currentRoute == "home") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                },
-                                isSelected = currentRoute == "home",
-                                onClick = {
-                                    navController.navigate("home") {
-                                        popUpTo("home") { inclusive = true }
+                            Row(
+                                modifier = Modifier.fillMaxSize(),
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                // Home Tab
+                                NavItem(
+                                    label = stringResource(R.string.nav_home),
+                                    icon = {
+                                        Icon(
+                                            Icons.Outlined.Shield,
+                                            contentDescription = stringResource(R.string.nav_home),
+                                            tint = if (currentRoute == "home") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(22.dp)
+                                        )
+                                    },
+                                    isSelected = currentRoute == "home",
+                                    onClick = {
+                                        navController.navigate("home") {
+                                            popUpTo("home") { inclusive = true }
+                                        }
                                     }
-                                }
-                            )
+                                )
 
-                            // Numbers Tab
-                            NavItem(
-                                label = stringResource(R.string.nav_numbers),
-                                icon = {
-                                    Icon(
-                                        Icons.Outlined.Block,
-                                        contentDescription = stringResource(R.string.nav_numbers),
-                                        tint = if (currentRoute == "numbers") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                },
-                                isSelected = currentRoute == "numbers",
-                                onClick = {
-                                    navController.navigate("numbers") {
-                                        popUpTo("home")
+                                // Numbers Tab
+                                NavItem(
+                                    label = stringResource(R.string.nav_numbers),
+                                    icon = {
+                                        Icon(
+                                            Icons.Outlined.Block,
+                                            contentDescription = stringResource(R.string.nav_numbers),
+                                            tint = if (currentRoute == "numbers") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(22.dp)
+                                        )
+                                    },
+                                    isSelected = currentRoute == "numbers",
+                                    onClick = {
+                                        navController.navigate("numbers") {
+                                            popUpTo("home")
+                                        }
                                     }
-                                }
-                            )
+                                )
 
-                            // History Tab
-                            NavItem(
-                                label = stringResource(R.string.nav_history),
-                                icon = {
-                                    Icon(
-                                        Icons.Outlined.Schedule,
-                                        contentDescription = stringResource(R.string.nav_history),
-                                        tint = if (currentRoute == "history") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                },
-                                isSelected = currentRoute == "history",
-                                onClick = {
-                                    navController.navigate("history") {
-                                        popUpTo("home")
+                                // History Tab
+                                NavItem(
+                                    label = stringResource(R.string.nav_history),
+                                    icon = {
+                                        Icon(
+                                            Icons.Outlined.Schedule,
+                                            contentDescription = stringResource(R.string.nav_history),
+                                            tint = if (currentRoute == "history") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(22.dp)
+                                        )
+                                    },
+                                    isSelected = currentRoute == "history",
+                                    onClick = {
+                                        navController.navigate("history") {
+                                            popUpTo("home")
+                                        }
                                     }
-                                }
-                            )
+                                )
+                            }
                         }
                     }
                 }
-            }
-        ) { innerPadding ->
-            NavHost(
-                navController = navController,
-                startDestination = "home",
-                modifier = Modifier.padding(innerPadding)
-            ) {
-                composable("home") {
-                    HomeScreen(
-                        onNavigateToAddNumber = { navController.navigate("add_number") },
-                        onNavigateToManageRules = { navController.navigate("numbers") },
-                        onNavigateToInterval = { navController.navigate("interval") },
-                        viewModel = homeViewModel
-                    )
-                }
-                composable("numbers") {
-                    ManageRulesScreen(
-                        onNavigateToAddNumber = { navController.navigate("add_number") }
-                    )
-                }
-                composable("history") {
-                    HistoryScreen()
-                }
-                composable("add_number") {
-                    AddNumberScreen(
-                        onNavigateBack = { navController.popBackStack() }
-                    )
-                }
-                composable("interval") {
-                    val state = homeViewModel.uiState.collectAsState().value
-                    CleanupIntervalScreen(
-                        currentIntervalMinutes = state.cleanupIntervalMinutes,
-                        onNavigateBack = { navController.popBackStack() },
-                        onSaveInterval = { minutes ->
-                            homeViewModel.setCleanupInterval(minutes)
-                        }
-                    )
+            ) { innerPadding ->
+                NavHost(
+                    navController = navController,
+                    startDestination = "home",
+                    modifier = Modifier.padding(innerPadding)
+                ) {
+                    composable("home") {
+                        HomeScreen(
+                            onNavigateToAddNumber = { navController.navigate("add_number") },
+                            onNavigateToManageRules = { navController.navigate("numbers") },
+                            onNavigateToInterval = { navController.navigate("interval") },
+                            onNavigateToPaywall = { navController.navigate("paywall") },
+                            viewModel = homeViewModel
+                        )
+                    }
+                    composable("numbers") {
+                        ManageRulesScreen(
+                            onNavigateToAddNumber = { navController.navigate("add_number") }
+                        )
+                    }
+                    composable("history") {
+                        HistoryScreen()
+                    }
+                    composable("add_number") {
+                        AddNumberScreen(
+                            onNavigateBack = { navController.popBackStack() }
+                        )
+                    }
+                    composable("interval") {
+                        val state = homeViewModel.uiState.collectAsState().value
+                        CleanupIntervalScreen(
+                            currentIntervalMinutes = state.cleanupIntervalMinutes,
+                            onNavigateBack = { navController.popBackStack() },
+                            onSaveInterval = { minutes ->
+                                homeViewModel.setCleanupInterval(minutes)
+                            }
+                        )
+                    }
+                    composable("paywall") {
+                        PaywallScreen(
+                            trialDaysRemaining = subscriptionState.trialDaysRemaining,
+                            onNavigateBack = { navController.popBackStack() },
+                            onSubscribeClick = {
+                                // Trigger Google Play Billing flow
+                            }
+                        )
+                    }
                 }
             }
         }

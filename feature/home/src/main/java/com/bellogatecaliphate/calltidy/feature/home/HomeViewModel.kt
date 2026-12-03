@@ -2,8 +2,10 @@ package com.bellogatecaliphate.calltidy.feature.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bellogatecaliphate.calltidy.core.model.SubscriptionState
 import com.bellogatecaliphate.calltidy.domain.usecase.GetDeletedCallsUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetRulesUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.GetSubscriptionStateUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.PerformCleanupUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
@@ -16,14 +18,24 @@ data class HomeUiState(
     val isAutomaticCleanupEnabled: Boolean = false,
     val cleanupIntervalMinutes: Int = 5,
     val lastCleanupText: String = "No cleanup yet",
-    val isServiceRunning: Boolean = false
+    val isServiceRunning: Boolean = false,
+    val subscriptionState: SubscriptionState = SubscriptionState()
+)
+
+private data class BaseHomeState(
+    val rulesCount: Int,
+    val deletedCallsCount: Int,
+    val isAutomaticCleanupEnabled: Boolean,
+    val cleanupIntervalMinutes: Int,
+    val lastCleanupText: String
 )
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val getRulesUseCase: GetRulesUseCase,
     private val getDeletedCallsUseCase: GetDeletedCallsUseCase,
-    private val performCleanupUseCase: PerformCleanupUseCase
+    private val performCleanupUseCase: PerformCleanupUseCase,
+    private val getSubscriptionStateUseCase: GetSubscriptionStateUseCase
 ) : ViewModel() {
 
     private val _isAutomaticCleanupEnabled = MutableStateFlow(false)
@@ -42,13 +54,16 @@ class HomeViewModel @Inject constructor(
                 _cleanupIntervalMinutes,
                 _lastCleanupText
             ) { rules, deletedCalls, autoEnabled, interval, lastText ->
+                BaseHomeState(rules.size, deletedCalls.size, autoEnabled, interval, lastText)
+            }.combine(getSubscriptionStateUseCase()) { base, subState ->
                 HomeUiState(
-                    rulesCount = rules.size,
-                    deletedCallsCount = deletedCalls.size,
-                    isAutomaticCleanupEnabled = autoEnabled,
-                    cleanupIntervalMinutes = interval,
-                    lastCleanupText = lastText,
-                    isServiceRunning = autoEnabled
+                    rulesCount = base.rulesCount,
+                    deletedCallsCount = base.deletedCallsCount,
+                    isAutomaticCleanupEnabled = base.isAutomaticCleanupEnabled,
+                    cleanupIntervalMinutes = base.cleanupIntervalMinutes,
+                    lastCleanupText = base.lastCleanupText,
+                    isServiceRunning = base.isAutomaticCleanupEnabled,
+                    subscriptionState = subState
                 )
             }.collect {
                 _uiState.value = it
