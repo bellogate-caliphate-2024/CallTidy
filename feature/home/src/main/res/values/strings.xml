@@ -76,4 +76,19 @@
     <string name="trial_banner_one_day_title">1 Day Left in Free Trial</string>
     <string name="trial_banner_subtitle">Subscribe now to retain full background protection.</string>
     <string name="trial_banner_subscribe_button">Subscribe</string>
+
+    <string name="settings_title">Settings &amp; Account</string>
+    <string name="settings_sub_card_trial_title">FREE TRIAL ACTIVE</string>
+    <string name="settings_sub_card_subscribed_title">PRO SUBSCRIBER</string>
+    <string name="settings_sub_card_trial_days_format">%1$d Days Remaining</string>
+    <string name="settings_sub_card_one_day_remaining">1 Day Remaining</string>
+    <string name="settings_sub_card_plan_details">Monthly Plan • ₦300/month</string>
+    <string name="settings_sub_card_manage_plan">Manage Plan</string>
+    <string name="settings_sub_card_restore">Restore</string>
+    <string name="settings_privacy_title">100% On-Device Privacy</string>
+    <string name="settings_privacy_subtitle">CallTidy processes all call history locally on your phone. No personal data or call records are ever collected or uploaded.</string>
+    <string name="settings_about_header">ABOUT &amp; SUPPORT</string>
+    <string name="settings_contact_support">Contact Support</string>
+    <string name="settings_app_version_title">App Version</string>
+    <string name="settings_app_version_format">CallTidy v%1$s</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.bellogatecaliphate.calltidy.feature.main
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -13,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -27,6 +30,7 @@ import com.bellogatecaliphate.calltidy.feature.home.CleanupIntervalScreen
 import com.bellogatecaliphate.calltidy.feature.home.HomeScreen
 import com.bellogatecaliphate.calltidy.feature.home.HomeViewModel
 import com.bellogatecaliphate.calltidy.feature.home.paywall.PaywallScreen
+import com.bellogatecaliphate.calltidy.feature.home.settings.SettingsScreen
 import com.bellogatecaliphate.calltidy.feature.rules.AddNumberScreen
 import com.bellogatecaliphate.calltidy.feature.rules.ManageRulesScreen
 
@@ -151,6 +155,7 @@ fun MainScreen(
                             onNavigateToManageRules = { navController.navigate("numbers") },
                             onNavigateToInterval = { navController.navigate("interval") },
                             onNavigateToPaywall = { navController.navigate("paywall") },
+                            onNavigateToSettings = { navController.navigate("settings") },
                             viewModel = homeViewModel
                         )
                     }
@@ -183,6 +188,43 @@ fun MainScreen(
                             onNavigateBack = { navController.popBackStack() },
                             onSubscribeClick = {
                                 // Trigger Google Play Billing flow
+                            }
+                        )
+                    }
+                    composable("settings") {
+                        val context = LocalContext.current
+                        SettingsScreen(
+                            subscriptionState = subscriptionState,
+                            onNavigateBack = { navController.popBackStack() },
+                            onManagePlanClick = {
+                                if (subscriptionState.isSubscribed) {
+                                    val intent = Intent(
+                                        Intent.ACTION_VIEW,
+                                        Uri.parse("https://play.google.com/store/account/subscriptions")
+                                    )
+                                    context.startActivity(intent)
+                                } else {
+                                    navController.navigate("paywall")
+                                }
+                            },
+                            onRestorePurchasesClick = {
+                                // Trigger restore purchases callback
+                            },
+                            onContactSupportClick = {
+                                val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
+                                    data = Uri.parse("mailto:bellogatecaliphate@gmail.com")
+                                    putExtra(Intent.EXTRA_SUBJECT, "CallTidy Support Request")
+                                }
+                                try {
+                                    val gmailIntent = Intent(emailIntent).apply {
+                                        setPackage("com.google.android.gm")
+                                    }
+                                    context.startActivity(gmailIntent)
+                                } catch (_: Exception) {
+                                    try {
+                                        context.startActivity(emailIntent)
+                                    } catch (_: Exception) {}
+                                }
                             }
                         )
                     }
