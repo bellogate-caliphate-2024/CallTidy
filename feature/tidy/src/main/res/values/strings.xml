@@ -12,7 +12,7 @@
     <string name="cleanup_interval_header">CLEANUP INTERVAL</string>
     <string name="cleanup_interval_format">Every %1$d minutes</string>
     <string name="change_link">Change &gt;</string>
-    <string name="requires_automatic_cleanup">Requires Automatic Cleanup</string>
+    <string name="requires_automatic_cleanup">Requires Automatic\nCleanup</string>
     <string name="system_summary_header">SYSTEM SUMMARY &amp; STATUS</string>
     <string name="number_rules_header">NUMBER RULES</string>
     <string name="number_rules_subtitle_active">%1$d active rules added</string>
