@@ -104,7 +104,7 @@ fun AddNumberScreen(
             OutlinedTextField(
                 value = numberText,
                 onValueChange = { numberText = it },
-                placeholder = { Text(stringResource(R.string.enter_phone_number_placeholder), color = Color(0xFF9CA3AF)) },
+                placeholder = { Text(stringResource(R.string.enter_phone_number_placeholder), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                 leadingIcon = {
                     Icon(
                         Icons.Outlined.GridView,
@@ -122,7 +122,7 @@ fun AddNumberScreen(
                     focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                     unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                     focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = Color(0xFFE5E7EB)
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
                 )
             )
 
@@ -287,7 +287,7 @@ fun MatchTypeCard(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else Color(0xFFE5E7EB)
+    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
     val borderWidth = if (isSelected) 2.dp else 1.dp
 
     Card(
@@ -330,12 +330,12 @@ fun MatchTypeCard(
                 Spacer(modifier = Modifier.height(10.dp))
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = Color(0xFFF1F3F5)
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh
                 ) {
                     Text(
                         text = example,
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                     )
                 }
@@ -345,7 +345,7 @@ fun MatchTypeCard(
                 onClick = onClick,
                 colors = RadioButtonDefaults.colors(
                     selectedColor = MaterialTheme.colorScheme.primary,
-                    unselectedColor = Color(0xFFD1D5DB)
+                    unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             )
         }

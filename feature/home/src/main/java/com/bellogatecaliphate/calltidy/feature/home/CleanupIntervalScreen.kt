@@ -228,7 +228,7 @@ fun IntervalOptionCard(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else Color(0xFFE5E7EB)
+    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
     val borderWidth = if (isSelected) 2.dp else 1.dp
 
     Card(
@@ -274,7 +274,7 @@ fun IntervalOptionCard(
                 onClick = onClick,
                 colors = RadioButtonDefaults.colors(
                     selectedColor = MaterialTheme.colorScheme.primary,
-                    unselectedColor = Color(0xFFD1D5DB)
+                    unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             )
         }
