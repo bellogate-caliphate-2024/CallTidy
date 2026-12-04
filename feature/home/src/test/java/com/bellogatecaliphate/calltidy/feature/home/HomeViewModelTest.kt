@@ -1,9 +1,12 @@
 package com.bellogatecaliphate.calltidy.feature.home
 
+import android.app.Activity
 import com.bellogatecaliphate.calltidy.core.model.DeletedCallRecord
 import com.bellogatecaliphate.calltidy.core.model.SpamRule
+import com.bellogatecaliphate.calltidy.core.model.SubscriptionState
 import com.bellogatecaliphate.calltidy.data.calllog.repository.CallLogRepository
 import com.bellogatecaliphate.calltidy.data.rules.repository.RulesRepository
+import com.bellogatecaliphate.calltidy.domain.repository.BillingRepository
 import com.bellogatecaliphate.calltidy.domain.usecase.GetDeletedCallsUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetRulesUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetSubscriptionStateUseCase
@@ -11,6 +14,9 @@ import com.bellogatecaliphate.calltidy.domain.usecase.PerformCleanupUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -35,6 +41,13 @@ private class FakeCallLogRepoForHome : CallLogRepository {
     override suspend fun clearHistory() {}
 }
 
+private class FakeBillingRepoForHome : BillingRepository {
+    private val _state = MutableStateFlow(SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 14))
+    override val subscriptionState: StateFlow<SubscriptionState> = _state.asStateFlow()
+    override fun launchBillingFlow(activity: Activity) {}
+    override fun restorePurchases() {}
+}
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModelTest {
 
@@ -46,11 +59,12 @@ class HomeViewModelTest {
         Dispatchers.setMain(testDispatcher)
         val rulesRepo = FakeRulesRepoForHome()
         val callLogRepo = FakeCallLogRepoForHome()
+        val billingRepo = FakeBillingRepoForHome()
 
         val getRulesUseCase = GetRulesUseCase(rulesRepo)
         val getDeletedCallsUseCase = GetDeletedCallsUseCase(callLogRepo)
         val performCleanupUseCase = PerformCleanupUseCase(callLogRepo)
-        val getSubscriptionStateUseCase = GetSubscriptionStateUseCase()
+        val getSubscriptionStateUseCase = GetSubscriptionStateUseCase(billingRepo)
 
         viewModel = HomeViewModel(
             getRulesUseCase = getRulesUseCase,

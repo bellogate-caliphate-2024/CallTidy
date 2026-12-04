@@ -144,7 +144,7 @@ fun SettingsScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = stringResource(R.string.settings_sub_card_plan_details),
+                        text = stringResource(R.string.settings_sub_card_plan_details, subscriptionState.formattedPrice),
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

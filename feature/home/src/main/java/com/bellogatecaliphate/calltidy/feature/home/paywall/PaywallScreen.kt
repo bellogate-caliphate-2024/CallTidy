@@ -22,6 +22,7 @@ import com.bellogatecaliphate.calltidy.feature.home.R
 @Composable
 fun PaywallScreen(
     trialDaysRemaining: Int,
+    formattedPrice: String = "₦300",
     onNavigateBack: (() -> Unit)? = null,
     onSubscribeClick: () -> Unit,
     onRestorePurchasesClick: (() -> Unit)? = null,
@@ -72,12 +73,13 @@ fun PaywallScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            PaywallPlanCard()
+            PaywallPlanCard(formattedPrice = formattedPrice)
 
             Spacer(modifier = Modifier.height(36.dp))
 
             PaywallCtaButton(
                 trialDaysRemaining = trialDaysRemaining,
+                formattedPrice = formattedPrice,
                 onSubscribeClick = onSubscribeClick,
                 onRestorePurchasesClick = onRestorePurchasesClick
             )
@@ -94,6 +96,7 @@ fun PaywallScreenActivePreview() {
     MaterialTheme {
         PaywallScreen(
             trialDaysRemaining = 12,
+            formattedPrice = "₦300",
             onNavigateBack = {},
             onSubscribeClick = {},
             onRestorePurchasesClick = {}
@@ -108,6 +111,7 @@ fun PaywallScreenExpiredPreview() {
     MaterialTheme {
         PaywallScreen(
             trialDaysRemaining = 0,
+            formattedPrice = "₦300",
             onNavigateBack = null,
             onSubscribeClick = {},
             onRestorePurchasesClick = {}

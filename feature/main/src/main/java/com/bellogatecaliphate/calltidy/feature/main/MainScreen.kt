@@ -1,7 +1,9 @@
 package com.bellogatecaliphate.calltidy.feature.main
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -53,13 +55,18 @@ fun MainScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
+        val activity = LocalActivity.current
         if (!subscriptionState.hasAccess) {
             // App Access Gatekeeper: Trial Expired & Not Subscribed
             PaywallScreen(
                 trialDaysRemaining = 0,
+                formattedPrice = subscriptionState.formattedPrice,
                 onNavigateBack = null,
                 onSubscribeClick = {
-                    // Trigger Google Play Billing flow
+                    activity?.let { mainViewModel.launchBillingFlow(it) }
+                },
+                onRestorePurchasesClick = {
+                    mainViewModel.restorePurchases()
                 }
             )
         } else {
@@ -185,9 +192,13 @@ fun MainScreen(
                     composable("paywall") {
                         PaywallScreen(
                             trialDaysRemaining = subscriptionState.trialDaysRemaining,
+                            formattedPrice = subscriptionState.formattedPrice,
                             onNavigateBack = { navController.popBackStack() },
                             onSubscribeClick = {
-                                // Trigger Google Play Billing flow
+                                activity?.let { mainViewModel.launchBillingFlow(it) }
+                            },
+                            onRestorePurchasesClick = {
+                                mainViewModel.restorePurchases()
                             }
                         )
                     }
@@ -208,7 +219,7 @@ fun MainScreen(
                                 }
                             },
                             onRestorePurchasesClick = {
-                                // Trigger restore purchases callback
+                                mainViewModel.restorePurchases()
                             },
                             onContactSupportClick = {
                                 val emailIntent = Intent(Intent.ACTION_SENDTO).apply {

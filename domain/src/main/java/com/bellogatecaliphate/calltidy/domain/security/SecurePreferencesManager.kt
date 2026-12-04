@@ -1,0 +1,86 @@
+package com.bellogatecaliphate.calltidy.domain.security
+
+import android.content.Context
+import android.os.SystemClock
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKeys
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class SecurePreferencesManager @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
+    private val prefs by lazy {
+        try {
+            val masterKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)
+
+            EncryptedSharedPreferences.create(
+                "calltidy_secure_prefs",
+                masterKeyAlias,
+                context,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+            )
+        } catch (_: Exception) {
+            context.getSharedPreferences("calltidy_secure_prefs_fallback", Context.MODE_PRIVATE)
+        }
+    }
+
+    fun getTrialStartTimestamp(): Long {
+        var start = prefs.getLong(KEY_TRIAL_START, 0L)
+        if (start == 0L) {
+            start = System.currentTimeMillis()
+            prefs.edit()
+                .putLong(KEY_TRIAL_START, start)
+                .putLong(KEY_TRIAL_START_UPTIME, SystemClock.elapsedRealtime())
+                .apply()
+        }
+        return start
+    }
+
+    fun isSubscribed(): Boolean {
+        return prefs.getBoolean(KEY_IS_SUBSCRIBED, false)
+    }
+
+    fun setSubscribed(subscribed: Boolean, purchaseToken: String? = null) {
+        prefs.edit()
+            .putBoolean(KEY_IS_SUBSCRIBED, subscribed)
+            .putString(KEY_PURCHASE_TOKEN, purchaseToken ?: "")
+            .apply()
+    }
+
+    fun getCachedPrice(): String {
+        return prefs.getString(KEY_CACHED_PRICE, "₦300") ?: "₦300"
+    }
+
+    fun setCachedPrice(price: String) {
+        prefs.edit().putString(KEY_CACHED_PRICE, price).apply()
+    }
+
+    fun calculateTrialDaysRemaining(): Int {
+        if (isSubscribed()) return 14
+
+        val now = System.currentTimeMillis()
+        val start = getTrialStartTimestamp()
+
+        if (now < start) {
+            return 0
+        }
+
+        val elapsedMillis = now - start
+        val elapsedDays = (elapsedMillis / (1000 * 60 * 60 * 24)).toInt()
+        val daysRemaining = 14 - elapsedDays
+
+        return daysRemaining.coerceAtLeast(0)
+    }
+
+    companion object {
+        private const val KEY_TRIAL_START = "key_trial_start"
+        private const val KEY_TRIAL_START_UPTIME = "key_trial_start_uptime"
+        private const val KEY_IS_SUBSCRIBED = "key_is_subscribed"
+        private const val KEY_PURCHASE_TOKEN = "key_purchase_token"
+        private const val KEY_CACHED_PRICE = "key_cached_price"
+    }
+}

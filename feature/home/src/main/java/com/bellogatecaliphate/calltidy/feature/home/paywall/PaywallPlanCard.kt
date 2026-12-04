@@ -17,6 +17,7 @@ import com.bellogatecaliphate.calltidy.feature.home.R
 
 @Composable
 fun PaywallPlanCard(
+    formattedPrice: String = "₦300",
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -62,7 +63,7 @@ fun PaywallPlanCard(
 
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
-                    text = stringResource(R.string.paywall_price_format),
+                    text = stringResource(R.string.paywall_price_format, formattedPrice),
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -94,7 +95,7 @@ fun PaywallPlanCard(
 fun PaywallPlanCardPreview() {
     MaterialTheme {
         Surface {
-            PaywallPlanCard(modifier = Modifier.padding(16.dp))
+            PaywallPlanCard(formattedPrice = "₦300", modifier = Modifier.padding(16.dp))
         }
     }
 }

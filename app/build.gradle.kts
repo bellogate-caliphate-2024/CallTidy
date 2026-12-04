@@ -20,9 +20,31 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            keyAlias = "bellogate-caliphate-calltidy"
+            keyPassword = System.getenv("KEY_PASSWORD") ?: "bellogate-caliphate-calltidy"
+            storeFile = file("keystore.jks")
+            storePassword = System.getenv("STORE_PASSWORD") ?: "bellogate-caliphate-calltidy"
+        }
+    }
+
+    flavorDimensions += "environment"
+
+    productFlavors {
+        create("production") {
+            dimension = "environment"
+        }
+        create("development") {
+            dimension = "environment"
+            applicationIdSuffix = ".development"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "keepRules/rules.keep"

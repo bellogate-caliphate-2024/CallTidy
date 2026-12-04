@@ -19,6 +19,7 @@ import com.bellogatecaliphate.calltidy.feature.home.R
 @Composable
 fun PaywallCtaButton(
     trialDaysRemaining: Int,
+    formattedPrice: String = "₦300",
     onSubscribeClick: () -> Unit,
     onRestorePurchasesClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
@@ -42,9 +43,9 @@ fun PaywallCtaButton(
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
                 val buttonText = if (trialDaysRemaining > 0) {
-                    stringResource(R.string.paywall_cta_active)
+                    stringResource(R.string.paywall_cta_active, formattedPrice)
                 } else {
-                    stringResource(R.string.paywall_cta_expired)
+                    stringResource(R.string.paywall_cta_expired, formattedPrice)
                 }
 
                 Text(
@@ -98,6 +99,7 @@ fun PaywallCtaButtonActivePreview() {
         Surface {
             PaywallCtaButton(
                 trialDaysRemaining = 12,
+                formattedPrice = "₦300",
                 onSubscribeClick = {},
                 modifier = Modifier.padding(16.dp)
             )
@@ -113,6 +115,7 @@ fun PaywallCtaButtonExpiredPreview() {
         Surface {
             PaywallCtaButton(
                 trialDaysRemaining = 0,
+                formattedPrice = "₦300",
                 onSubscribeClick = {},
                 modifier = Modifier.padding(16.dp)
             )

@@ -23,6 +23,8 @@ dependencies {
     implementation(project(":data:rules"))
     implementation(project(":data:calllog"))
     implementation(libs.androidx.core.ktx)
+    implementation("com.android.billingclient:billing-ktx:8.0.0")
+    implementation("androidx.security:security-crypto:1.0.0")
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 

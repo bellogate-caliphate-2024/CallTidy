@@ -1,10 +1,13 @@
 package com.bellogatecaliphate.calltidy.feature.main
 
+import android.app.Activity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bellogatecaliphate.calltidy.core.model.SubscriptionState
 import com.bellogatecaliphate.calltidy.domain.usecase.GetSubscriptionStateUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.HasRulesUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.LaunchBillingFlowUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.RestorePurchasesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -14,7 +17,9 @@ import javax.inject.Inject
 @HiltViewModel
 class MainViewModel @Inject constructor(
     hasRulesUseCase: HasRulesUseCase,
-    getSubscriptionStateUseCase: GetSubscriptionStateUseCase
+    getSubscriptionStateUseCase: GetSubscriptionStateUseCase,
+    private val launchBillingFlowUseCase: LaunchBillingFlowUseCase,
+    private val restorePurchasesUseCase: RestorePurchasesUseCase
 ) : ViewModel() {
 
     val hasRules: StateFlow<Boolean> = hasRulesUseCase()
@@ -30,4 +35,12 @@ class MainViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = SubscriptionState()
         )
+
+    fun launchBillingFlow(activity: Activity) {
+        launchBillingFlowUseCase(activity)
+    }
+
+    fun restorePurchases() {
+        restorePurchasesUseCase()
+    }
 }
