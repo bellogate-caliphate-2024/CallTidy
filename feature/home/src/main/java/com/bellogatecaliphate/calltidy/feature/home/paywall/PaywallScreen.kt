@@ -6,13 +6,14 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -23,6 +24,7 @@ fun PaywallScreen(
     trialDaysRemaining: Int,
     onNavigateBack: (() -> Unit)? = null,
     onSubscribeClick: () -> Unit,
+    onRestorePurchasesClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -39,12 +41,16 @@ fun PaywallScreen(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = if (onNavigateBack == null) Arrangement.Center else Arrangement.Start
             ) {
                 if (onNavigateBack != null) {
-                    IconButton(onClick = onNavigateBack, modifier = Modifier.offset(x = (-12).dp)) {
+                    IconButton(
+                        onClick = onNavigateBack,
+                        modifier = Modifier.offset(x = (-12).dp)
+                    ) {
                         Icon(
-                            Icons.Default.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                             tint = MaterialTheme.colorScheme.onBackground
                         )
@@ -53,9 +59,10 @@ fun PaywallScreen(
                 }
                 Text(
                     text = stringResource(R.string.paywall_title),
-                    fontSize = 32.sp,
+                    fontSize = 30.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = MaterialTheme.colorScheme.onBackground,
+                    textAlign = if (onNavigateBack == null) TextAlign.Center else TextAlign.Start
                 )
             }
 
@@ -71,7 +78,8 @@ fun PaywallScreen(
 
             PaywallCtaButton(
                 trialDaysRemaining = trialDaysRemaining,
-                onSubscribeClick = onSubscribeClick
+                onSubscribeClick = onSubscribeClick,
+                onRestorePurchasesClick = onRestorePurchasesClick
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -87,20 +95,22 @@ fun PaywallScreenActivePreview() {
         PaywallScreen(
             trialDaysRemaining = 12,
             onNavigateBack = {},
-            onSubscribeClick = {}
+            onSubscribeClick = {},
+            onRestorePurchasesClick = {}
         )
     }
 }
 
-@Preview(name = "Light Mode - Expired Trial", showBackground = true)
-@Preview(name = "Dark Mode - Expired Trial", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Preview(name = "Light Mode - Expired Blocking Mode", showBackground = true)
+@Preview(name = "Dark Mode - Expired Blocking Mode", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
 @Composable
 fun PaywallScreenExpiredPreview() {
     MaterialTheme {
         PaywallScreen(
             trialDaysRemaining = 0,
-            onNavigateBack = {},
-            onSubscribeClick = {}
+            onNavigateBack = null,
+            onSubscribeClick = {},
+            onRestorePurchasesClick = {}
         )
     }
 }

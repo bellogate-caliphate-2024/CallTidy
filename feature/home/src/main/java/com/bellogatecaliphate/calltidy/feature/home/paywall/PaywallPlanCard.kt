@@ -46,12 +46,12 @@ fun PaywallPlanCard(
 
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.secondaryContainer
                 ) {
                     Text(
                         text = stringResource(R.string.paywall_badge_cancel_anytime),
                         fontSize = 10.sp,
-                        color = MaterialTheme.colorScheme.onPrimary,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )

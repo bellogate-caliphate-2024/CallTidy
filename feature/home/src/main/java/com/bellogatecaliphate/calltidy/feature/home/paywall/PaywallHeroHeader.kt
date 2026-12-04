@@ -61,8 +61,14 @@ fun PaywallHeroHeader(
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        val titleText = if (trialDaysRemaining > 0) {
+            stringResource(R.string.paywall_hero_title)
+        } else {
+            stringResource(R.string.paywall_hero_title_expired)
+        }
+
         Text(
-            text = stringResource(R.string.paywall_hero_title),
+            text = titleText,
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground,

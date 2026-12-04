@@ -20,6 +20,7 @@ import com.bellogatecaliphate.calltidy.feature.home.R
 fun PaywallCtaButton(
     trialDaysRemaining: Int,
     onSubscribeClick: () -> Unit,
+    onRestorePurchasesClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -51,6 +52,18 @@ fun PaywallCtaButton(
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimary
+                )
+            }
+        }
+
+        if (onRestorePurchasesClick != null) {
+            Spacer(modifier = Modifier.height(8.dp))
+            TextButton(onClick = onRestorePurchasesClick) {
+                Text(
+                    text = stringResource(R.string.paywall_restore_purchases),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }
