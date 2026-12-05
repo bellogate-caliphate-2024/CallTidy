@@ -1,6 +1,7 @@
 package com.bellogatecaliphate.calltidy.feature.history
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,17 +23,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.bellogatecaliphate.calltidy.core.model.DeletedCallRecord
 import java.util.*
 
 @Composable
 fun HistoryScreen(
     viewModel: HistoryViewModel = hiltViewModel()
 ) {
-    val context = LocalContext.current
     val deletedCalls by viewModel.deletedCalls.collectAsState()
+
+    HistoryScreenContent(
+        deletedCalls = deletedCalls,
+        onClearHistory = viewModel::clearHistory
+    )
+}
+
+@Composable
+fun HistoryScreenContent(
+    deletedCalls: List<DeletedCallRecord>,
+    onClearHistory: () -> Unit
+) {
+    val context = LocalContext.current
 
     Box(
         modifier = Modifier
@@ -59,7 +74,7 @@ fun HistoryScreen(
                 )
                 if (deletedCalls.isNotEmpty()) {
                     Button(
-                        onClick = { viewModel.clearHistory() },
+                        onClick = onClearHistory,
                         shape = RoundedCornerShape(20.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE9ECEF)),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
@@ -230,5 +245,32 @@ fun HistoryScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(name = "Light Mode - Empty", showBackground = true)
+@Preview(name = "Dark Mode - Empty", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun HistoryScreenEmptyPreview() {
+    MaterialTheme {
+        HistoryScreenContent(
+            deletedCalls = emptyList(),
+            onClearHistory = {}
+        )
+    }
+}
+
+@Preview(name = "Light Mode - Populated", showBackground = true)
+@Preview(name = "Dark Mode - Populated", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun HistoryScreenPopulatedPreview() {
+    MaterialTheme {
+        HistoryScreenContent(
+            deletedCalls = listOf(
+                DeletedCallRecord(id = 1L, number = "+1234567890", deletedAt = System.currentTimeMillis()),
+                DeletedCallRecord(id = 2L, number = "+0987654321", deletedAt = System.currentTimeMillis())
+            ),
+            onClearHistory = {}
+        )
     }
 }

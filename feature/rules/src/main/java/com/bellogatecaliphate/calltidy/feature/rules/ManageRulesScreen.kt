@@ -1,5 +1,6 @@
 package com.bellogatecaliphate.calltidy.feature.rules
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -20,11 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.bellogatecaliphate.calltidy.core.model.MatchType
 import com.bellogatecaliphate.calltidy.core.model.SpamRule
-import androidx.hilt.navigation.compose.hiltViewModel
 
 @Composable
 fun ManageRulesScreen(
@@ -32,6 +34,20 @@ fun ManageRulesScreen(
     viewModel: RulesViewModel = hiltViewModel()
 ) {
     val rules by viewModel.rules.collectAsState()
+
+    ManageRulesScreenContent(
+        rules = rules,
+        onNavigateToAddNumber = onNavigateToAddNumber,
+        onDeleteRule = viewModel::deleteRule
+    )
+}
+
+@Composable
+fun ManageRulesScreenContent(
+    rules: List<SpamRule>,
+    onNavigateToAddNumber: () -> Unit,
+    onDeleteRule: (Long) -> Unit
+) {
     var ruleToDelete by remember { mutableStateOf<SpamRule?>(null) }
 
     if (ruleToDelete != null) {
@@ -43,7 +59,7 @@ fun ManageRulesScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        viewModel.deleteRule(rule.id)
+                        onDeleteRule(rule.id)
                         ruleToDelete = null
                     }
                 ) {
@@ -332,5 +348,34 @@ fun ManageRulesScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(name = "Light Mode - Empty", showBackground = true)
+@Preview(name = "Dark Mode - Empty", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun ManageRulesScreenEmptyPreview() {
+    MaterialTheme {
+        ManageRulesScreenContent(
+            rules = emptyList(),
+            onNavigateToAddNumber = {},
+            onDeleteRule = {}
+        )
+    }
+}
+
+@Preview(name = "Light Mode - Populated", showBackground = true)
+@Preview(name = "Dark Mode - Populated", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun ManageRulesScreenPopulatedPreview() {
+    MaterialTheme {
+        ManageRulesScreenContent(
+            rules = listOf(
+                SpamRule(id = 1L, number = "08012345678", matchType = MatchType.EXACT),
+                SpamRule(id = 2L, number = "+1800", matchType = MatchType.STARTS_WITH)
+            ),
+            onNavigateToAddNumber = {},
+            onDeleteRule = {}
+        )
     }
 }

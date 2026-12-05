@@ -2,6 +2,7 @@ package com.bellogatecaliphate.calltidy.feature.main
 
 import android.app.Activity
 import android.content.Intent
+import android.content.res.Configuration
 import android.net.Uri
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
@@ -20,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -27,6 +29,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.bellogatecaliphate.calltidy.core.model.SubscriptionState
 import com.bellogatecaliphate.calltidy.feature.history.HistoryScreen
 import com.bellogatecaliphate.calltidy.feature.home.CleanupIntervalScreen
 import com.bellogatecaliphate.calltidy.feature.home.HomeScreen
@@ -41,12 +44,29 @@ fun MainScreen(
     mainViewModel: MainViewModel = hiltViewModel(),
     homeViewModel: HomeViewModel = hiltViewModel()
 ) {
+    val hasRules by mainViewModel.hasRules.collectAsState()
+    val subscriptionState by mainViewModel.subscriptionState.collectAsState()
+
+    MainScreenContent(
+        hasRules = hasRules,
+        subscriptionState = subscriptionState,
+        homeViewModel = homeViewModel,
+        onLaunchBilling = mainViewModel::launchBillingFlow,
+        onRestorePurchases = mainViewModel::restorePurchases
+    )
+}
+
+@Composable
+fun MainScreenContent(
+    hasRules: Boolean,
+    subscriptionState: SubscriptionState,
+    homeViewModel: HomeViewModel = hiltViewModel(),
+    onLaunchBilling: (Activity) -> Unit = {},
+    onRestorePurchases: () -> Unit = {}
+) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
-
-    val hasRules by mainViewModel.hasRules.collectAsState()
-    val subscriptionState by mainViewModel.subscriptionState.collectAsState()
 
     val showBottomBar = subscriptionState.hasAccess && hasRules && currentRoute in listOf("home", "numbers", "history")
 
@@ -63,11 +83,9 @@ fun MainScreen(
                 formattedPrice = subscriptionState.formattedPrice,
                 onNavigateBack = null,
                 onSubscribeClick = {
-                    activity?.let { mainViewModel.launchBillingFlow(it) }
+                    activity?.let { onLaunchBilling(it) }
                 },
-                onRestorePurchasesClick = {
-                    mainViewModel.restorePurchases()
-                }
+                onRestorePurchasesClick = onRestorePurchases
             )
         } else {
             // Normal Access: Active Trial or Active Subscription
@@ -195,11 +213,9 @@ fun MainScreen(
                             formattedPrice = subscriptionState.formattedPrice,
                             onNavigateBack = { navController.popBackStack() },
                             onSubscribeClick = {
-                                activity?.let { mainViewModel.launchBillingFlow(it) }
+                                activity?.let { onLaunchBilling(it) }
                             },
-                            onRestorePurchasesClick = {
-                                mainViewModel.restorePurchases()
-                            }
+                            onRestorePurchasesClick = onRestorePurchases
                         )
                     }
                     composable("settings") {
@@ -218,9 +234,7 @@ fun MainScreen(
                                     navController.navigate("paywall")
                                 }
                             },
-                            onRestorePurchasesClick = {
-                                mainViewModel.restorePurchases()
-                            },
+                            onRestorePurchasesClick = onRestorePurchases,
                             onContactSupportClick = {
                                 val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
                                     data = Uri.parse("mailto:bellogatecaliphate@gmail.com")
@@ -278,5 +292,32 @@ fun NavItem(
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
             color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
         )
+    }
+}
+
+@Preview(name = "Light Mode - NavItem", showBackground = true)
+@Preview(name = "Dark Mode - NavItem", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun NavItemPreview() {
+    MaterialTheme {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            NavItem(
+                label = "Home",
+                icon = { Icon(Icons.Outlined.Shield, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                isSelected = true,
+                onClick = {}
+            )
+            NavItem(
+                label = "Numbers",
+                icon = { Icon(Icons.Outlined.Block, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                isSelected = false,
+                onClick = {}
+            )
+        }
     }
 }

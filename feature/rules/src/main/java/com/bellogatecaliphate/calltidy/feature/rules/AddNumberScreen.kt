@@ -1,5 +1,6 @@
 package com.bellogatecaliphate.calltidy.feature.rules
 
+import android.content.res.Configuration
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -22,26 +24,48 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.KeyboardType
-import com.bellogatecaliphate.calltidy.core.model.MatchType
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.bellogatecaliphate.calltidy.core.model.MatchType
+import com.bellogatecaliphate.calltidy.core.model.SpamRule
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddNumberScreen(
     onNavigateBack: () -> Unit,
     viewModel: RulesViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
+    val toastSaved = stringResource(R.string.toast_number_saved)
+    val toastInvalid = stringResource(R.string.toast_invalid_number)
+
+    AddNumberScreenContent(
+        onNavigateBack = onNavigateBack,
+        onSaveNumber = { number, matchType ->
+            if (number.isNotBlank()) {
+                viewModel.addRule(number, matchType) {
+                    Toast.makeText(context, toastSaved, Toast.LENGTH_SHORT).show()
+                    onNavigateBack()
+                }
+            } else {
+                Toast.makeText(context, toastInvalid, Toast.LENGTH_SHORT).show()
+            }
+        }
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddNumberScreenContent(
+    onNavigateBack: () -> Unit,
+    onSaveNumber: (String, MatchType) -> Unit
+) {
     var numberText by remember { mutableStateOf("") }
     var selectedMatchType by remember { mutableStateOf(MatchType.EXACT) }
 
     val digitCount = numberText.count { it.isDigit() }
-    val toastSaved = stringResource(R.string.toast_number_saved)
-    val toastInvalid = stringResource(R.string.toast_invalid_number)
 
     Box(
         modifier = Modifier
@@ -248,16 +272,7 @@ fun AddNumberScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Button(
-                    onClick = {
-                        if (numberText.isNotBlank()) {
-                            viewModel.addRule(numberText, selectedMatchType) {
-                                Toast.makeText(context, toastSaved, Toast.LENGTH_SHORT).show()
-                                onNavigateBack()
-                            }
-                        } else {
-                            Toast.makeText(context, toastInvalid, Toast.LENGTH_SHORT).show()
-                        }
-                    },
+                    onClick = { onSaveNumber(numberText, selectedMatchType) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(6.dp)
@@ -354,5 +369,17 @@ fun MatchTypeCard(
                 )
             )
         }
+    }
+}
+
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun AddNumberScreenPreview() {
+    MaterialTheme {
+        AddNumberScreenContent(
+            onNavigateBack = {},
+            onSaveNumber = { _, _ -> }
+        )
     }
 }

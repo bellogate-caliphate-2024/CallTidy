@@ -3,6 +3,7 @@ package com.bellogatecaliphate.calltidy.feature.home
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
@@ -32,9 +33,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import com.bellogatecaliphate.calltidy.core.model.SubscriptionState
 
 @Composable
 fun HomeScreen(
@@ -45,8 +48,32 @@ fun HomeScreen(
     onNavigateToSettings: () -> Unit = {},
     viewModel: HomeViewModel
 ) {
-    val context = LocalContext.current
     val state by viewModel.uiState.collectAsState()
+
+    HomeScreenContent(
+        state = state,
+        onNavigateToAddNumber = onNavigateToAddNumber,
+        onNavigateToManageRules = onNavigateToManageRules,
+        onNavigateToInterval = onNavigateToInterval,
+        onNavigateToPaywall = onNavigateToPaywall,
+        onNavigateToSettings = onNavigateToSettings,
+        onSetAutomaticCleanupEnabled = viewModel::setAutomaticCleanupEnabled,
+        onRunManualCleanup = viewModel::runManualCleanup
+    )
+}
+
+@Composable
+fun HomeScreenContent(
+    state: HomeUiState,
+    onNavigateToAddNumber: () -> Unit,
+    onNavigateToManageRules: () -> Unit,
+    onNavigateToInterval: () -> Unit,
+    onNavigateToPaywall: () -> Unit = {},
+    onNavigateToSettings: () -> Unit = {},
+    onSetAutomaticCleanupEnabled: (Boolean) -> Unit = {},
+    onRunManualCleanup: ((Int) -> Unit) -> Unit = {}
+) {
+    val context = LocalContext.current
 
     var showPermissionDialog by remember { mutableStateOf(false) }
     val toastAutoCleanupEnabled = stringResource(R.string.toast_automatic_cleanup_enabled)
@@ -58,7 +85,7 @@ fun HomeScreen(
     ) { permissions ->
         val allGranted = permissions.values.all { it }
         if (allGranted) {
-            viewModel.setAutomaticCleanupEnabled(true)
+            onSetAutomaticCleanupEnabled(true)
             Toast.makeText(context, toastAutoCleanupEnabled, Toast.LENGTH_SHORT).show()
         } else {
             showPermissionDialog = true
@@ -301,7 +328,7 @@ fun HomeScreen(
                                         val writeCallLog = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_CALL_LOG) == PackageManager.PERMISSION_GRANTED
 
                                         if (readCallLog && writeCallLog) {
-                                            viewModel.setAutomaticCleanupEnabled(true)
+                                            onSetAutomaticCleanupEnabled(true)
                                             Toast.makeText(context, toastAutoCleanupEnabled, Toast.LENGTH_SHORT).show()
                                         } else {
                                             permissionLauncher.launch(
@@ -312,7 +339,7 @@ fun HomeScreen(
                                             )
                                         }
                                     } else {
-                                        viewModel.setAutomaticCleanupEnabled(false)
+                                        onSetAutomaticCleanupEnabled(false)
                                         Toast.makeText(context, toastAutoCleanupDisabled, Toast.LENGTH_SHORT).show()
                                     }
                                 },
@@ -593,7 +620,7 @@ fun HomeScreen(
                 ) {
                     Button(
                         onClick = {
-                            viewModel.runManualCleanup { count ->
+                            onRunManualCleanup { count ->
                                 Toast.makeText(context, String.format(cleanedRecordsFormat, count), Toast.LENGTH_SHORT).show()
                             }
                         },
@@ -619,5 +646,41 @@ fun HomeScreen(
                 Spacer(modifier = Modifier.height(80.dp))
             }
         }
+    }
+}
+
+@Preview(name = "Light Mode - Empty", showBackground = true)
+@Preview(name = "Dark Mode - Empty", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun HomeScreenEmptyPreview() {
+    MaterialTheme {
+        HomeScreenContent(
+            state = HomeUiState(
+                rulesCount = 0,
+                subscriptionState = SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 12)
+            ),
+            onNavigateToAddNumber = {},
+            onNavigateToManageRules = {},
+            onNavigateToInterval = {}
+        )
+    }
+}
+
+@Preview(name = "Light Mode - Populated", showBackground = true)
+@Preview(name = "Dark Mode - Populated", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun HomeScreenPopulatedPreview() {
+    MaterialTheme {
+        HomeScreenContent(
+            state = HomeUiState(
+                rulesCount = 3,
+                isAutomaticCleanupEnabled = true,
+                cleanupIntervalMinutes = 5,
+                subscriptionState = SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 12)
+            ),
+            onNavigateToAddNumber = {},
+            onNavigateToManageRules = {},
+            onNavigateToInterval = {}
+        )
     }
 }
