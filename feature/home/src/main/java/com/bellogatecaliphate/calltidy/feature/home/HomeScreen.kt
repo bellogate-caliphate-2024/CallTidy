@@ -187,9 +187,7 @@ fun HomeScreenContent(
                         Image(
                             painter = painterResource(id = com.bellogatecaliphate.calltidy.core.ui.R.drawable.calltidy_logo),
                             contentDescription = null,
-                            modifier = Modifier
-                                .size(110.dp)
-                                .clip(CircleShape)
+                            modifier = Modifier.size(110.dp)
                         )
 
                         Spacer(modifier = Modifier.height(28.dp))
@@ -287,9 +285,7 @@ fun HomeScreenContent(
                             Image(
                                 painter = painterResource(id = com.bellogatecaliphate.calltidy.core.ui.R.drawable.calltidy_logo),
                                 contentDescription = null,
-                                modifier = Modifier
-                                    .size(52.dp)
-                                    .clip(CircleShape)
+                                modifier = Modifier.size(52.dp)
                             )
 
                             Switch(
