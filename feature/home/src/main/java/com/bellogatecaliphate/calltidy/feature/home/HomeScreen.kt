@@ -185,7 +185,7 @@ fun HomeScreenContent(
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Image(
-                            painter = painterResource(id = com.bellogatecaliphate.calltidy.core.ui.R.drawable.calltidy_logo),
+                            painter = painterResource(id = com.bellogatecaliphate.calltidy.core.ui.R.drawable.app_logo),
                             contentDescription = null,
                             modifier = Modifier.size(110.dp)
                         )
@@ -283,7 +283,7 @@ fun HomeScreenContent(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Image(
-                                painter = painterResource(id = com.bellogatecaliphate.calltidy.core.ui.R.drawable.calltidy_logo),
+                                painter = painterResource(id = com.bellogatecaliphate.calltidy.core.ui.R.drawable.app_logo),
                                 contentDescription = null,
                                 modifier = Modifier.size(52.dp)
                             )
