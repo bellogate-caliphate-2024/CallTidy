@@ -10,6 +10,7 @@
     <string name="currently_turned_off">Currently turned off</string>
     <string name="inactive_description">Enable automatic cleanup to remove matching call records automatically in the background.</string>
     <string name="cleanup_interval_header">CLEANUP INTERVAL</string>
+    <string name="cleanup_interval_instant">Instant (After call ends)</string>
     <string name="cleanup_interval_format">Every %1$d minutes</string>
     <string name="change_link">Change &gt;</string>
     <string name="requires_automatic_cleanup">Requires Automatic\nCleanup</string>
@@ -43,8 +44,10 @@
     <string name="cleanup_interval_subtitle">Choose how often CallTidy checks for matching call records.</string>
     <string name="check_frequency_header">CHECK FREQUENCY</string>
     <string name="single_selection">Single selection</string>
+    <string name="interval_instant_title">Instant (Recommended)</string>
+    <string name="interval_instant_desc">Clean matching call records immediately after a call ends.</string>
     <string name="interval_5_min_title">Every 5 minutes</string>
-    <string name="interval_5_min_desc">Check for matching call records very frequently.</string>
+    <string name="interval_5_min_desc">Check for matching call records every 5 minutes.</string>
     <string name="interval_10_min_title">Every 10 minutes</string>
     <string name="interval_10_min_desc">Check for matching call records frequently.</string>
     <string name="interval_30_min_title">Every 30 minutes</string>

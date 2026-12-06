@@ -93,6 +93,16 @@ fun CleanupIntervalScreen(
             Spacer(modifier = Modifier.height(14.dp))
 
             IntervalOptionCard(
+                title = stringResource(R.string.interval_instant_title),
+                description = stringResource(R.string.interval_instant_desc),
+                isCurrent = currentIntervalMinutes == 0,
+                isSelected = selectedMinutes == 0,
+                onClick = { selectedMinutes = 0 }
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            IntervalOptionCard(
                 title = stringResource(R.string.interval_5_min_title),
                 description = stringResource(R.string.interval_5_min_desc),
                 isCurrent = currentIntervalMinutes == 5,

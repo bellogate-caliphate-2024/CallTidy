@@ -67,6 +67,22 @@ class SecurePreferencesManager @Inject constructor(
         prefs.edit().putBoolean(KEY_AUTO_CLEANUP_ENABLED, enabled).apply()
     }
 
+    fun getCleanupIntervalMinutes(): Int {
+        return prefs.getInt(KEY_CLEANUP_INTERVAL, 0)
+    }
+
+    fun setCleanupIntervalMinutes(minutes: Int) {
+        prefs.edit().putInt(KEY_CLEANUP_INTERVAL, minutes).apply()
+    }
+
+    fun getLastCleanupTimestampMs(): Long {
+        return prefs.getLong(KEY_LAST_CLEANUP_TIME, 0L)
+    }
+
+    fun setLastCleanupTimestampMs(timestamp: Long) {
+        prefs.edit().putLong(KEY_LAST_CLEANUP_TIME, timestamp).apply()
+    }
+
     fun calculateTrialDaysRemaining(): Int {
         if (isSubscribed()) return 14
 
@@ -91,5 +107,7 @@ class SecurePreferencesManager @Inject constructor(
         private const val KEY_PURCHASE_TOKEN = "key_purchase_token"
         private const val KEY_CACHED_PRICE = "key_cached_price"
         private const val KEY_AUTO_CLEANUP_ENABLED = "key_auto_cleanup_enabled"
+        private const val KEY_CLEANUP_INTERVAL = "key_cleanup_interval"
+        private const val KEY_LAST_CLEANUP_TIME = "key_last_cleanup_time"
     }
 }

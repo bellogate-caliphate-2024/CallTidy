@@ -4,11 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bellogatecaliphate.calltidy.core.model.SubscriptionState
 import com.bellogatecaliphate.calltidy.domain.usecase.GetAutoCleanupEnabledUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.GetCleanupIntervalUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetDeletedCallsUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetRulesUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetSubscriptionStateUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.PerformCleanupUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.SetAutoCleanupEnabledUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.SetCleanupIntervalUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -18,7 +20,7 @@ data class HomeUiState(
     val rulesCount: Int = 0,
     val deletedCallsCount: Int = 0,
     val isAutomaticCleanupEnabled: Boolean = false,
-    val cleanupIntervalMinutes: Int = 5,
+    val cleanupIntervalMinutes: Int = 0, // 0 = Instant
     val lastCleanupText: String = "No cleanup yet",
     val isServiceRunning: Boolean = false,
     val subscriptionState: SubscriptionState = SubscriptionState()
@@ -39,11 +41,13 @@ class HomeViewModel @Inject constructor(
     private val performCleanupUseCase: PerformCleanupUseCase,
     private val getSubscriptionStateUseCase: GetSubscriptionStateUseCase,
     private val getAutoCleanupEnabledUseCase: GetAutoCleanupEnabledUseCase,
-    private val setAutoCleanupEnabledUseCase: SetAutoCleanupEnabledUseCase
+    private val setAutoCleanupEnabledUseCase: SetAutoCleanupEnabledUseCase,
+    private val getCleanupIntervalUseCase: GetCleanupIntervalUseCase,
+    private val setCleanupIntervalUseCase: SetCleanupIntervalUseCase
 ) : ViewModel() {
 
     private val _isAutomaticCleanupEnabled = MutableStateFlow(getAutoCleanupEnabledUseCase())
-    private val _cleanupIntervalMinutes = MutableStateFlow(5)
+    private val _cleanupIntervalMinutes = MutableStateFlow(getCleanupIntervalUseCase())
     private val _lastCleanupText = MutableStateFlow("No cleanup yet")
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -82,6 +86,7 @@ class HomeViewModel @Inject constructor(
 
     fun setCleanupInterval(minutes: Int) {
         _cleanupIntervalMinutes.value = minutes
+        setCleanupIntervalUseCase(minutes)
     }
 
     fun runManualCleanup(onResult: (Int) -> Unit) {

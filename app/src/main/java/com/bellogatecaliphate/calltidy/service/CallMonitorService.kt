@@ -37,6 +37,7 @@ class CallMonitorService : Service() {
     private var telephonyManager: TelephonyManager? = null
     private var telephonyCallback: Any? = null
     private var callLogObserver: ContentObserver? = null
+    private var periodicJob: Job? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -44,6 +45,7 @@ class CallMonitorService : Service() {
         startForegroundServiceWithNotification()
         registerAfterCallListener()
         registerCallLogContentObserver()
+        startPeriodicCheckLoop()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -74,6 +76,7 @@ class CallMonitorService : Service() {
     }
 
     override fun onDestroy() {
+        periodicJob?.cancel()
         unregisterAfterCallListener()
         unregisterCallLogContentObserver()
         serviceScope.cancel()
@@ -97,6 +100,16 @@ class CallMonitorService : Service() {
             )
         } else {
             startForeground(NOTIFICATION_ID, notification)
+        }
+    }
+
+    private fun startPeriodicCheckLoop() {
+        periodicJob?.cancel()
+        periodicJob = serviceScope.launch {
+            while (isActive) {
+                delay(60_000L)
+                triggerCleanup()
+            }
         }
     }
 
@@ -176,7 +189,23 @@ class CallMonitorService : Service() {
                 if (subState.hasAccess) {
                     val rules = getRulesUseCase().first()
                     if (rules.isNotEmpty()) {
-                        performCleanupUseCase(rules)
+                        val intervalMinutes = securePreferencesManager.getCleanupIntervalMinutes()
+                        val now = System.currentTimeMillis()
+
+                        if (intervalMinutes == 0) {
+                            // Instant Cleanup mode
+                            performCleanupUseCase(rules)
+                            securePreferencesManager.setLastCleanupTimestampMs(now)
+                        } else {
+                            // Interval Cleanup mode (5m, 10m, 30m, 60m)
+                            val lastTime = securePreferencesManager.getLastCleanupTimestampMs()
+                            val intervalMs = intervalMinutes * 60 * 1000L
+
+                            if (now - lastTime >= intervalMs) {
+                                performCleanupUseCase(rules)
+                                securePreferencesManager.setLastCleanupTimestampMs(now)
+                            }
+                        }
                     }
                 }
             } catch (_: Exception) {}
