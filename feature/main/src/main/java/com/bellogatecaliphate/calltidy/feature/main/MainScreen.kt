@@ -41,6 +41,7 @@ import com.bellogatecaliphate.calltidy.feature.rules.ManageRulesScreen
 
 @Composable
 fun MainScreen(
+    onToggleService: (Boolean) -> Unit = {},
     mainViewModel: MainViewModel = hiltViewModel(),
     homeViewModel: HomeViewModel = hiltViewModel()
 ) {
@@ -51,6 +52,7 @@ fun MainScreen(
         hasRules = hasRules,
         subscriptionState = subscriptionState,
         homeViewModel = homeViewModel,
+        onToggleService = onToggleService,
         onLaunchBilling = mainViewModel::launchBillingFlow,
         onRestorePurchases = mainViewModel::restorePurchases
     )
@@ -61,6 +63,7 @@ fun MainScreenContent(
     hasRules: Boolean,
     subscriptionState: SubscriptionState,
     homeViewModel: HomeViewModel = hiltViewModel(),
+    onToggleService: (Boolean) -> Unit = {},
     onLaunchBilling: (Activity) -> Unit = {},
     onRestorePurchases: () -> Unit = {}
 ) {
@@ -181,6 +184,7 @@ fun MainScreenContent(
                             onNavigateToInterval = { navController.navigate("interval") },
                             onNavigateToPaywall = { navController.navigate("paywall") },
                             onNavigateToSettings = { navController.navigate("settings") },
+                            onToggleService = onToggleService,
                             viewModel = homeViewModel
                         )
                     }

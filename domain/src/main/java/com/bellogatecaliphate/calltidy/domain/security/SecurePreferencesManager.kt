@@ -59,6 +59,14 @@ class SecurePreferencesManager @Inject constructor(
         prefs.edit().putString(KEY_CACHED_PRICE, price).apply()
     }
 
+    fun isAutomaticCleanupEnabled(): Boolean {
+        return prefs.getBoolean(KEY_AUTO_CLEANUP_ENABLED, false)
+    }
+
+    fun setAutomaticCleanupEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AUTO_CLEANUP_ENABLED, enabled).apply()
+    }
+
     fun calculateTrialDaysRemaining(): Int {
         if (isSubscribed()) return 14
 
@@ -82,5 +90,6 @@ class SecurePreferencesManager @Inject constructor(
         private const val KEY_IS_SUBSCRIBED = "key_is_subscribed"
         private const val KEY_PURCHASE_TOKEN = "key_purchase_token"
         private const val KEY_CACHED_PRICE = "key_cached_price"
+        private const val KEY_AUTO_CLEANUP_ENABLED = "key_auto_cleanup_enabled"
     }
 }

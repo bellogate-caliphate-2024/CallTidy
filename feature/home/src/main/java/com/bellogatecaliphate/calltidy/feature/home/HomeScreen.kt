@@ -49,6 +49,7 @@ fun HomeScreen(
     onNavigateToInterval: () -> Unit,
     onNavigateToPaywall: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
+    onToggleService: (Boolean) -> Unit = {},
     viewModel: HomeViewModel
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -60,6 +61,7 @@ fun HomeScreen(
         onNavigateToInterval = onNavigateToInterval,
         onNavigateToPaywall = onNavigateToPaywall,
         onNavigateToSettings = onNavigateToSettings,
+        onToggleService = onToggleService,
         onSetAutomaticCleanupEnabled = viewModel::setAutomaticCleanupEnabled,
         onRunManualCleanup = viewModel::runManualCleanup
     )
@@ -73,6 +75,7 @@ fun HomeScreenContent(
     onNavigateToInterval: () -> Unit,
     onNavigateToPaywall: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
+    onToggleService: (Boolean) -> Unit = {},
     onSetAutomaticCleanupEnabled: (Boolean) -> Unit = {},
     onRunManualCleanup: ((Int) -> Unit) -> Unit = {}
 ) {
@@ -89,6 +92,7 @@ fun HomeScreenContent(
         val allGranted = permissions.values.all { it }
         if (allGranted) {
             onSetAutomaticCleanupEnabled(true)
+            onToggleService(true)
             Toast.makeText(context, toastAutoCleanupEnabled, Toast.LENGTH_SHORT).show()
         } else {
             showPermissionDialog = true
@@ -301,6 +305,7 @@ fun HomeScreenContent(
 
                                         if (readCallLog && writeCallLog) {
                                             onSetAutomaticCleanupEnabled(true)
+                                            onToggleService(true)
                                             Toast.makeText(context, toastAutoCleanupEnabled, Toast.LENGTH_SHORT).show()
                                         } else {
                                             permissionLauncher.launch(
@@ -312,6 +317,7 @@ fun HomeScreenContent(
                                         }
                                     } else {
                                         onSetAutomaticCleanupEnabled(false)
+                                        onToggleService(false)
                                         Toast.makeText(context, toastAutoCleanupDisabled, Toast.LENGTH_SHORT).show()
                                     }
                                 },

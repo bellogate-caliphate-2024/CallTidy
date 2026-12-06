@@ -3,10 +3,12 @@ package com.bellogatecaliphate.calltidy.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bellogatecaliphate.calltidy.core.model.SubscriptionState
+import com.bellogatecaliphate.calltidy.domain.usecase.GetAutoCleanupEnabledUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetDeletedCallsUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetRulesUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetSubscriptionStateUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.PerformCleanupUseCase
+import com.bellogatecaliphate.calltidy.domain.usecase.SetAutoCleanupEnabledUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -35,10 +37,12 @@ class HomeViewModel @Inject constructor(
     private val getRulesUseCase: GetRulesUseCase,
     private val getDeletedCallsUseCase: GetDeletedCallsUseCase,
     private val performCleanupUseCase: PerformCleanupUseCase,
-    private val getSubscriptionStateUseCase: GetSubscriptionStateUseCase
+    private val getSubscriptionStateUseCase: GetSubscriptionStateUseCase,
+    private val getAutoCleanupEnabledUseCase: GetAutoCleanupEnabledUseCase,
+    private val setAutoCleanupEnabledUseCase: SetAutoCleanupEnabledUseCase
 ) : ViewModel() {
 
-    private val _isAutomaticCleanupEnabled = MutableStateFlow(false)
+    private val _isAutomaticCleanupEnabled = MutableStateFlow(getAutoCleanupEnabledUseCase())
     private val _cleanupIntervalMinutes = MutableStateFlow(5)
     private val _lastCleanupText = MutableStateFlow("No cleanup yet")
 
@@ -73,6 +77,7 @@ class HomeViewModel @Inject constructor(
 
     fun setAutomaticCleanupEnabled(enabled: Boolean) {
         _isAutomaticCleanupEnabled.value = enabled
+        setAutoCleanupEnabledUseCase(enabled)
     }
 
     fun setCleanupInterval(minutes: Int) {

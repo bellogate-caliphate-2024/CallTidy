@@ -3,4 +3,8 @@
     <string name="nav_home">Home</string>
     <string name="nav_numbers">Numbers</string>
     <string name="nav_history">History</string>
+    <string name="notification_channel_name">CallTidy Monitor</string>
+    <string name="notification_channel_desc">Notifies when CallTidy background call monitor is running</string>
+    <string name="notification_title">CallTidy Active</string>
+    <string name="notification_text">Monitoring call log for automatic cleanup</string>
 </resources>

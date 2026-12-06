@@ -10,7 +10,6 @@ kotlin = "2.0.21"
 composeBom = "2026.02.01"
 hilt = "2.60.1"
 room = "2.6.1"
-work = "2.8.1"
 navigation = "2.8.5"
 ksp = "2.0.21-1.0.25"
 
@@ -35,7 +34,6 @@ hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-com
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
-androidx-work-runtime-ktx = { group = "androidx.work", name = "runtime-ktx", version.ref = "work" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
 billing-ktx = { group = "com.android.billingclient", name = "billing-ktx", version = "9.1.0" }
 androidx-security-crypto = { group = "androidx.security", name = "security-crypto", version = "1.1.0-alpha06" }

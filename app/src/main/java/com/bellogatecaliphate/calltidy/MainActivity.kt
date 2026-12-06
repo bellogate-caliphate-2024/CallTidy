@@ -6,15 +6,23 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.bellogatecaliphate.calltidy.domain.security.SecurePreferencesManager
 import com.bellogatecaliphate.calltidy.feature.main.MainScreen
 import com.bellogatecaliphate.calltidy.ui.theme.CallTidyTheme
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    @Inject lateinit var securePreferencesManager: SecurePreferencesManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        if (securePreferencesManager.isAutomaticCleanupEnabled()) {
+            com.bellogatecaliphate.calltidy.service.CallMonitorService.start(this)
+        }
 
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.auto(
@@ -32,7 +40,15 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             CallTidyTheme {
-                MainScreen()
+                MainScreen(
+                    onToggleService = { enabled ->
+                        if (enabled) {
+                            com.bellogatecaliphate.calltidy.service.CallMonitorService.start(this)
+                        } else {
+                            com.bellogatecaliphate.calltidy.service.CallMonitorService.stop(this)
+                        }
+                    }
+                )
             }
         }
     }
