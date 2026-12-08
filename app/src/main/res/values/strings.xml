@@ -7,4 +7,11 @@
     <string name="notification_channel_desc">Notifies when CallTidy background call monitor is running</string>
     <string name="notification_title">CallTidy Active</string>
     <string name="notification_text">Monitoring call log for automatic cleanup</string>
+    <string name="notification_daily_summary_channel_name">Daily Activity Summary</string>
+    <string name="notification_daily_summary_channel_desc">Daily notification summarizing call records removed by CallTidy</string>
+    <string name="notification_daily_summary_title">CallTidy Daily Summary</string>
+    <string name="notification_daily_summary_title_active">CallTidy Protection Active</string>
+    <string name="notification_daily_summary_body_plural">CallTidy removed %1$d unwanted call records from your history today.</string>
+    <string name="notification_daily_summary_body_singular">CallTidy removed 1 unwanted call record from your history today.</string>
+    <string name="notification_daily_summary_body_zero">No matching call records were found today. CallTidy is active in the background and monitoring your history.</string>
 </resources>

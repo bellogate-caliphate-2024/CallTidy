@@ -92,6 +92,9 @@
     <string name="settings_sub_card_restore">Restore</string>
     <string name="settings_privacy_title">100% On-Device Privacy</string>
     <string name="settings_privacy_subtitle">CallTidy processes all call history locally on your phone. No personal data or call records are ever collected or uploaded.</string>
+    <string name="settings_notifications_header">NOTIFICATIONS</string>
+    <string name="settings_daily_summary_title">Daily Activity Summary</string>
+    <string name="settings_daily_summary_subtitle">Receive a daily notification at 8:00 PM showing calls removed today.</string>
     <string name="settings_about_header">ABOUT &amp; SUPPORT</string>
     <string name="settings_contact_support">Contact Support</string>
     <string name="settings_app_version_title">App Version</string>

@@ -24,6 +24,10 @@ class MainActivity : ComponentActivity() {
             com.bellogatecaliphate.calltidy.service.CallMonitorService.start(this)
         }
 
+        if (securePreferencesManager.isDailyNotificationEnabled()) {
+            com.bellogatecaliphate.calltidy.receiver.DailySummaryScheduler.scheduleDailySummary(this)
+        }
+
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.auto(
                 android.graphics.Color.TRANSPARENT,
@@ -46,6 +50,13 @@ class MainActivity : ComponentActivity() {
                             com.bellogatecaliphate.calltidy.service.CallMonitorService.start(this)
                         } else {
                             com.bellogatecaliphate.calltidy.service.CallMonitorService.stop(this)
+                        }
+                    },
+                    onToggleDailyNotification = { enabled ->
+                        if (enabled) {
+                            com.bellogatecaliphate.calltidy.receiver.DailySummaryScheduler.scheduleDailySummary(this)
+                        } else {
+                            com.bellogatecaliphate.calltidy.receiver.DailySummaryScheduler.cancelDailySummary(this)
                         }
                     }
                 )

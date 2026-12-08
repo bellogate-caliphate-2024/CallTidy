@@ -100,6 +100,14 @@ class SecurePreferencesManager @Inject constructor(
         return daysRemaining.coerceAtLeast(0)
     }
 
+    fun isDailyNotificationEnabled(): Boolean {
+        return prefs.getBoolean(KEY_DAILY_NOTIFICATION_ENABLED, true)
+    }
+
+    fun setDailyNotificationEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_DAILY_NOTIFICATION_ENABLED, enabled).apply()
+    }
+
     companion object {
         private const val KEY_TRIAL_START = "key_trial_start"
         private const val KEY_TRIAL_START_UPTIME = "key_trial_start_uptime"
@@ -109,5 +117,6 @@ class SecurePreferencesManager @Inject constructor(
         private const val KEY_AUTO_CLEANUP_ENABLED = "key_auto_cleanup_enabled"
         private const val KEY_CLEANUP_INTERVAL = "key_cleanup_interval"
         private const val KEY_LAST_CLEANUP_TIME = "key_last_cleanup_time"
+        private const val KEY_DAILY_NOTIFICATION_ENABLED = "key_daily_notification_enabled"
     }
 }

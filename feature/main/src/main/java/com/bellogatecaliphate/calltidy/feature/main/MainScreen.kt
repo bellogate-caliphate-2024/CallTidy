@@ -42,6 +42,7 @@ import com.bellogatecaliphate.calltidy.feature.rules.ManageRulesScreen
 @Composable
 fun MainScreen(
     onToggleService: (Boolean) -> Unit = {},
+    onToggleDailyNotification: (Boolean) -> Unit = {},
     mainViewModel: MainViewModel = hiltViewModel(),
     homeViewModel: HomeViewModel = hiltViewModel()
 ) {
@@ -53,6 +54,7 @@ fun MainScreen(
         subscriptionState = subscriptionState,
         homeViewModel = homeViewModel,
         onToggleService = onToggleService,
+        onToggleDailyNotification = onToggleDailyNotification,
         onLaunchBilling = mainViewModel::launchBillingFlow,
         onRestorePurchases = mainViewModel::restorePurchases
     )
@@ -64,6 +66,7 @@ fun MainScreenContent(
     subscriptionState: SubscriptionState,
     homeViewModel: HomeViewModel = hiltViewModel(),
     onToggleService: (Boolean) -> Unit = {},
+    onToggleDailyNotification: (Boolean) -> Unit = {},
     onLaunchBilling: (Activity) -> Unit = {},
     onRestorePurchases: () -> Unit = {}
 ) {
@@ -224,8 +227,14 @@ fun MainScreenContent(
                     }
                     composable("settings") {
                         val context = LocalContext.current
+                        val homeState = homeViewModel.uiState.collectAsState().value
                         SettingsScreen(
                             subscriptionState = subscriptionState,
+                            isDailyNotificationEnabled = homeState.isDailyNotificationEnabled,
+                            onToggleDailyNotification = { enabled ->
+                                homeViewModel.setDailyNotificationEnabled(enabled)
+                                onToggleDailyNotification(enabled)
+                            },
                             onNavigateBack = { navController.popBackStack() },
                             onManagePlanClick = {
                                 if (subscriptionState.isSubscribed) {

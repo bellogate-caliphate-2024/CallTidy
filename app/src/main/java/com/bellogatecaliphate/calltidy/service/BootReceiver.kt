@@ -7,6 +7,8 @@ import com.bellogatecaliphate.calltidy.domain.security.SecurePreferencesManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
+import com.bellogatecaliphate.calltidy.receiver.DailySummaryScheduler
+
 @AndroidEntryPoint
 class BootReceiver : BroadcastReceiver() {
 
@@ -16,6 +18,9 @@ class BootReceiver : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
             if (securePreferencesManager.isSubscribed() || securePreferencesManager.calculateTrialDaysRemaining() > 0) {
                 CallMonitorService.start(context)
+            }
+            if (securePreferencesManager.isDailyNotificationEnabled()) {
+                DailySummaryScheduler.scheduleDailySummary(context)
             }
         }
     }
