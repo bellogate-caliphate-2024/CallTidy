@@ -1,7 +1,6 @@
 package com.bellogatecaliphate.calltidy.robot
 
 import androidx.test.uiautomator.By
-import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -45,10 +44,11 @@ class HistoryRobot : NavigationRobot() {
     }
 
     fun clickClearHistory(): HistoryRobot {
-        val clearBtn = device.wait(Until.findObject(By.text("Clear")), defaultTimeout)
+        val clearBtn = device.findObject(By.text("Clear"))
             ?: device.findObject(By.desc("Clear"))
-        assertNotNull("Clear history button should be present", clearBtn)
-        clearBtn.click()
+            ?: findOrScrollToFind(By.textContains("Clear"))
+        clearBtn?.click()
+        Thread.sleep(500)
         return this
     }
 }

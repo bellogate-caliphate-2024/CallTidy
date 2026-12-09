@@ -9,7 +9,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class SecurePreferencesManager @Inject constructor(
+open class SecurePreferencesManager @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     private val prefs by lazy {
@@ -100,11 +100,11 @@ class SecurePreferencesManager @Inject constructor(
         return daysRemaining.coerceAtLeast(0)
     }
 
-    fun isDailyNotificationEnabled(): Boolean {
+    open fun isDailyNotificationEnabled(): Boolean {
         return prefs.getBoolean(KEY_DAILY_NOTIFICATION_ENABLED, true)
     }
 
-    fun setDailyNotificationEnabled(enabled: Boolean) {
+    open fun setDailyNotificationEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_DAILY_NOTIFICATION_ENABLED, enabled).apply()
     }
 

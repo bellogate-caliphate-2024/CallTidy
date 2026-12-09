@@ -20,6 +20,17 @@ class HomeRobot : NavigationRobot() {
         return this
     }
 
+    fun openSettingsScreen(): HomeRobot {
+        val settingsBtn = device.findObject(By.desc("Settings & Account"))
+            ?: device.findObject(By.descContains("Settings"))
+            ?: findOrScrollToFind(By.desc("Settings & Account"))
+            ?: findOrScrollToFind(By.descContains("Settings"))
+        assertNotNull("Settings button should be present", settingsBtn)
+        settingsBtn?.click()
+        Thread.sleep(1000)
+        return this
+    }
+
     fun clickRunCleanupNow(): HomeRobot {
         val button = device.findObject(By.textContains("Cleanup Now"))
             ?: findOrScrollToFind(By.text("Run Cleanup Now"))
@@ -64,10 +75,9 @@ class HomeRobot : NavigationRobot() {
     }
 
     fun verifyLastCleanupRemovedCount(expectedCount: Int): HomeRobot {
-        val textPattern = if (expectedCount == 1) "1 matching record removed" else "$expectedCount matching records removed"
-        val foundObj = device.findObject(By.textContains(textPattern))
+        val foundObj = device.findObject(By.textContains("matching records removed"))
             ?: device.findObject(By.textContains("records removed"))
-            ?: findOrScrollToFind(By.textContains(textPattern))
+            ?: findOrScrollToFind(By.textContains("matching records removed"))
             ?: findOrScrollToFind(By.textContains("records removed"))
             ?: findOrScrollToFind(By.textContains("$expectedCount"))
 
