@@ -7,6 +7,8 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
+import androidx.test.uiautomator.UiScrollable
+import androidx.test.uiautomator.UiSelector
 import androidx.test.uiautomator.Until
 import com.bellogatecaliphate.calltidy.domain.security.SecurePreferencesManager
 import org.junit.Assert.assertNotNull
@@ -21,14 +23,17 @@ open class NavigationRobot {
 
     fun openHomeTab(): HomeRobot {
         handlePermissionDialogs(device)
-        val tabElement = device.wait(Until.findObject(By.desc("Home")), 3000)
-            ?: device.wait(Until.findObject(By.text("Home")), 2000)
-            ?: device.findObject(By.textContains("Home"))
-        if (tabElement != null) {
-            try {
-                tabElement.click()
-            } catch (_: Exception) {}
+        var tabElement = device.wait(Until.findObject(By.desc("Home")), 2000)
+            ?: device.findObject(By.text("Home"))
+        if (tabElement == null) {
+            // If on sub-screen like AddNumberScreen, press back to return to main dashboard
+            device.pressBack()
+            Thread.sleep(800)
+            tabElement = device.findObject(By.desc("Home")) ?: device.findObject(By.text("Home"))
         }
+        try {
+            tabElement?.click()
+        } catch (_: Exception) {}
         return HomeRobot()
     }
 
@@ -79,30 +84,40 @@ open class NavigationRobot {
     }
 
     /**
-     * Finds an element matching the given selector, checking the viewport first, then gentle edge scrolling.
+     * Finds an element matching the given selector, checking the viewport first, then scrolling native scrollables.
      */
     fun findOrScrollToFind(selector: BySelector, maxSwipes: Int = 4): UiObject2? {
         handlePermissionDialogs(device)
-        var found = device.wait(Until.findObject(selector), 1500)
+        var found = device.wait(Until.findObject(selector), 2000)
             ?: device.findObject(selector)
         if (found != null) return found
 
-        val edgeX = (device.displayWidth * 0.85).toInt()
-        val startY = (device.displayHeight * 0.70).toInt()
-        val endY = (device.displayHeight * 0.30).toInt()
+        try {
+            val scrollable = UiScrollable(UiSelector().scrollable(true))
+            if (scrollable.exists()) {
+                scrollable.scrollToEnd(5)
+                found = device.wait(Until.findObject(selector), 2000)
+                    ?: device.findObject(selector)
+                if (found != null) return found
+            }
+        } catch (_: Exception) {}
 
-        // 1. Gentle Scroll Down
+        val edgeX = (device.displayWidth * 0.85).toInt()
+        val startY = (device.displayHeight * 0.80).toInt()
+        val endY = (device.displayHeight * 0.20).toInt()
+
+        // 1. Scroll Down along the edge
         for (i in 0 until maxSwipes) {
-            device.swipe(edgeX, startY, edgeX, endY, 40)
-            found = device.wait(Until.findObject(selector), 1000)
+            device.swipe(edgeX, startY, edgeX, endY, 30)
+            found = device.wait(Until.findObject(selector), 1200)
                 ?: device.findObject(selector)
             if (found != null) return found
         }
 
-        // 2. Gentle Scroll Back Up
+        // 2. Scroll Back Up along the edge
         for (i in 0 until (maxSwipes + 1)) {
-            device.swipe(edgeX, endY, edgeX, startY, 40)
-            found = device.wait(Until.findObject(selector), 1000)
+            device.swipe(edgeX, endY, edgeX, startY, 30)
+            found = device.wait(Until.findObject(selector), 1200)
                 ?: device.findObject(selector)
             if (found != null) return found
         }
@@ -130,11 +145,13 @@ open class NavigationRobot {
 
         fun handlePermissionDialogs(device: UiDevice) {
             try {
+                // Dismiss system permission dialog if any
                 val allowBtn = device.findObject(By.text("Allow"))
                     ?: device.findObject(By.text("While using the app"))
                     ?: device.findObject(By.textContains("ALLOW"))
                 allowBtn?.click()
 
+                // Dismiss in-app permission dialog if any ("Permissions Required")
                 val cancelBtn = device.findObject(By.text("Cancel"))
                 if (device.findObject(By.textContains("Permissions Required")) != null) {
                     cancelBtn?.click()
