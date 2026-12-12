@@ -10,6 +10,7 @@ import androidx.test.rule.GrantPermissionRule
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
+import com.bellogatecaliphate.calltidy.domain.security.SecurePreferencesManager
 import com.bellogatecaliphate.calltidy.receiver.MorningReminderReceiver
 import com.bellogatecaliphate.calltidy.robot.HomeRobot
 import com.bellogatecaliphate.calltidy.robot.NavigationRobot
@@ -89,6 +90,11 @@ class MorningReminderNotificationTriggerE2ETest {
 
     @Test
     fun testMorningReminderNotificationPostedAt8AM() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = SecurePreferencesManager(context)
+        prefs.setAutomaticCleanupEnabled(true)
+        prefs.setDailyNotificationEnabled(true)
+
         HomeRobot().verifyHomeScreenLoaded()
 
         // 1. Advance System Clock on emulator to 8:00 AM
@@ -109,6 +115,42 @@ class MorningReminderNotificationTriggerE2ETest {
         assertNotNull("Morning reminder notification body should appear in notification shade", notifBody)
 
         // Close notification shade
+        device.pressHome()
+    }
+
+    @Test
+    fun testMorningReminderNotificationNotPostedWhenAutomaticCleanupDisabled() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = SecurePreferencesManager(context)
+        prefs.setAutomaticCleanupEnabled(false)
+        prefs.setDailyNotificationEnabled(true)
+
+        advanceSystemClockTo8AM()
+
+        device.openNotification()
+        Thread.sleep(1500)
+
+        val notifTitle = device.findObject(By.textContains("CallTidy Active & Protecting"))
+        org.junit.Assert.assertNull("Morning reminder notification should NOT appear when automatic cleanup is disabled", notifTitle)
+
+        device.pressHome()
+    }
+
+    @Test
+    fun testMorningReminderNotificationNotPostedWhenNotificationsDisabled() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = SecurePreferencesManager(context)
+        prefs.setAutomaticCleanupEnabled(true)
+        prefs.setDailyNotificationEnabled(false)
+
+        advanceSystemClockTo8AM()
+
+        device.openNotification()
+        Thread.sleep(1500)
+
+        val notifTitle = device.findObject(By.textContains("CallTidy Active & Protecting"))
+        org.junit.Assert.assertNull("Morning reminder notification should NOT appear when notifications are disabled in settings", notifTitle)
+
         device.pressHome()
     }
 }

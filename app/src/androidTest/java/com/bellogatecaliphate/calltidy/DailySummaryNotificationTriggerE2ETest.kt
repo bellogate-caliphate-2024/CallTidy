@@ -10,6 +10,7 @@ import androidx.test.rule.GrantPermissionRule
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
+import com.bellogatecaliphate.calltidy.domain.security.SecurePreferencesManager
 import com.bellogatecaliphate.calltidy.helper.CallLogSeeder
 import com.bellogatecaliphate.calltidy.receiver.DailySummaryReceiver
 import com.bellogatecaliphate.calltidy.robot.HomeRobot
@@ -112,6 +113,11 @@ class DailySummaryNotificationTriggerE2ETest {
 
     @Test
     fun testDailySummaryNotificationPostedWhenCallsRemovedToday() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = SecurePreferencesManager(context)
+        prefs.setAutomaticCleanupEnabled(true)
+        prefs.setDailyNotificationEnabled(true)
+
         // 1. Add rule and run manual cleanup so at least 1 call is logged in DB as deleted today
         HomeRobot()
             .verifyHomeScreenLoaded()
@@ -145,6 +151,11 @@ class DailySummaryNotificationTriggerE2ETest {
 
     @Test
     fun testDailySummaryNotificationPostedWhenZeroCallsRemovedToday() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = SecurePreferencesManager(context)
+        prefs.setAutomaticCleanupEnabled(true)
+        prefs.setDailyNotificationEnabled(true)
+
         seeder.deleteCallsForNumber(testNumber)
 
         // 1. Advance System Clock to 8:00 PM to fire the 8 PM Alarm when 0 calls removed today
@@ -165,6 +176,44 @@ class DailySummaryNotificationTriggerE2ETest {
         assertNotNull("Zero calls notification body should appear in notification shade", notifBody)
 
         // Close notification shade
+        device.pressHome()
+    }
+
+    @Test
+    fun testDailySummaryNotificationNotPostedWhenAutomaticCleanupDisabled() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = SecurePreferencesManager(context)
+        prefs.setAutomaticCleanupEnabled(false)
+        prefs.setDailyNotificationEnabled(true)
+
+        advanceSystemClockTo8PM()
+
+        device.openNotification()
+        Thread.sleep(1500)
+
+        val notifTitle = device.findObject(By.textContains("CallTidy Daily Summary"))
+            ?: device.findObject(By.textContains("CallTidy Protection Active"))
+        org.junit.Assert.assertNull("Daily summary notification should NOT appear when automatic cleanup is disabled", notifTitle)
+
+        device.pressHome()
+    }
+
+    @Test
+    fun testDailySummaryNotificationNotPostedWhenNotificationsDisabled() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = SecurePreferencesManager(context)
+        prefs.setAutomaticCleanupEnabled(true)
+        prefs.setDailyNotificationEnabled(false)
+
+        advanceSystemClockTo8PM()
+
+        device.openNotification()
+        Thread.sleep(1500)
+
+        val notifTitle = device.findObject(By.textContains("CallTidy Daily Summary"))
+            ?: device.findObject(By.textContains("CallTidy Protection Active"))
+        org.junit.Assert.assertNull("Daily summary notification should NOT appear when notifications are disabled in settings", notifTitle)
+
         device.pressHome()
     }
 }

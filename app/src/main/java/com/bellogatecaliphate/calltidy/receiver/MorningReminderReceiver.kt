@@ -29,7 +29,10 @@ class MorningReminderReceiver : BroadcastReceiver() {
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (!securePreferencesManager.isDailyNotificationEnabled()) {
+        val isNotificationEnabled = securePreferencesManager.isDailyNotificationEnabled()
+        val isAutomaticCleanupEnabled = securePreferencesManager.isAutomaticCleanupEnabled()
+
+        if (!isNotificationEnabled || !isAutomaticCleanupEnabled) {
             return
         }
 
