@@ -14,4 +14,8 @@
     <string name="notification_daily_summary_body_plural">CallTidy removed %1$d unwanted call records from your history today.</string>
     <string name="notification_daily_summary_body_singular">CallTidy removed 1 unwanted call record from your history today.</string>
     <string name="notification_daily_summary_body_zero">No matching call records were found today. CallTidy is active in the background and monitoring your history.</string>
+    <string name="notification_morning_reminder_channel_name">Morning Protection Reminder</string>
+    <string name="notification_morning_reminder_channel_desc">Morning reminder confirming CallTidy active background protection</string>
+    <string name="notification_morning_reminder_title">CallTidy Active &amp; Protecting</string>
+    <string name="notification_morning_reminder_body">Good morning! CallTidy is running in the background to automatically keep your call history clean today.</string>
 </resources>

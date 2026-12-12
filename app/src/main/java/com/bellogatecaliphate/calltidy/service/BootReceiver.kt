@@ -8,6 +8,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 import com.bellogatecaliphate.calltidy.receiver.DailySummaryScheduler
+import com.bellogatecaliphate.calltidy.receiver.MorningReminderScheduler
 
 @AndroidEntryPoint
 class BootReceiver : BroadcastReceiver() {
@@ -21,6 +22,7 @@ class BootReceiver : BroadcastReceiver() {
             }
             if (securePreferencesManager.isDailyNotificationEnabled()) {
                 DailySummaryScheduler.scheduleDailySummary(context)
+                MorningReminderScheduler.scheduleMorningReminder(context)
             }
         }
     }

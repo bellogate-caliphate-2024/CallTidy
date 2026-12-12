@@ -26,6 +26,7 @@ class MainActivity : ComponentActivity() {
 
         if (securePreferencesManager.isDailyNotificationEnabled()) {
             com.bellogatecaliphate.calltidy.receiver.DailySummaryScheduler.scheduleDailySummary(this)
+            com.bellogatecaliphate.calltidy.receiver.MorningReminderScheduler.scheduleMorningReminder(this)
         }
 
         enableEdgeToEdge(
@@ -55,8 +56,10 @@ class MainActivity : ComponentActivity() {
                     onToggleDailyNotification = { enabled ->
                         if (enabled) {
                             com.bellogatecaliphate.calltidy.receiver.DailySummaryScheduler.scheduleDailySummary(this)
+                            com.bellogatecaliphate.calltidy.receiver.MorningReminderScheduler.scheduleMorningReminder(this)
                         } else {
                             com.bellogatecaliphate.calltidy.receiver.DailySummaryScheduler.cancelDailySummary(this)
+                            com.bellogatecaliphate.calltidy.receiver.MorningReminderScheduler.cancelMorningReminder(this)
                         }
                     }
                 )
