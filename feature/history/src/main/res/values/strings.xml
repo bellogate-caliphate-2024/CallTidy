@@ -9,4 +9,8 @@
     <string name="history_date_today">Today · %1$s</string>
     <string name="history_date_yesterday">Yesterday · %1$s</string>
     <string name="cd_call_number">Call Number</string>
+    <string name="clear_history_dialog_title">Clear History?</string>
+    <string name="clear_history_dialog_message">Are you sure you want to delete all call logs from your history?</string>
+    <string name="clear_history_confirm">Delete</string>
+    <string name="cancel">Cancel</string>
 </resources>

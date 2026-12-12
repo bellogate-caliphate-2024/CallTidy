@@ -49,6 +49,10 @@ class HistoryRobot : NavigationRobot() {
             ?: findOrScrollToFind(By.textContains("Clear"))
         clearBtn?.click()
         Thread.sleep(500)
+        val deleteBtn = device.findObject(By.text("Delete"))
+            ?: device.findObject(By.textContains("Delete"))
+        deleteBtn?.click()
+        Thread.sleep(500)
         return this
     }
 }

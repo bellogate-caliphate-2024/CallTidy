@@ -124,4 +124,31 @@ class HomeViewModelTest {
         assertTrue(state.subscriptionState.isTrialActive)
         assertEquals(14, state.subscriptionState.trialDaysRemaining)
     }
+
+    @Test
+    fun setAutomaticCleanupEnabled_updatesState() = runTest {
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.setAutomaticCleanupEnabled(true)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.isAutomaticCleanupEnabled)
+    }
+
+    @Test
+    fun setCleanupInterval_updatesState() = runTest {
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.setCleanupInterval(15)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(15, viewModel.uiState.value.cleanupIntervalMinutes)
+    }
+
+    @Test
+    fun setDailyNotificationEnabled_updatesState() = runTest {
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.setDailyNotificationEnabled(false)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        org.junit.Assert.assertFalse(viewModel.uiState.value.isDailyNotificationEnabled)
+    }
 }

@@ -1,6 +1,7 @@
 package com.bellogatecaliphate.calltidy.feature.home
 
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,7 +17,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -31,7 +31,50 @@ fun CleanupIntervalScreen(
 ) {
     val context = LocalContext.current
     var selectedMinutes by remember { mutableStateOf(currentIntervalMinutes) }
+    var showUnsavedChangesDialog by remember { mutableStateOf(false) }
     val toastIntervalSaved = stringResource(R.string.toast_interval_saved)
+
+    val handleBack: () -> Unit = {
+        if (selectedMinutes != currentIntervalMinutes) {
+            showUnsavedChangesDialog = true
+        } else {
+            onNavigateBack()
+        }
+    }
+
+    BackHandler(enabled = selectedMinutes != currentIntervalMinutes) {
+        showUnsavedChangesDialog = true
+    }
+
+    if (showUnsavedChangesDialog) {
+        AlertDialog(
+            onDismissRequest = { showUnsavedChangesDialog = false },
+            title = { Text(text = stringResource(R.string.unsaved_changes_dialog_title)) },
+            text = { Text(text = stringResource(R.string.unsaved_changes_dialog_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showUnsavedChangesDialog = false
+                        onSaveInterval(selectedMinutes)
+                        Toast.makeText(context, toastIntervalSaved, Toast.LENGTH_SHORT).show()
+                        onNavigateBack()
+                    }
+                ) {
+                    Text(text = stringResource(R.string.yes))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showUnsavedChangesDialog = false
+                        onNavigateBack()
+                    }
+                ) {
+                    Text(text = stringResource(R.string.no))
+                }
+            }
+        )
+    }
 
     Box(
         modifier = Modifier
@@ -48,7 +91,7 @@ fun CleanupIntervalScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onNavigateBack, modifier = Modifier.offset(x = (-12).dp)) {
+                IconButton(onClick = handleBack, modifier = Modifier.offset(x = (-12).dp)) {
                     Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onBackground)
                 }
                 Spacer(modifier = Modifier.width(4.dp))
@@ -219,7 +262,7 @@ fun CleanupIntervalScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             TextButton(
-                onClick = onNavigateBack,
+                onClick = handleBack,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
                 Text(text = stringResource(R.string.cancel), fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Medium)

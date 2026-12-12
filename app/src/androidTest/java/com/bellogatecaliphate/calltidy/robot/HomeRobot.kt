@@ -45,8 +45,9 @@ class HomeRobot : NavigationRobot() {
         val alreadyOnIntervalScreen = device.findObject(By.text("Cleanup Interval")) != null
             || device.findObject(By.text("CHECK FREQUENCY")) != null
         if (!alreadyOnIntervalScreen) {
-            val link = device.findObject(By.textContains("Change"))
-                ?: device.findObject(By.textContains("Requires Automatic"))
+            val link = device.findObject(By.text("Change >"))
+                ?: device.findObject(By.textContains("Change"))
+                ?: device.findObject(By.textContains("CLEANUP"))
                 ?: findOrScrollToFind(By.textContains("Change"))
                 ?: findOrScrollToFind(By.textContains("Cleanup"))
             assertNotNull("Change interval link should be present", link)

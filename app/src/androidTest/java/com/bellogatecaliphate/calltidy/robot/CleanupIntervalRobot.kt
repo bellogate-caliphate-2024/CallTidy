@@ -75,4 +75,20 @@ class CleanupIntervalRobot : NavigationRobot() {
         selectInterval(option)
         return clickSaveInterval()
     }
+
+    fun pressBackToTriggerUnsavedDialog(): CleanupIntervalRobot {
+        device.pressBack()
+        Thread.sleep(500)
+        return this
+    }
+
+    fun confirmUnsavedChanges(shouldSave: Boolean): HomeRobot {
+        val buttonText = if (shouldSave) "Yes" else "No"
+        val btn = device.findObject(By.text(buttonText))
+            ?: device.findObject(By.textContains(buttonText))
+        assertNotNull("Dialog button '$buttonText' should be present", btn)
+        btn?.click()
+        Thread.sleep(800)
+        return HomeRobot()
+    }
 }
