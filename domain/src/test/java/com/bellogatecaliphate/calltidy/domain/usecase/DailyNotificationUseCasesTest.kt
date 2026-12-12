@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
-private class FakePreferencesManager : SecurePreferencesManager(unsafeNullContext()) {
+private class FakePreferencesManagerForDomain : SecurePreferencesManager(null) {
     private var dailyNotifEnabled = true
 
     override fun isDailyNotificationEnabled(): Boolean = dailyNotifEnabled
@@ -16,18 +16,15 @@ private class FakePreferencesManager : SecurePreferencesManager(unsafeNullContex
     }
 }
 
-@Suppress("UNCHECKED_CAST")
-private fun <T> unsafeNullContext(): T = null as T
-
 class DailyNotificationUseCasesTest {
 
-    private lateinit var fakePrefs: FakePreferencesManager
+    private lateinit var fakePrefs: FakePreferencesManagerForDomain
     private lateinit var getDailyNotificationEnabledUseCase: GetDailyNotificationEnabledUseCase
     private lateinit var setDailyNotificationEnabledUseCase: SetDailyNotificationEnabledUseCase
 
     @Before
     fun setUp() {
-        fakePrefs = FakePreferencesManager()
+        fakePrefs = FakePreferencesManagerForDomain()
         getDailyNotificationEnabledUseCase = GetDailyNotificationEnabledUseCase(fakePrefs)
         setDailyNotificationEnabledUseCase = SetDailyNotificationEnabledUseCase(fakePrefs)
     }

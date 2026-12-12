@@ -7,6 +7,7 @@ import com.bellogatecaliphate.calltidy.core.model.SubscriptionState
 import com.bellogatecaliphate.calltidy.data.calllog.repository.CallLogRepository
 import com.bellogatecaliphate.calltidy.data.rules.repository.RulesRepository
 import com.bellogatecaliphate.calltidy.domain.repository.BillingRepository
+import com.bellogatecaliphate.calltidy.domain.security.SecurePreferencesManager
 import com.bellogatecaliphate.calltidy.domain.usecase.GetAutoCleanupEnabledUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetCleanupIntervalUseCase
 import com.bellogatecaliphate.calltidy.domain.usecase.GetDailyNotificationEnabledUseCase
@@ -54,49 +55,17 @@ private class FakeBillingRepoForHome : BillingRepository {
     override fun restorePurchases() {}
 }
 
-private class FakeGetAutoCleanupEnabledUseCase : GetAutoCleanupEnabledUseCase(
-    securePreferencesManager = nullStub()
-) {
-    override fun invoke(): Boolean = false
-}
+private class FakePreferencesManagerForHome : SecurePreferencesManager(null) {
+    var autoCleanup = false
+    var interval = 0
+    var dailyNotif = true
 
-private class FakeSetAutoCleanupEnabledUseCase : SetAutoCleanupEnabledUseCase(
-    securePreferencesManager = nullStub()
-) {
-    override fun invoke(enabled: Boolean) {}
-}
-
-private class FakeGetCleanupIntervalUseCase : GetCleanupIntervalUseCase(
-    securePreferencesManager = nullStub()
-) {
-    override fun invoke(): Int = 0
-}
-
-private class FakeSetCleanupIntervalUseCase : SetCleanupIntervalUseCase(
-    securePreferencesManager = nullStub()
-) {
-    override fun invoke(minutes: Int) {}
-}
-
-private class FakeGetDailyNotificationEnabledUseCase : GetDailyNotificationEnabledUseCase(
-    securePreferencesManager = nullStub()
-) {
-    override fun invoke(): Boolean = true
-}
-
-private class FakeSetDailyNotificationEnabledUseCase : SetDailyNotificationEnabledUseCase(
-    securePreferencesManager = nullStub()
-) {
-    override fun invoke(enabled: Boolean) {}
-}
-
-private fun nullStub(): com.bellogatecaliphate.calltidy.domain.security.SecurePreferencesManager {
-    return unsafeUninitialized()
-}
-
-@Suppress("UNCHECKED_CAST")
-private fun <T> unsafeUninitialized(): T {
-    return null as T
+    override fun isAutomaticCleanupEnabled(): Boolean = autoCleanup
+    override fun setAutomaticCleanupEnabled(enabled: Boolean) { autoCleanup = enabled }
+    override fun getCleanupIntervalMinutes(): Int = interval
+    override fun setCleanupIntervalMinutes(minutes: Int) { interval = minutes }
+    override fun isDailyNotificationEnabled(): Boolean = dailyNotif
+    override fun setDailyNotificationEnabled(enabled: Boolean) { dailyNotif = enabled }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -111,18 +80,19 @@ class HomeViewModelTest {
         val rulesRepo = FakeRulesRepoForHome()
         val callLogRepo = FakeCallLogRepoForHome()
         val billingRepo = FakeBillingRepoForHome()
+        val fakePrefs = FakePreferencesManagerForHome()
 
         val getRulesUseCase = GetRulesUseCase(rulesRepo)
         val getDeletedCallsUseCase = GetDeletedCallsUseCase(callLogRepo)
         val performCleanupUseCase = PerformCleanupUseCase(callLogRepo)
         val getSubscriptionStateUseCase = GetSubscriptionStateUseCase(billingRepo)
 
-        val getAutoCleanupEnabledUseCase = FakeGetAutoCleanupEnabledUseCase()
-        val setAutoCleanupEnabledUseCase = FakeSetAutoCleanupEnabledUseCase()
-        val getCleanupIntervalUseCase = FakeGetCleanupIntervalUseCase()
-        val setCleanupIntervalUseCase = FakeSetCleanupIntervalUseCase()
-        val getDailyNotificationEnabledUseCase = FakeGetDailyNotificationEnabledUseCase()
-        val setDailyNotificationEnabledUseCase = FakeSetDailyNotificationEnabledUseCase()
+        val getAutoCleanupEnabledUseCase = GetAutoCleanupEnabledUseCase(fakePrefs)
+        val setAutoCleanupEnabledUseCase = SetAutoCleanupEnabledUseCase(fakePrefs)
+        val getCleanupIntervalUseCase = GetCleanupIntervalUseCase(fakePrefs)
+        val setCleanupIntervalUseCase = SetCleanupIntervalUseCase(fakePrefs)
+        val getDailyNotificationEnabledUseCase = GetDailyNotificationEnabledUseCase(fakePrefs)
+        val setDailyNotificationEnabledUseCase = SetDailyNotificationEnabledUseCase(fakePrefs)
 
         viewModel = HomeViewModel(
             getRulesUseCase = getRulesUseCase,

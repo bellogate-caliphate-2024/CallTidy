@@ -205,11 +205,8 @@ fun HistoryScreenContent(
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                         Spacer(modifier = Modifier.height(2.dp))
-                                        val cal = Calendar.getInstance().apply { timeInMillis = if (record.callTime > 0) record.callTime else record.deletedAt }
-                                        val hour = cal.get(Calendar.HOUR).let { if (it == 0) 12 else it }
-                                        val minute = String.format(Locale.getDefault(), "%02d", cal.get(Calendar.MINUTE))
-                                        val amPm = if (cal.get(Calendar.AM_PM) == Calendar.AM) "am" else "pm"
-                                        val timeStr = stringResource(R.string.history_time_format, hour, minute, amPm)
+                                        val recordTime = if (record.callTime > 0) record.callTime else record.deletedAt
+                                        val timeStr = formatHistoryTimestamp(context, recordTime)
 
                                         Text(
                                             text = timeStr,
@@ -272,5 +269,36 @@ fun HistoryScreenPopulatedPreview() {
             ),
             onClearHistory = {}
         )
+    }
+}
+
+private fun formatHistoryTimestamp(context: android.content.Context, timestampMs: Long): String {
+    val targetMs = if (timestampMs > 0) timestampMs else System.currentTimeMillis()
+    val cal = Calendar.getInstance().apply { timeInMillis = targetMs }
+    val nowCal = Calendar.getInstance()
+
+    val isSameYear = cal.get(Calendar.YEAR) == nowCal.get(Calendar.YEAR)
+    val isToday = isSameYear && cal.get(Calendar.DAY_OF_YEAR) == nowCal.get(Calendar.DAY_OF_YEAR)
+
+    val yesterdayCal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
+    val isYesterday = yesterdayCal.get(Calendar.YEAR) == cal.get(Calendar.YEAR) &&
+            yesterdayCal.get(Calendar.DAY_OF_YEAR) == cal.get(Calendar.DAY_OF_YEAR)
+
+    val hour = cal.get(Calendar.HOUR).let { if (it == 0) 12 else it }
+    val minute = String.format(Locale.getDefault(), "%02d", cal.get(Calendar.MINUTE))
+    val amPm = if (cal.get(Calendar.AM_PM) == Calendar.AM) "am" else "pm"
+    val timeFormatted = "$hour:$minute $amPm"
+
+    return when {
+        isToday -> context.getString(R.string.history_date_today, timeFormatted)
+        isYesterday -> context.getString(R.string.history_date_yesterday, timeFormatted)
+        isSameYear -> {
+            val monthDayFormat = java.text.SimpleDateFormat("MMM d", Locale.getDefault())
+            "${monthDayFormat.format(cal.time)} · $timeFormatted"
+        }
+        else -> {
+            val fullDateFormat = java.text.SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
+            "${fullDateFormat.format(cal.time)} · $timeFormatted"
+        }
     }
 }

@@ -10,28 +10,36 @@ import javax.inject.Singleton
 
 @Singleton
 open class SecurePreferencesManager @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context?
 ) {
     private val prefs by lazy {
+        val ctx = checkNotNull(context) { "Context is null in SecurePreferencesManager" }
         try {
             val masterKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)
 
             EncryptedSharedPreferences.create(
                 "calltidy_secure_prefs",
                 masterKeyAlias,
-                context,
+                ctx,
                 EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
                 EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
             )
         } catch (_: Exception) {
-            context.getSharedPreferences("calltidy_secure_prefs_fallback", Context.MODE_PRIVATE)
+            ctx.getSharedPreferences("calltidy_secure_prefs_fallback", Context.MODE_PRIVATE)
         }
     }
 
     fun getTrialStartTimestamp(): Long {
         var start = prefs.getLong(KEY_TRIAL_START, 0L)
-        if (start == 0L) {
-            start = System.currentTimeMillis()
+        val packageInstallTime = try {
+            val ctx = context ?: return System.currentTimeMillis()
+            ctx.packageManager.getPackageInfo(ctx.packageName, 0).firstInstallTime
+        } catch (_: Exception) {
+            System.currentTimeMillis()
+        }
+
+        if (start == 0L || start < packageInstallTime) {
+            start = packageInstallTime
             prefs.edit()
                 .putLong(KEY_TRIAL_START, start)
                 .putLong(KEY_TRIAL_START_UPTIME, SystemClock.elapsedRealtime())
@@ -59,19 +67,19 @@ open class SecurePreferencesManager @Inject constructor(
         prefs.edit().putString(KEY_CACHED_PRICE, price).apply()
     }
 
-    fun isAutomaticCleanupEnabled(): Boolean {
+    open fun isAutomaticCleanupEnabled(): Boolean {
         return prefs.getBoolean(KEY_AUTO_CLEANUP_ENABLED, false)
     }
 
-    fun setAutomaticCleanupEnabled(enabled: Boolean) {
+    open fun setAutomaticCleanupEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_AUTO_CLEANUP_ENABLED, enabled).apply()
     }
 
-    fun getCleanupIntervalMinutes(): Int {
+    open fun getCleanupIntervalMinutes(): Int {
         return prefs.getInt(KEY_CLEANUP_INTERVAL, 0)
     }
 
-    fun setCleanupIntervalMinutes(minutes: Int) {
+    open fun setCleanupIntervalMinutes(minutes: Int) {
         prefs.edit().putInt(KEY_CLEANUP_INTERVAL, minutes).apply()
     }
 
@@ -90,7 +98,7 @@ open class SecurePreferencesManager @Inject constructor(
         val start = getTrialStartTimestamp()
 
         if (now < start) {
-            return 0
+            return 14
         }
 
         val elapsedMillis = now - start
