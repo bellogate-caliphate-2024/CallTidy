@@ -24,7 +24,7 @@ android {
         create("release") {
             keyAlias = "bellogate-caliphate-calltidy"
             keyPassword = System.getenv("KEY_PASSWORD") ?: "bellogate-caliphate-calltidy"
-            storeFile = file("keystore.jks")
+            storeFile = if (file("key.jks").exists()) file("key.jks") else file("../key.jks")
             storePassword = System.getenv("STORE_PASSWORD") ?: "bellogate-caliphate-calltidy"
         }
     }
@@ -43,11 +43,12 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig =  signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "keepRules/rules.keep"
+                "src/main/keepRules/rules.keep"
             )
         }
     }
