@@ -31,14 +31,13 @@ open class SecurePreferencesManager @Inject constructor(
 
     fun getTrialStartTimestamp(): Long {
         var start = prefs.getLong(KEY_TRIAL_START, 0L)
-        val packageInstallTime = try {
-            val ctx = context ?: return System.currentTimeMillis()
-            ctx.packageManager.getPackageInfo(ctx.packageName, 0).firstInstallTime
-        } catch (_: Exception) {
-            System.currentTimeMillis()
-        }
-
-        if (start == 0L || start < packageInstallTime) {
+        if (start == 0L) {
+            val packageInstallTime = try {
+                val ctx = context ?: return System.currentTimeMillis()
+                ctx.packageManager.getPackageInfo(ctx.packageName, 0).firstInstallTime
+            } catch (_: Exception) {
+                System.currentTimeMillis()
+            }
             start = packageInstallTime
             prefs.edit()
                 .putLong(KEY_TRIAL_START, start)
@@ -46,6 +45,10 @@ open class SecurePreferencesManager @Inject constructor(
                 .apply()
         }
         return start
+    }
+
+    fun setTrialStartTimestamp(timestampMs: Long) {
+        prefs.edit().putLong(KEY_TRIAL_START, timestampMs).apply()
     }
 
     fun isSubscribed(): Boolean {

@@ -31,8 +31,9 @@ class MorningReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val isNotificationEnabled = securePreferencesManager.isDailyNotificationEnabled()
         val isAutomaticCleanupEnabled = securePreferencesManager.isAutomaticCleanupEnabled()
+        val hasSubscriptionAccess = securePreferencesManager.isSubscribed() || securePreferencesManager.calculateTrialDaysRemaining() > 0
 
-        if (!isNotificationEnabled || !isAutomaticCleanupEnabled) {
+        if (!isNotificationEnabled || !isAutomaticCleanupEnabled || !hasSubscriptionAccess) {
             return
         }
 

@@ -161,4 +161,25 @@ class MorningReminderNotificationTriggerE2ETest {
 
         device.pressHome()
     }
+
+    @Test
+    fun testMorningReminderNotificationNotPostedWhenSubscriptionExpired() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = SecurePreferencesManager(context)
+        prefs.setAutomaticCleanupEnabled(true)
+        prefs.setDailyNotificationEnabled(true)
+        prefs.setSubscribed(false)
+        val expiredTrialStart = System.currentTimeMillis() - (15 * 24 * 60 * 60 * 1000L)
+        prefs.setTrialStartTimestamp(expiredTrialStart)
+
+        advanceSystemClockTo8AM()
+
+        device.openNotification()
+        Thread.sleep(1500)
+
+        val notifTitle = device.findObject(By.textContains("CallTidy Active & Protecting"))
+        org.junit.Assert.assertNull("Morning reminder notification should NOT appear when subscription/trial is expired", notifTitle)
+
+        device.pressHome()
+    }
 }

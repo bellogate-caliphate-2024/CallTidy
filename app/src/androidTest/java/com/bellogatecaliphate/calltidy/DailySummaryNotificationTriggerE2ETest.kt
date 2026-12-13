@@ -224,4 +224,26 @@ class DailySummaryNotificationTriggerE2ETest {
 
         device.pressHome()
     }
+
+    @Test
+    fun testDailySummaryNotificationNotPostedWhenSubscriptionExpired() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = SecurePreferencesManager(context)
+        prefs.setAutomaticCleanupEnabled(true)
+        prefs.setDailyNotificationEnabled(true)
+        prefs.setSubscribed(false)
+        val expiredTrialStart = System.currentTimeMillis() - (15 * 24 * 60 * 60 * 1000L)
+        prefs.setTrialStartTimestamp(expiredTrialStart)
+
+        advanceSystemClockTo8PM()
+
+        device.openNotification()
+        Thread.sleep(1500)
+
+        val notifTitle = device.findObject(By.textContains("CallTidy Daily Summary"))
+            ?: device.findObject(By.textContains("CallTidy Protection Active"))
+        org.junit.Assert.assertNull("Daily summary notification should NOT appear when subscription/trial is expired", notifTitle)
+
+        device.pressHome()
+    }
 }
