@@ -24,3 +24,13 @@
 
 # 5. Google Play Billing Library
 -keep class com.android.billingclient.api.** { *; }
+
+# 6. Test compilation & robot keep rules
+-dontwarn javax.lang.model.element.**
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn org.codehaus.mojo.animal_sniffer.**
+-keep class com.bellogatecaliphate.calltidy.** { *; }
+-keep class com.bellogatecaliphate.calltidy.robot.** { *; }
+-keep class com.bellogatecaliphate.calltidy.helper.** { *; }
+
+
