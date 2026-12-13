@@ -10,8 +10,6 @@ android {
     namespace = "com.bellogatecaliphate.calltidy"
     compileSdk = 37
 
-    testBuildType = "release"
-
     defaultConfig {
         applicationId = "com.bellogatecaliphate.calltidy"
         minSdk = 29
