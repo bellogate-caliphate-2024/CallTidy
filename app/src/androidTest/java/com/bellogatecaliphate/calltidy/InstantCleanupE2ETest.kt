@@ -48,24 +48,38 @@ class InstantCleanupE2ETest {
 
     @Test
     fun testInstantCleanupModeSelectionAndExecution() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+
         HomeRobot()
             .verifyHomeScreenLoaded()
             // Add rule first so the full dashboard with cleanup interval card is active
             .openNumbersTab()
             .addRule(testNumber, RuleMatchType.EXACT)
             .openHomeTab()
+            .enableAutomaticCleanup()
             // Configure interval to Instant
             .clickChangeInterval()
             .selectAndSaveInterval(CleanupIntervalOption.INSTANT)
 
         // Seed call log entry matching rule
         seeder.seedCall(testNumber)
+        com.bellogatecaliphate.calltidy.service.CallMonitorService.start(context)
 
-        // Perform instant cleanup trigger
+        // Poll up to 5 seconds for instant automatic cleanup
+        var remainingCalls = seeder.getCallCountForNumber(testNumber)
+        val startTime = System.currentTimeMillis()
+        while (remainingCalls > 0 && (System.currentTimeMillis() - startTime) < 5000) {
+            Thread.sleep(500)
+            remainingCalls = seeder.getCallCountForNumber(testNumber)
+        }
+
+        // Verify instant automatic deletion from system call log
+        org.junit.Assert.assertEquals("Call record should be instantly deleted from call log in Instant mode", 0, remainingCalls)
+
+        // Verify History tab displays the deleted record
         HomeRobot()
-            .clickRunCleanupNow()
-            .verifyLastCleanupRemovedCount(1)
             .openHistoryTab()
+            .verifyHistoryScreenLoaded()
             .verifyDeletedCallRecord(testNumber)
     }
 }

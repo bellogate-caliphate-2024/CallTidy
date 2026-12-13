@@ -68,13 +68,23 @@ open class NavigationRobot {
 
     fun openHistoryTab(): HistoryRobot {
         handlePermissionDialogs(device)
-        val tabElement = device.wait(Until.findObject(By.desc("History")), timeout)
+        var tabElement = device.wait(Until.findObject(By.desc("History")), timeout)
             ?: device.findObject(By.text("History"))
             ?: device.findObject(By.textContains("History"))
+
+        if (tabElement == null) {
+            val alreadyOnHistory = device.findObject(By.text("Deleted Calls")) != null
+            if (alreadyOnHistory) return HistoryRobot()
+            device.pressBack()
+            tabElement = device.wait(Until.findObject(By.desc("History")), timeout)
+                ?: device.findObject(By.text("History"))
+        }
+
         assertNotNull("History navigation tab should be present", tabElement)
         try {
             tabElement?.click()
         } catch (_: Exception) {}
+        Thread.sleep(800)
         return HistoryRobot()
     }
 
