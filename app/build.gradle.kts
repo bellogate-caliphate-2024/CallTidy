@@ -51,6 +51,7 @@ android {
         }
         create("obfuscatedDebug") {
             initWith(getByName("debug"))
+            isDebuggable = true
             matchingFallbacks += "debug"
             isMinifyEnabled = true
             isShrinkResources = true
