@@ -43,6 +43,20 @@ android {
     }
 
     buildTypes {
+        debug {
+            isMinifyEnabled = false
+            isShrinkResources = false
+        }
+        create("obfuscatedDebug") {
+            initWith(getByName("debug"))
+            matchingFallbacks += "debug"
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "src/main/keepRules/rules.keep"
+            )
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
