@@ -21,7 +21,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * End-to-End UiAutomator Test verifying that a fresh install initializes with 14 trial days remaining
+ * End-to-End UiAutomator Test verifying that a fresh install initializes with 3 trial days remaining
  * and does NOT display "Your Free Trial Has Ended".
  */
 @RunWith(AndroidJUnit4::class)

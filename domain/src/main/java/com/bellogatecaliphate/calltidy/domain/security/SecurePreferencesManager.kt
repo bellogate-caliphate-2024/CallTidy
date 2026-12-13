@@ -95,18 +95,18 @@ open class SecurePreferencesManager @Inject constructor(
     }
 
     fun calculateTrialDaysRemaining(): Int {
-        if (isSubscribed()) return 14
+        if (isSubscribed()) return 3
 
         val now = System.currentTimeMillis()
         val start = getTrialStartTimestamp()
 
         if (now < start) {
-            return 14
+            return 3
         }
 
         val elapsedMillis = now - start
         val elapsedDays = (elapsedMillis / (1000 * 60 * 60 * 24)).toInt()
-        val daysRemaining = 14 - elapsedDays
+        val daysRemaining = 3 - elapsedDays
 
         return daysRemaining.coerceAtLeast(0)
     }

@@ -34,7 +34,7 @@ private class FakeRulesRepoForMain : RulesRepository {
 }
 
 private class FakeBillingRepoForMain : BillingRepository {
-    private val _state = MutableStateFlow(SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 14))
+    private val _state = MutableStateFlow(SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 3))
     override val subscriptionState: StateFlow<SubscriptionState> = _state.asStateFlow()
     override fun launchBillingFlow(activity: Activity) {}
     override fun restorePurchases() {}

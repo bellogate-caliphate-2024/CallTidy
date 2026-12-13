@@ -49,7 +49,7 @@ private class FakeCallLogRepoForHome : CallLogRepository {
 }
 
 private class FakeBillingRepoForHome : BillingRepository {
-    private val _state = MutableStateFlow(SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 14))
+    private val _state = MutableStateFlow(SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 3))
     override val subscriptionState: StateFlow<SubscriptionState> = _state.asStateFlow()
     override fun launchBillingFlow(activity: Activity) {}
     override fun restorePurchases() {}
@@ -122,7 +122,7 @@ class HomeViewModelTest {
         assertEquals(0, state.cleanupIntervalMinutes)
         assertTrue(state.isDailyNotificationEnabled)
         assertTrue(state.subscriptionState.isTrialActive)
-        assertEquals(14, state.subscriptionState.trialDaysRemaining)
+        assertEquals(3, state.subscriptionState.trialDaysRemaining)
     }
 
     @Test

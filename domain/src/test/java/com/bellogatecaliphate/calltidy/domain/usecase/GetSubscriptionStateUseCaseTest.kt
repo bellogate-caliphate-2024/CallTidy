@@ -14,7 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private class FakeBillingRepo : BillingRepository {
-    private val _state = MutableStateFlow(SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 14))
+    private val _state = MutableStateFlow(SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 3))
     override val subscriptionState: StateFlow<SubscriptionState> = _state.asStateFlow()
     override fun launchBillingFlow(activity: Activity) {}
     override fun restorePurchases() {}
@@ -30,7 +30,7 @@ class GetSubscriptionStateUseCaseTest {
         val state = useCase().first()
         assertTrue(state.hasAccess)
         assertFalse(state.isTrialExpired)
-        assertEquals(14, state.trialDaysRemaining)
+        assertEquals(3, state.trialDaysRemaining)
     }
 
     @Test

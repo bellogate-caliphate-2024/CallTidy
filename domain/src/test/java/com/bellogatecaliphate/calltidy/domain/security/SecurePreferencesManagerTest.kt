@@ -27,9 +27,9 @@ class SecurePreferencesManagerTest {
 
     @Test
     fun subscriptionState_freshInstallTrialCalculation() {
-        val freshState = SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 14)
+        val freshState = SubscriptionState(isSubscribed = false, isTrialActive = true, trialDaysRemaining = 3)
         assertTrue("Fresh install must have access", freshState.hasAccess)
         assertFalse("Fresh install trial must not be expired", freshState.isTrialExpired)
-        assertEquals(14, freshState.trialDaysRemaining)
+        assertEquals(3, freshState.trialDaysRemaining)
     }
 }
