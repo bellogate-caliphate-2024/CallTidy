@@ -3,6 +3,7 @@ package com.bellogatecaliphate.calltidy.domain.usecase
 import com.bellogatecaliphate.calltidy.core.model.MatchType
 import com.bellogatecaliphate.calltidy.core.model.SpamRule
 import com.bellogatecaliphate.calltidy.data.rules.repository.RulesRepository
+import com.bellogatecaliphate.calltidy.domain.security.SecurePreferencesManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -36,9 +37,18 @@ class FakeRulesRepository : RulesRepository {
     }
 }
 
+private class FakePrefsManagerForRules : SecurePreferencesManager(null) {
+    var trialStarted = false
+    override fun ensureTrialStarted(): Long {
+        trialStarted = true
+        return System.currentTimeMillis()
+    }
+}
+
 class RulesUseCasesTest {
 
     private lateinit var fakeRepository: FakeRulesRepository
+    private lateinit var fakePrefs: FakePrefsManagerForRules
     private lateinit var getRulesUseCase: GetRulesUseCase
     private lateinit var hasRulesUseCase: HasRulesUseCase
     private lateinit var addRuleUseCase: AddRuleUseCase
@@ -48,9 +58,10 @@ class RulesUseCasesTest {
     @Before
     fun setUp() {
         fakeRepository = FakeRulesRepository()
+        fakePrefs = FakePrefsManagerForRules()
         getRulesUseCase = GetRulesUseCase(fakeRepository)
         hasRulesUseCase = HasRulesUseCase(fakeRepository)
-        addRuleUseCase = AddRuleUseCase(fakeRepository)
+        addRuleUseCase = AddRuleUseCase(fakeRepository, fakePrefs)
         deleteRuleUseCase = DeleteRuleUseCase(fakeRepository)
         deleteAllRulesUseCase = DeleteAllRulesUseCase(fakeRepository)
     }
@@ -62,6 +73,7 @@ class RulesUseCasesTest {
         addRuleUseCase(SpamRule(id = 1L, number = "12345", matchType = MatchType.EXACT))
 
         assertTrue(hasRulesUseCase().first())
+        assertTrue(fakePrefs.trialStarted)
     }
 
     @Test
@@ -71,6 +83,7 @@ class RulesUseCasesTest {
         val rules = getRulesUseCase().first()
         assertEquals(1, rules.size)
         assertEquals("080123", rules[0].number)
+        assertTrue(fakePrefs.trialStarted)
     }
 
     @Test

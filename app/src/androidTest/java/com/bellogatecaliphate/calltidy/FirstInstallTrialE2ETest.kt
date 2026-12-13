@@ -70,4 +70,21 @@ class FirstInstallTrialE2ETest {
         val prefs = SecurePreferencesManager(context)
         assertTrue("Fresh install user should have trial access", prefs.calculateTrialDaysRemaining() > 0)
     }
+
+    @Test
+    fun testTrialStartsWhenFirstRuleAdded() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = SecurePreferencesManager(context)
+        prefs.setTrialStartTimestamp(0L)
+
+        org.junit.Assert.assertFalse("Trial should be unstarted on clean setup", prefs.isTrialStarted())
+
+        HomeRobot()
+            .verifyHomeScreenLoaded()
+            .openNumbersTab()
+            .addRule("08055551111", com.bellogatecaliphate.calltidy.robot.RuleMatchType.EXACT)
+
+        org.junit.Assert.assertTrue("Trial should start when first rule is added", prefs.isTrialStarted())
+        org.junit.Assert.assertEquals(3, prefs.calculateTrialDaysRemaining())
+    }
 }

@@ -30,15 +30,17 @@ open class SecurePreferencesManager @Inject constructor(
     }
 
     fun getTrialStartTimestamp(): Long {
+        return prefs.getLong(KEY_TRIAL_START, 0L)
+    }
+
+    open fun isTrialStarted(): Boolean {
+        return prefs.getLong(KEY_TRIAL_START, 0L) > 0L
+    }
+
+    open fun ensureTrialStarted(): Long {
         var start = prefs.getLong(KEY_TRIAL_START, 0L)
         if (start == 0L) {
-            val packageInstallTime = try {
-                val ctx = context ?: return System.currentTimeMillis()
-                ctx.packageManager.getPackageInfo(ctx.packageName, 0).firstInstallTime
-            } catch (_: Exception) {
-                System.currentTimeMillis()
-            }
-            start = packageInstallTime
+            start = System.currentTimeMillis()
             prefs.edit()
                 .putLong(KEY_TRIAL_START, start)
                 .putLong(KEY_TRIAL_START_UPTIME, SystemClock.elapsedRealtime())
@@ -75,6 +77,9 @@ open class SecurePreferencesManager @Inject constructor(
     }
 
     open fun setAutomaticCleanupEnabled(enabled: Boolean) {
+        if (enabled) {
+            ensureTrialStarted()
+        }
         prefs.edit().putBoolean(KEY_AUTO_CLEANUP_ENABLED, enabled).apply()
     }
 
@@ -97,9 +102,12 @@ open class SecurePreferencesManager @Inject constructor(
     fun calculateTrialDaysRemaining(): Int {
         if (isSubscribed()) return 3
 
-        val now = System.currentTimeMillis()
         val start = getTrialStartTimestamp()
+        if (start == 0L) {
+            return 3
+        }
 
+        val now = System.currentTimeMillis()
         if (now < start) {
             return 3
         }
