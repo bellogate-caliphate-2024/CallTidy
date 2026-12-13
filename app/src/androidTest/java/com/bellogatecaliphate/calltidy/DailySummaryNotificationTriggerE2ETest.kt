@@ -44,6 +44,10 @@ class DailySummaryNotificationTriggerE2ETest {
 
     @Before
     fun setUp() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val notifManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
+        notifManager.cancelAll()
+
         seeder.deleteCallsForNumber(testNumber)
         device.pressHome()
         NavigationRobot.launchApp(device)
@@ -51,6 +55,10 @@ class DailySummaryNotificationTriggerE2ETest {
 
     @After
     fun tearDown() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val notifManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
+        notifManager.cancelAll()
+
         seeder.deleteCallsForNumber(testNumber)
         restoreSystemClock()
         device.pressHome()

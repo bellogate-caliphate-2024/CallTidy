@@ -21,6 +21,7 @@ class HistoryRobot : NavigationRobot() {
 
     fun verifyDeletedCallRecord(number: String): HistoryRobot {
         val recordObj = device.wait(Until.findObject(By.textContains(number)), defaultTimeout)
+            ?: findOrScrollToFind(By.textContains(number))
         assertNotNull("History list should contain record for number '$number'", recordObj)
         return this
     }

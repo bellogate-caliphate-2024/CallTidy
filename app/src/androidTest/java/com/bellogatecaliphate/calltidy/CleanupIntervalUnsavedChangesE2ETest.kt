@@ -32,6 +32,10 @@ class CleanupIntervalUnsavedChangesE2ETest {
 
     @Before
     fun setUp() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val prefs = com.bellogatecaliphate.calltidy.domain.security.SecurePreferencesManager(context)
+        prefs.setCleanupIntervalMinutes(0)
+
         device.pressHome()
         NavigationRobot.launchApp(device)
     }

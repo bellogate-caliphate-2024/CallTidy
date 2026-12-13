@@ -40,12 +40,20 @@ class MorningReminderNotificationTriggerE2ETest {
 
     @Before
     fun setUp() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val notifManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
+        notifManager.cancelAll()
+
         device.pressHome()
         NavigationRobot.launchApp(device)
     }
 
     @After
     fun tearDown() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val notifManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
+        notifManager.cancelAll()
+
         restoreSystemClock()
         device.pressHome()
     }

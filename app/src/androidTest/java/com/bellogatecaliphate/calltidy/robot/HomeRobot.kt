@@ -32,9 +32,8 @@ class HomeRobot : NavigationRobot() {
     }
 
     fun clickRunCleanupNow(): HomeRobot {
-        val button = device.findObject(By.textContains("Cleanup Now"))
-            ?: findOrScrollToFind(By.text("Run Cleanup Now"))
-            ?: findOrScrollToFind(By.textContains("Cleanup Now"))
+        val button = findOrScrollToFind(By.text("Run Cleanup Now"))
+            ?: findOrScrollToFind(By.textContains("Run Cleanup"))
         assertNotNull("Run Cleanup Now button should be present", button)
         button?.click()
         Thread.sleep(1500)
@@ -51,7 +50,13 @@ class HomeRobot : NavigationRobot() {
                 ?: findOrScrollToFind(By.textContains("Change"))
                 ?: findOrScrollToFind(By.textContains("Cleanup"))
             assertNotNull("Change interval link should be present", link)
-            link?.click()
+            try {
+                link?.click()
+            } catch (_: Exception) {
+                val retryLink = device.findObject(By.text("Change >"))
+                    ?: device.findObject(By.textContains("Change"))
+                retryLink?.click()
+            }
         }
         return CleanupIntervalRobot()
     }

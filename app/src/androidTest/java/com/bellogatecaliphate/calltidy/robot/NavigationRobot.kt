@@ -86,38 +86,30 @@ open class NavigationRobot {
     /**
      * Finds an element matching the given selector, checking the viewport first, then scrolling native scrollables.
      */
-    fun findOrScrollToFind(selector: BySelector, maxSwipes: Int = 4): UiObject2? {
+    fun findOrScrollToFind(selector: BySelector, maxSwipes: Int = 5): UiObject2? {
         handlePermissionDialogs(device)
-        var found = device.wait(Until.findObject(selector), 2000)
+        var found = device.wait(Until.findObject(selector), 1000)
             ?: device.findObject(selector)
         if (found != null) return found
 
-        try {
-            val scrollable = UiScrollable(UiSelector().scrollable(true))
-            if (scrollable.exists()) {
-                scrollable.scrollToEnd(5)
-                found = device.wait(Until.findObject(selector), 2000)
-                    ?: device.findObject(selector)
-                if (found != null) return found
-            }
-        } catch (_: Exception) {}
+        val centerX = device.displayWidth / 2
+        val startY = (device.displayHeight * 0.75).toInt()
+        val endY = (device.displayHeight * 0.25).toInt()
 
-        val edgeX = (device.displayWidth * 0.85).toInt()
-        val startY = (device.displayHeight * 0.80).toInt()
-        val endY = (device.displayHeight * 0.20).toInt()
-
-        // 1. Scroll Down along the edge
+        // 1. Scroll Down incrementally
         for (i in 0 until maxSwipes) {
-            device.swipe(edgeX, startY, edgeX, endY, 30)
-            found = device.wait(Until.findObject(selector), 1200)
+            device.swipe(centerX, startY, centerX, endY, 30)
+            Thread.sleep(600)
+            found = device.wait(Until.findObject(selector), 1000)
                 ?: device.findObject(selector)
             if (found != null) return found
         }
 
-        // 2. Scroll Back Up along the edge
+        // 2. Scroll Back Up incrementally
         for (i in 0 until (maxSwipes + 1)) {
-            device.swipe(edgeX, endY, edgeX, startY, 30)
-            found = device.wait(Until.findObject(selector), 1200)
+            device.swipe(centerX, endY, centerX, startY, 30)
+            Thread.sleep(600)
+            found = device.wait(Until.findObject(selector), 1000)
                 ?: device.findObject(selector)
             if (found != null) return found
         }

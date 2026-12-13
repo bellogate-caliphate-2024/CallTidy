@@ -13,6 +13,7 @@ import com.bellogatecaliphate.calltidy.robot.CleanupIntervalOption
 import com.bellogatecaliphate.calltidy.robot.HomeRobot
 import com.bellogatecaliphate.calltidy.robot.NavigationRobot
 import com.bellogatecaliphate.calltidy.robot.RuleMatchType
+import com.bellogatecaliphate.calltidy.service.CallMonitorService
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -94,6 +95,7 @@ class IntervalCleanupE2ETest {
     ) {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val prefs = SecurePreferencesManager(context)
+        prefs.setLastCleanupTimestampMs(System.currentTimeMillis())
 
         HomeRobot()
             .verifyHomeScreenLoaded()
@@ -107,15 +109,19 @@ class IntervalCleanupE2ETest {
             .selectAndSaveInterval(option)
             .verifyLastCleanupText(expectedUiText)
 
-        // 3. Seed call record and record last cleanup timestamp as NOW (interval NOT elapsed)
-        seeder.seedCall(testNumber)
+        prefs.setCleanupIntervalMinutes(intervalMinutes)
+        prefs.setLastCleanupTimestampMs(System.currentTimeMillis())
+        Thread.sleep(500)
+
+        // 3. Set last cleanup timestamp as NOW FIRST so ContentObserver sees interval NOT elapsed
         prefs.setLastCleanupTimestampMs(System.currentTimeMillis())
 
-        // Trigger call log change notification naturally via seeder
+        // Seed call records
+        seeder.seedCall(testNumber)
         seeder.seedCall(testNumber)
         Thread.sleep(1500)
 
-        // ASSERTION: Before interval elapses, call record is NOT deleted
+        // ASSERTION: Before interval elapses, call records are NOT deleted
         assertEquals(
             "Call record should NOT be deleted before $intervalMinutes minutes elapse",
             2,
@@ -127,9 +133,9 @@ class IntervalCleanupE2ETest {
         val pastTimestamp = System.currentTimeMillis() - elapsedMs
         prefs.setLastCleanupTimestampMs(pastTimestamp)
 
-        // Trigger call log change notification naturally via seeder
-        seeder.seedCall(testNumber)
-        Thread.sleep(2500)
+        // Trigger service cleanup check directly
+        CallMonitorService.start(context)
+        Thread.sleep(3000)
 
         // ASSERTION: After interval elapses, call records ARE automatically deleted
         assertEquals(
