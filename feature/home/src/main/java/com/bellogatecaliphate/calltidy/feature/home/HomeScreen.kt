@@ -425,10 +425,10 @@ fun HomeScreenContent(
                                         fontWeight = FontWeight.Bold,
                                         maxLines = 1
                                     )
-                                    val intervalText = if (state.cleanupIntervalMinutes == 0) {
-                                        stringResource(R.string.cleanup_interval_instant)
-                                    } else {
-                                        stringResource(R.string.cleanup_interval_format, state.cleanupIntervalMinutes)
+                                    val intervalText = when (state.cleanupIntervalMinutes) {
+                                        0 -> stringResource(R.string.cleanup_interval_instant)
+                                        60 -> stringResource(R.string.interval_60_min_title)
+                                        else -> stringResource(R.string.cleanup_interval_format, state.cleanupIntervalMinutes)
                                     }
                                     Text(
                                         text = intervalText,
