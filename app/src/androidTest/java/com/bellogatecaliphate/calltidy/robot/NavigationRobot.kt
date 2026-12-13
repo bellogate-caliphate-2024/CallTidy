@@ -68,22 +68,41 @@ open class NavigationRobot {
 
     fun openHistoryTab(): HistoryRobot {
         handlePermissionDialogs(device)
-        var tabElement = device.wait(Until.findObject(By.desc("History")), timeout)
-            ?: device.findObject(By.text("History"))
+        var tabElement = device.wait(Until.findObject(By.text("History")), 2000)
+            ?: device.wait(Until.findObject(By.desc("History")), 2000)
             ?: device.findObject(By.textContains("History"))
+            ?: findOrScrollToFind(By.text("History"))
 
         if (tabElement == null) {
             val alreadyOnHistory = device.findObject(By.text("Deleted Calls")) != null
+                || device.findObject(By.textContains("Deleted Calls")) != null
             if (alreadyOnHistory) return HistoryRobot()
-            device.pressBack()
-            tabElement = device.wait(Until.findObject(By.desc("History")), timeout)
-                ?: device.findObject(By.text("History"))
+
+            val isOnDetailScreen = device.findObject(By.text("Cleanup Interval")) != null
+                || device.findObject(By.text("CHECK FREQUENCY")) != null
+                || device.findObject(By.textContains("Enter phone number")) != null
+
+            if (isOnDetailScreen) {
+                device.pressBack()
+                Thread.sleep(800)
+            } else {
+                NavigationRobot.launchApp(device)
+            }
+
+            tabElement = device.wait(Until.findObject(By.text("History")), 3000)
+                ?: device.wait(Until.findObject(By.desc("History")), 3000)
+                ?: device.findObject(By.textContains("History"))
+                ?: findOrScrollToFind(By.text("History"))
         }
 
         assertNotNull("History navigation tab should be present", tabElement)
         try {
             tabElement?.click()
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+            val retryTab = device.findObject(By.text("History"))
+                ?: device.findObject(By.desc("History"))
+            retryTab?.click()
+        }
         Thread.sleep(800)
         return HistoryRobot()
     }
