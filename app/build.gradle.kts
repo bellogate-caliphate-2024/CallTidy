@@ -10,6 +10,8 @@ android {
     namespace = "com.bellogatecaliphate.calltidy"
     compileSdk = 37
 
+    testBuildType = "release"
+
     defaultConfig {
         applicationId = "com.bellogatecaliphate.calltidy"
         minSdk = 29
@@ -45,7 +47,12 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig =  signingConfigs.getByName("release")
+            val keyFile = if (file("key.jks").exists()) file("key.jks") else file("../key.jks")
+            if (keyFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            } else {
+                signingConfig = signingConfigs.getByName("debug")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "src/main/keepRules/rules.keep"
