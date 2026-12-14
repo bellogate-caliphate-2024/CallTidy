@@ -1,4 +1,8 @@
-# Project specific R8 / ProGuard keep rules for CallTidy
+# Suppress missing annotation warnings for test compilation
+-dontwarn javax.lang.model.element.Modifier
+-dontwarn javax.lang.model.element.**
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn org.codehaus.mojo.animal_sniffer.**
 
 # 1. Core Models & Enums
 -keep class com.bellogatecaliphate.calltidy.core.model.** { *; }
@@ -30,7 +34,24 @@
 -dontwarn com.google.errorprone.annotations.**
 -dontwarn org.codehaus.mojo.animal_sniffer.**
 -keep class com.bellogatecaliphate.calltidy.** { *; }
+-keep class com.bellogatecaliphate.calltidy.test.** { *; }
 -keep class com.bellogatecaliphate.calltidy.robot.** { *; }
 -keep class com.bellogatecaliphate.calltidy.helper.** { *; }
+
+# 7. Keep Annotations, Test classes, methods and runners from R8 test APK shrinking
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep class **.*Test { *; }
+-keep class **.*E2ETest { *; }
+-keep class * {
+    @org.junit.Test <methods>;
+    @org.junit.Before <methods>;
+    @org.junit.After <methods>;
+    @org.junit.BeforeClass <methods>;
+    @org.junit.AfterClass <methods>;
+    @org.junit.Rule <fields>;
+    @org.junit.ClassRule <fields>;
+}
+-keep @org.junit.runner.RunWith class * { *; }
+-keep class * extends androidx.test.runner.AndroidJUnitRunner
 
 
