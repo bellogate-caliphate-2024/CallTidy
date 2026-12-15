@@ -89,10 +89,10 @@ class CallMonitorService : Service() {
             .setContentText(getString(R.string.notification_text))
             .setSmallIcon(R.mipmap.app_logo)
             .setOngoing(true)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(
                 NOTIFICATION_ID,
                 notification,
@@ -217,7 +217,7 @@ class CallMonitorService : Service() {
             val channel = NotificationChannel(
                 CHANNEL_ID,
                 getString(R.string.notification_channel_name),
-                NotificationManager.IMPORTANCE_LOW
+                NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
                 description = getString(R.string.notification_channel_desc)
                 setShowBadge(false)
@@ -228,8 +228,8 @@ class CallMonitorService : Service() {
     }
 
     companion object {
-        private const val CHANNEL_ID = "calltidy_monitor_channel"
-        private const val NOTIFICATION_ID = 1001
+        const val CHANNEL_ID = "calltidy_monitor_channel"
+        const val NOTIFICATION_ID = 1001
 
         fun start(context: Context) {
             val intent = Intent(context, CallMonitorService::class.java)

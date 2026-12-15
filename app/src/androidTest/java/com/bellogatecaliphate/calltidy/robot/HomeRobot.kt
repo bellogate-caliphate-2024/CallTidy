@@ -118,6 +118,12 @@ class HomeRobot : NavigationRobot() {
         if (switchObj != null && !switchObj.isChecked) {
             switchObj.click()
             Thread.sleep(1000)
+            handlePermissionDialogs(device)
+            val recheckSwitch = device.findObject(By.clazz("android.widget.Switch"))
+            if (recheckSwitch != null && !recheckSwitch.isChecked) {
+                recheckSwitch.click()
+                Thread.sleep(1000)
+            }
         }
         return this
     }

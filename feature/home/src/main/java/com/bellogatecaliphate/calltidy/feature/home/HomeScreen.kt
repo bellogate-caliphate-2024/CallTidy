@@ -303,18 +303,30 @@ fun HomeScreenContent(
                                     if (checked) {
                                         val readCallLog = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED
                                         val writeCallLog = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_CALL_LOG) == PackageManager.PERMISSION_GRANTED
+                                        val postNotifications = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                                            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+                                        } else {
+                                            true
+                                        }
 
-                                        if (readCallLog && writeCallLog) {
+                                        if (readCallLog && writeCallLog && postNotifications) {
                                             onSetAutomaticCleanupEnabled(true)
                                             onToggleService(true)
                                             Toast.makeText(context, toastAutoCleanupEnabled, Toast.LENGTH_SHORT).show()
                                         } else {
-                                            permissionLauncher.launch(
+                                            val perms = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                                                arrayOf(
+                                                    Manifest.permission.READ_CALL_LOG,
+                                                    Manifest.permission.WRITE_CALL_LOG,
+                                                    Manifest.permission.POST_NOTIFICATIONS
+                                                )
+                                            } else {
                                                 arrayOf(
                                                     Manifest.permission.READ_CALL_LOG,
                                                     Manifest.permission.WRITE_CALL_LOG
                                                 )
-                                            )
+                                            }
+                                            permissionLauncher.launch(perms)
                                         }
                                     } else {
                                         onSetAutomaticCleanupEnabled(false)
